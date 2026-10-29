@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@source "../templates";
+@source "../apps";
+
+/* Self-hosted fonts (copied by scripts/vendor.mjs). */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../vendor/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../vendor/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/fonts/ibm-plex-sans-arabic-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../vendor/fonts/ibm-plex-sans-arabic-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 700 800;
+  font-display: swap;
+  src: url("../vendor/fonts/ibm-plex-sans-arabic-700.woff2") format("woff2");
+}
+
+/* Design tokens from the approved canvas. */
+@theme {
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --color-ink: #17201b;
+  --color-ink-soft: #2f3a34;
+  --color-muted: #56615b;
+  --color-line: #e3e7e4;
+  --color-line-strong: #cbd3ce;
+  --color-canvas: #f7f8f6;
+  --color-panel: #f3f5f3;
+  --color-placeholder: #eef1ee;
+
+  --color-brand: #0e5a47;
+  --color-brand-dark: #0a4536;
+  --color-brand-soft: #e3f0ea;
+  --color-sale: #b3261e;
+  --color-sale-soft: #fbeae8;
+  --color-warn: #8a4b00;
+  --color-warn-soft: #fff1dc;
+  --color-info: #1d4e89;
+  --color-info-soft: #e5eef9;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+  [dir="rtl"] body {
+    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[10px] px-5 text-[15px] font-bold no-underline transition-colors;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-ink-soft;
+}
+@utility btn-outline {
+  @apply btn border border-line-strong bg-white text-ink hover:border-muted;
+}
+@utility container-page {
+  @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6;
+}

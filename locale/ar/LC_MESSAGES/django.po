@@ -1,0 +1,78 @@
+# Arabic translation of the storefront.
+# Regenerate entries with: uv run python manage.py makemessages -l ar (needs GNU gettext)
+msgid ""
+msgstr ""
+"Project-Id-Version: ecommerce\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: templates/base.html
+msgid "Boutique"
+msgstr "متجر"
+
+#: templates/base.html
+msgid "Commandez en ligne, payez à la livraison."
+msgstr "اطلب عبر الإنترنت وادفع عند الاستلام."
+
+#: templates/base.html
+msgid "Aller au contenu"
+msgstr "انتقل إلى المحتوى"
+
+#: templates/base.html
+msgid "Paiement à la livraison"
+msgstr "الدفع عند الاستلام"
+
+#: templates/base.html
+msgid "À domicile ou en point relais"
+msgstr "التوصيل إلى المنزل أو إلى نقطة الاستلام"
+
+#: templates/base.html
+msgid "Commande sans création de compte"
+msgstr "اطلب دون إنشاء حساب"
+
+#: templates/base.html
+msgid "Comment ça marche"
+msgstr "كيف يتم الطلب"
+
+#: templates/base.html
+msgid "1. Vous passez commande sans compte."
+msgstr "1. تطلب دون إنشاء حساب."
+
+#: templates/base.html
+msgid "2. Nous vous appelons pour confirmer."
+msgstr "2. نتصل بك لتأكيد الطلب."
+
+#: templates/base.html
+msgid "3. Vous payez le livreur à la réception."
+msgstr "3. تدفع لعامل التوصيل عند الاستلام."
+
+#: templates/core/home.html
+msgid "Commandez en une minute. Payez à la réception."
+msgstr "اطلب في دقيقة واحدة، وادفع عند الاستلام."
+
+#: templates/core/home.html
+msgid ""
+"Choisissez vos produits, indiquez votre wilaya et votre adresse. Nous vous "
+"appelons pour confirmer, puis le livreur vous apporte la commande."
+msgstr ""
+"اختر منتجاتك وحدّد ولايتك وعنوانك. نتصل بك للتأكيد، ثم يوصل لك عامل التوصيل "
+"طلبك."
+
+#: templates/core/home.html
+msgid "Le catalogue arrive bientôt."
+msgstr "الكتالوج قادم قريبًا."
+
+#: templates/404.html
+msgid "Page introuvable"
+msgstr "الصفحة غير موجودة"
+
+#: templates/404.html
+msgid "Cette page n'existe pas ou n'est plus disponible."
+msgstr "هذه الصفحة غير موجودة أو لم تعد متاحة."
+
+#: templates/404.html
+msgid "Retour à l'accueil"
+msgstr "العودة إلى الصفحة الرئيسية"

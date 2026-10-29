@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: boutique
+          POSTGRES_USER: boutique
+          POSTGRES_PASSWORD: boutique
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U boutique -d boutique"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      DJANGO_SECRET_KEY: ci-only-not-a-real-secret
+      DATABASE_URL: postgres://boutique:boutique@localhost:5432/boutique
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: sudo apt-get install -y --no-install-recommends gettext
+
+      - name: Install
+        run: |
+          uv sync --frozen
+          npm ci
+
+      - name: Build assets and translations
+        run: |
+          npm run build
+          uv run python manage.py compilemessages
+
+      - name: Lint
+        run: |
+          uv run ruff format --check .
+          uv run ruff check .
+
+      - name: Migrations are up to date
+        run: uv run python manage.py makemigrations --check --dry-run
+
+      - name: Production settings pass Django's deployment checks
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+          DJANGO_SECRET_KEY: ci-check-deploy-0123456789-abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJ
+          DJANGO_ALLOWED_HOSTS: example.dz
+          DJANGO_ADMIN_URL: ci-admin-path/
+          DJANGO_HSTS_SECONDS: "31536000"
+          DJANGO_HSTS_INCLUDE_SUBDOMAINS: "true"
+        run: uv run python manage.py check --deploy --fail-level WARNING
+
+      - name: Tests
+        run: uv run pytest
+
+      - name: Dependency audit
+        run: |
+          uv export --no-dev --no-hashes --format requirements-txt -o /tmp/requirements.txt
+          uvx pip-audit -r /tmp/requirements.txt
+          npm audit --audit-level=high

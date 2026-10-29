@@ -1,0 +1,10 @@
+{% load i18n %}{% get_current_language as LANGUAGE_CODE %}
+<form action="{% url 'set_language' %}" method="post">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% if LANGUAGE_CODE == "ar" %}
+    <button type="submit" name="language" value="fr" lang="fr" class="btn-outline">Français</button>
+  {% else %}
+    <button type="submit" name="language" value="ar" lang="ar" class="btn-outline">العربية</button>
+  {% endif %}
+</form>

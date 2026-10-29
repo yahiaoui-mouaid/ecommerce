@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<section class="container-page mt-6">
+  <div class="flex flex-wrap overflow-hidden rounded-2xl bg-brand text-white">
+    <div class="flex flex-[1_1_420px] flex-col items-start gap-4 p-8 sm:p-11">
+      <h1 class="m-0 max-w-[520px] text-3xl leading-tight font-extrabold tracking-tight sm:text-[40px]">{% translate "Commandez en une minute. Payez à la réception." %}</h1>
+      <p class="m-0 max-w-[480px] text-base leading-relaxed text-[#dceae4]">{% translate "Choisissez vos produits, indiquez votre wilaya et votre adresse. Nous vous appelons pour confirmer, puis le livreur vous apporte la commande." %}</p>
+    </div>
+    <div class="flex min-h-[220px] flex-[1_1_360px] items-center justify-center bg-brand-dark text-sm text-[#a9c9bd]">[VISUEL DE LA BANNIÈRE]</div>
+  </div>
+</section>
+
+<section class="container-page mt-10">
+  <p class="rounded-xl border border-line bg-white p-6 text-muted">{% translate "Le catalogue arrive bientôt." %}</p>
+</section>
+{% endblock %}

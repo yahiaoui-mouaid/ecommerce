@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Page introuvable" %}{% endblock %}
+
+{% block content %}
+<section class="container-page flex flex-col items-start gap-4 py-16">
+  <h1 class="m-0 text-3xl font-extrabold">{% translate "Page introuvable" %}</h1>
+  <p class="m-0 text-muted">{% translate "Cette page n'existe pas ou n'est plus disponible." %}</p>
+  <a href="{% url 'home' %}" class="btn-primary">{% translate "Retour à l'accueil" %}</a>
+</section>
+{% endblock %}

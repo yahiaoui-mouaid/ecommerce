@@ -1,0 +1,14 @@
+.git
+.venv
+.env
+.env.*
+!.env.example
+deploy/.env.prod
+node_modules
+media
+staticfiles
+static/dist
+static/vendor
+**/__pycache__
+.pytest_cache
+.ruff_cache
