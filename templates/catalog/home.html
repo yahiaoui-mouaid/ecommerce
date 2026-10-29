@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<section class="container-page mt-6">
+  <div class="flex flex-wrap overflow-hidden rounded-2xl bg-brand text-white">
+    <div class="flex flex-[1_1_420px] flex-col items-start gap-4 p-8 sm:p-11">
+      <h1 class="m-0 max-w-[520px] text-3xl leading-tight font-extrabold tracking-tight sm:text-[40px]">{% translate "Commandez en une minute. Payez à la réception." %}</h1>
+      <p class="m-0 max-w-[480px] text-base leading-relaxed text-[#dceae4]">{% translate "Choisissez vos produits, indiquez votre wilaya et votre adresse. Nous vous appelons pour confirmer, puis le livreur vous apporte la commande." %}</p>
+      <a href="{% url 'catalog:list' %}" class="btn bg-white text-ink hover:bg-[#f1f4f2]">{% translate "Voir les produits" %}</a>
+    </div>
+    <div class="flex min-h-[220px] flex-[1_1_360px] items-center justify-center bg-brand-dark text-sm text-[#a9c9bd]">[VISUEL DE LA BANNIÈRE]</div>
+  </div>
+</section>
+
+{% if featured %}
+<section class="container-page mt-12" aria-labelledby="a-la-une">
+  <h2 id="a-la-une" class="mb-5 text-2xl font-extrabold tracking-tight">{% translate "À la une" %}</h2>
+  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+    {% for product in featured %}{% include "catalog/_product_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="container-page mt-12" aria-labelledby="nouveautes">
+  <div class="mb-5 flex items-baseline justify-between gap-4">
+    <h2 id="nouveautes" class="text-2xl font-extrabold tracking-tight">{% translate "Nouveautés" %}</h2>
+    <a href="{% url 'catalog:list' %}" class="text-sm font-semibold">{% translate "Tous les produits" %}</a>
+  </div>
+  {% if latest %}
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+      {% for product in latest %}{% include "catalog/_product_card.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <p class="rounded-xl border border-line bg-white p-6 text-muted">{% translate "Le catalogue arrive bientôt." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

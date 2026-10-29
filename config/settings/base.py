@@ -27,12 +27,14 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
     "axes",
     "apps.core",
     "apps.accounts",
     "apps.locations",
     "apps.catalog",
     "apps.inventory",
+    "apps.cart",
     "apps.orders",
     "apps.finance",
     "apps.analytics",
@@ -49,6 +51,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "apps.core.request_info.AttributionMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # Must stay last (django-axes requirement).
     "axes.middleware.AxesMiddleware",
@@ -68,6 +71,8 @@ TEMPLATES = [
                 "django.template.context_processors.i18n",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "apps.catalog.context_processors.navigation",
+                "apps.cart.context_processors.cart",
             ],
         },
     },
@@ -178,3 +183,18 @@ LOGGING = {
         "django.db.backends": {"level": "WARNING"},
     },
 }
+
+# --- Orders ----------------------------------------------------------------
+CART_MAX_QTY_PER_LINE = 10
+CART_MAX_LINES = 20
+ORDER_MAX_PER_IP_PER_HOUR = env.int("ORDER_MAX_PER_IP_PER_HOUR", default=3)
+ORDER_MAX_OPEN_PER_PHONE = env.int("ORDER_MAX_OPEN_PER_PHONE", default=3)
+# A checkout form submitted faster than this is treated as a bot.
+CHECKOUT_MIN_SECONDS = 3
+CHECKOUT_MAX_AGE_SECONDS = 2 * 60 * 60
+# Unconfirmed orders are cancelled (and their stock released) after this delay.
+ORDER_UNCONFIRMED_EXPIRY_HOURS = env.int("ORDER_UNCONFIRMED_EXPIRY_HOURS", default=72)
+ORDER_CONFIRMATION_LINK_DAYS = 7
+ORDER_NOTIFICATION_EMAILS = env.list("ORDER_NOTIFICATION_EMAILS", default=[])
+# Reverse proxies in front of Django whose X-Forwarded-For entries are trusted (Caddy = 1).
+TRUSTED_PROXY_COUNT = env.int("TRUSTED_PROXY_COUNT", default=0)

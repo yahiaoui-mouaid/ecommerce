@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if category %}{{ category.name }}{% elif brand %}{{ brand.name }}{% elif query %}{% blocktranslate %}Recherche « {{ query }} »{% endblocktranslate %}{% else %}{% translate "Tous les produits" %}{% endif %} — {% translate "Boutique" %}{% endblock %}
+
+{% block content %}
+<div class="container-page flex flex-wrap items-start gap-7 pt-8 pb-4">
+  <form id="filtres" method="get" action="{{ request.path }}"
+        hx-get="{{ request.path }}" hx-trigger="change, submit" hx-target="#resultats" hx-swap="innerHTML" hx-push-url="true"
+        x-data="filtersPanel" class="flex-[1_1_240px] lg:max-w-[260px]">
+    <button type="button" class="btn-outline w-full lg:hidden" @click="toggle" :aria-expanded="expanded" aria-controls="panneau-filtres">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      {% translate "Filtres" %}
+    </button>
+    <div id="panneau-filtres" :class="panelClass" class="mt-3 rounded-xl border border-line bg-white p-5 lg:mt-0">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-[17px] font-bold">{% translate "Filtres" %}</h2>
+        <a href="{{ request.path }}" class="text-[13px]">{% translate "Réinitialiser" %}</a>
+      </div>
+      {% if form.q.value %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+      <div class="flex flex-col gap-6">
+        {% if not category %}
+          {% include "catalog/_filter_choices.html" with field=form.categorie %}
+        {% endif %}
+        {% if not brand %}
+          {% include "catalog/_filter_choices.html" with field=form.marque %}
+        {% endif %}
+        <fieldset>
+          <legend class="mb-2.5 text-[13px] font-bold tracking-wider text-muted uppercase">{% translate "Prix (DA)" %}</legend>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex flex-col gap-1 text-xs text-muted">{{ form.prix_min.label }}
+              <input type="number" name="prix_min" min="0" step="100" inputmode="numeric" value="{{ form.cleaned_data.prix_min|default_if_none:'' }}" class="field h-10">
+            </label>
+            <label class="flex flex-col gap-1 text-xs text-muted">{{ form.prix_max.label }}
+              <input type="number" name="prix_max" min="0" step="100" inputmode="numeric" value="{{ form.cleaned_data.prix_max|default_if_none:'' }}" class="field h-10">
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="flex flex-col gap-1">
+          <legend class="mb-2 text-[13px] font-bold tracking-wider text-muted uppercase">{% translate "Disponibilité" %}</legend>
+          <label class="flex min-h-8 items-center gap-2.5 text-sm"><input type="checkbox" name="en_stock" {% if form.cleaned_data.en_stock %}checked{% endif %} class="size-[18px] accent-brand">{{ form.en_stock.label }}</label>
+          <label class="flex min-h-8 items-center gap-2.5 text-sm"><input type="checkbox" name="promo" {% if form.cleaned_data.promo %}checked{% endif %} class="size-[18px] accent-brand">{{ form.promo.label }}</label>
+        </fieldset>
+        <button type="submit" class="btn-primary">{% translate "Appliquer" %}</button>
+      </div>
+    </div>
+  </form>
+
+  <section id="resultats" class="min-w-0 flex-[999_1_560px]" aria-live="polite">
+    {% include "catalog/_results.html" %}
+  </section>
+</div>
+{% endblock %}

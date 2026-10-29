@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load i18n money %}
+
+{% block title %}{% translate "Finaliser la commande" %} — {% translate "Boutique" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<div class="container-page max-w-[1000px] pt-8">
+  <h1 class="mb-6 text-[28px] font-extrabold tracking-tight">{% translate "Finaliser la commande" %}</h1>
+
+  <form method="post" action="{% url 'orders:checkout' %}" novalidate class="flex flex-wrap-reverse items-start gap-6">
+    {% csrf_token %}
+    <input type="hidden" name="started" value="{{ started }}">
+
+    <div class="flex min-w-0 flex-[999_1_480px] flex-col gap-5">
+      {% if form.non_field_errors %}
+        <div role="alert" class="rounded-lg bg-sale-soft p-4 text-sm font-semibold text-sale">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+
+      <section class="flex flex-col gap-4 rounded-xl border border-line bg-white p-5">
+        <h2 class="text-lg font-bold">{% translate "Vos coordonnées" %}</h2>
+        {% include "orders/_field.html" with field=form.customer_name type="text" autocomplete="name" placeholder=_("Ex. Amina Benali") %}
+        {% translate "Nous vous appelons sur ce numéro pour confirmer la commande." as phone_help %}
+        {% include "orders/_field.html" with field=form.phone type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" help=phone_help %}
+
+        <div class="flex flex-col gap-1.5">
+          <label for="id_wilaya" class="text-sm font-semibold">{{ form.wilaya.label }}</label>
+          <select id="id_wilaya" name="wilaya" required class="field"
+                  hx-get="{% url 'orders:delivery' %}" hx-trigger="change" hx-target="#livraison"
+                  hx-include="[name=wilaya],[name=delivery_type]"
+                  {% if form.wilaya.errors %}aria-invalid="true" aria-describedby="err-wilaya"{% endif %}>
+            <option value="">{% translate "Choisissez votre wilaya" %}</option>
+            {% for w in wilayas %}
+              <option value="{{ w.pk }}" {% if form.data.wilaya == w.pk|stringformat:"d" %}selected{% endif %}>{{ w.code|stringformat:"02d" }} — {{ w.name }}</option>
+            {% endfor %}
+          </select>
+          {% if form.wilaya.errors %}<p id="err-wilaya" class="text-sm font-semibold text-sale">{{ form.wilaya.errors.0 }}</p>{% endif %}
+          {% if not wilayas %}<p class="text-sm text-muted">{% translate "La livraison n'est pas encore ouverte. Revenez bientôt." %}</p>{% endif %}
+        </div>
+
+        <div id="livraison" aria-live="polite">
+          {% include "orders/_delivery.html" %}
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-4 rounded-xl border border-line bg-white p-5">
+        <div class="flex flex-col gap-1.5">
+          <label for="id_address" class="text-sm font-semibold">{{ form.address.label }}</label>
+          <textarea id="id_address" name="address" rows="3" maxlength="300" required autocomplete="street-address" placeholder="{% translate 'Rue, cité, bâtiment, repère…' %}" class="field h-auto py-3" {% if form.address.errors %}aria-invalid="true" aria-describedby="err-address"{% endif %}>{{ form.data.address|default:'' }}</textarea>
+          {% if form.address.errors %}<p id="err-address" class="text-sm font-semibold text-sale">{{ form.address.errors.0 }}</p>{% endif %}
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="id_customer_note" class="text-sm font-semibold">{{ form.customer_note.label }} <span class="font-normal text-muted">({% translate "facultatif" %})</span></label>
+          <textarea id="id_customer_note" name="customer_note" rows="2" maxlength="300" placeholder="{% translate 'Ex. appeler après 17 h' %}" class="field h-auto py-3">{{ form.data.customer_note|default:'' }}</textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="id_website">Ne pas remplir</label>
+          <input id="id_website" type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
+      </section>
+
+      <button type="submit" class="btn-primary min-h-14 text-[17px]">{% translate "Confirmer la commande" %}</button>
+      <p class="text-center text-xs leading-relaxed text-muted">{% translate "Vos coordonnées servent uniquement à traiter et livrer votre commande." %}</p>
+    </div>
+
+    <aside class="flex flex-[1_1_300px] flex-col gap-3 rounded-xl border border-line bg-white p-5">
+      <h2 class="text-lg font-bold">{% translate "Votre panier" %}</h2>
+      <ul class="flex flex-col gap-3">
+        {% for line in lines %}
+          <li class="flex justify-between gap-3 text-sm">
+            <span>{{ line.quantity }} × {{ line.product.name }}{% if line.variant.label %} · <span class="text-muted">{{ line.variant.label }}</span>{% endif %}</span>
+            <span class="shrink-0 font-semibold">{{ line.line_total|dzd }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <a href="{% url 'cart:detail' %}" class="text-sm">{% translate "Modifier le panier" %}</a>
+    </aside>
+  </form>
+</div>
+{% endblock %}

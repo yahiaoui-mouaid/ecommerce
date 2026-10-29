@@ -11,6 +11,7 @@ dependencies = [
     "django-csp>=4.0",
     "django-environ>=0.14.0",
     "gunicorn>=26.2.0",
+    "pillow>=13.0.0",
     "psycopg[binary]>=3.2",
 ]
 

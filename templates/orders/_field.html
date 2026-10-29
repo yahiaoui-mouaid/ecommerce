@@ -1,0 +1,14 @@
+<div class="flex flex-col gap-1.5">
+  <label for="{{ field.id_for_label }}" class="text-sm font-semibold">{{ field.label }}</label>
+  <input id="{{ field.id_for_label }}" type="{{ type }}" name="{{ field.html_name }}" value="{{ field.value|default:'' }}"
+         {% if field.field.max_length %}maxlength="{{ field.field.max_length }}"{% endif %}
+         {% if field.field.required %}required{% endif %}
+         {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+         {% if inputmode %}inputmode="{{ inputmode }}"{% endif %}
+         {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
+         {% if field.errors and not hide_errors %}aria-invalid="true"{% endif %}
+         {% if field.errors and not hide_errors or help %}aria-describedby="{% if field.errors and not hide_errors %}err-{{ field.html_name }}{% endif %} {% if help %}help-{{ field.html_name }}{% endif %}"{% endif %}
+         class="field">
+  {% if help %}<p id="help-{{ field.html_name }}" class="text-xs text-muted">{{ help }}</p>{% endif %}
+  {% if field.errors and not hide_errors %}<p id="err-{{ field.html_name }}" class="text-sm font-semibold text-sale">{{ field.errors.0 }}</p>{% endif %}
+</div>

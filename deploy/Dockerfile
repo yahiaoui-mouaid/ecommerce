@@ -16,7 +16,7 @@ RUN npm run build
 FROM alpine:3.22 AS messages
 RUN apk add --no-cache gettext
 COPY locale /locale
-RUN find /locale -name '*.po' -exec sh -c 'msgfmt --check -o "${1%.po}.mo" "$1"' _ {} \;
+RUN for f in $(find /locale -name '*.po'); do msgfmt --check -o "${f%.po}.mo" "$f" || exit 1; done
 
 # 3. Application
 FROM python:3.13-slim

@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ product.name }} — {% translate "Boutique" %}{% endblock %}
+{% block meta_description %}{{ product.short_description|default:product.name }}{% endblock %}
+
+{% block content %}
+{% if is_preview %}
+  <div class="bg-warn-soft px-4 py-2.5 text-center text-sm font-semibold text-warn" role="status">
+    {% translate "Aperçu gérant : ce produit n'est pas visible par les clients." %}
+  </div>
+{% endif %}
+
+<nav aria-label="{% translate 'Fil d’Ariane' %}" class="container-page pt-5 text-sm text-muted">
+  <ol class="flex flex-wrap gap-1.5">
+    <li><a href="{% url 'home' %}" class="text-muted">{% translate "Accueil" %}</a> ›</li>
+    {% if product.category.parent %}<li><a href="{{ product.category.parent.get_absolute_url }}" class="text-muted">{{ product.category.parent.name }}</a> ›</li>{% endif %}
+    <li><a href="{{ product.category.get_absolute_url }}" class="text-muted">{{ product.category.name }}</a></li>
+  </ol>
+</nav>
+
+<article class="container-page mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
+  {% with photos=product.images.all %}
+  <div class="min-w-0">
+    <div class="relative overflow-hidden rounded-xl border border-line bg-white">
+      {% if photos %}
+        <div class="flex snap-x snap-mandatory overflow-x-auto" tabindex="0" aria-label="{% translate 'Photos du produit' %}">
+          {% for img in photos %}
+            <img id="photo-{{ forloop.counter }}" src="{{ img.src_large }}" srcset="{{ img.srcset }}" sizes="(min-width: 1024px) 620px, 100vw"
+                 width="{{ img.width }}" height="{{ img.height }}" alt="{{ img.alt_text|default:product.name }}"
+                 {% if not forloop.first %}loading="lazy"{% else %}fetchpriority="high"{% endif %} decoding="async"
+                 class="aspect-square w-full shrink-0 snap-center object-contain">
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="flex aspect-square items-center justify-center bg-placeholder" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#9aa7a0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 8"/></svg>
+        </div>
+      {% endif %}
+      {% if product.discount_percent %}
+        <span dir="ltr" class="absolute start-3.5 top-3.5 rounded-md bg-sale px-2.5 py-1 text-[13px] font-bold text-white">−{{ product.discount_percent }} %</span>
+      {% endif %}
+    </div>
+    {% if photos|length > 1 %}
+      <ul class="mt-3 grid grid-cols-5 gap-2">
+        {% for img in photos %}
+          <li><a href="#photo-{{ forloop.counter }}" class="block overflow-hidden rounded-lg border border-line bg-white hover:border-ink">
+            <img src="{{ img.url }}" alt="{% blocktranslate with n=forloop.counter %}Photo {{ n }}{% endblocktranslate %}" width="120" height="120" loading="lazy" class="aspect-square w-full object-contain">
+          </a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+  {% endwith %}
+
+  <div class="flex min-w-0 flex-col gap-5" x-data="variantPicker">
+    <div class="flex flex-col gap-2.5">
+      {% if product.brand %}
+        <a href="{{ product.brand.get_absolute_url }}" class="text-xs font-semibold tracking-wider text-muted uppercase no-underline">{{ product.brand.name }}</a>
+      {% endif %}
+      <h1 class="text-2xl leading-tight font-extrabold tracking-tight sm:text-[32px]">{{ product.name }}</h1>
+      {% if product.short_description %}<p class="text-[15px] text-ink-soft">{{ product.short_description }}</p>{% endif %}
+    </div>
+
+    {% if default %}
+      <div class="flex flex-wrap items-baseline gap-2.5">
+        <span class="text-[28px] font-extrabold" x-text="price">{{ default.price }}</span>
+        {# empty:hidden hides these when the selected variant has no discount. #}
+        <s class="text-[15px] text-muted empty:hidden" x-text="regular">{{ default.regular }}</s>
+        <span class="rounded-md bg-sale-soft px-2 py-0.5 text-[13px] font-bold text-sale empty:hidden" x-text="saving">{{ default.saving }}</span>
+      </div>
+      <p class="text-sm font-semibold" :class="stockClass" x-text="stockText">{{ default.stock_text }}</p>
+
+      <form method="post" action="{% url 'cart:add' %}" hx-post="{% url 'cart:add' %}" hx-target="#retour-panier" class="flex flex-col gap-5">
+        {% csrf_token %}
+        {% if variants|length > 1 %}
+          <fieldset>
+            <legend class="mb-2.5 text-sm font-bold">{% translate "Choisissez" %}</legend>
+            <div class="flex flex-wrap gap-2">
+              {% for v in variant_data %}
+                <label class="cursor-pointer">
+                  <input type="radio" name="variant" value="{{ v.id }}" x-model="selected" class="peer sr-only" {% if v.id == default.id %}checked{% endif %}>
+                  <span class="inline-flex min-h-11 items-center rounded-[10px] border border-line-strong bg-white px-4 text-sm font-medium peer-checked:border-2 peer-checked:border-ink peer-checked:font-bold peer-focus-visible:outline-2 peer-focus-visible:outline-brand {% if v.stock == 'out' %}text-muted line-through{% endif %}">{{ v.label }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% else %}
+          <input type="hidden" name="variant" value="{{ default.id }}">
+        {% endif %}
+        <div class="flex items-end gap-3">
+          <label class="flex flex-col gap-1 text-sm font-bold">{% translate "Quantité" %}
+            <select name="quantity" class="field h-[52px] w-20">
+              {% for n in max_qty %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
+            </select>
+          </label>
+          <button type="submit" class="btn-primary min-h-[52px] flex-1 text-base disabled:cursor-not-allowed disabled:bg-line-strong" :disabled="soldOut" {% if default.stock == "out" %}disabled{% endif %}>
+            {% translate "Ajouter au panier" %}
+          </button>
+        </div>
+        <div id="retour-panier" aria-live="polite"></div>
+      </form>
+      {{ variant_data|json_script:"variant-data" }}
+    {% endif %}
+
+    <ul class="flex flex-col gap-3 rounded-xl bg-[#f1f6f3] p-4 text-sm leading-relaxed">
+      <li class="flex gap-3"><svg aria-hidden="true" class="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e5a47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><strong>{% translate "Paiement à la livraison" %}</strong> — {% translate "vous payez en espèces au livreur." %}</span></li>
+      <li class="flex gap-3"><svg aria-hidden="true" class="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e5a47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><span><strong>{% translate "À domicile ou en point relais" %}</strong> — {% translate "frais selon votre wilaya, affichés avant de valider." %}</span></li>
+      <li class="flex gap-3"><svg aria-hidden="true" class="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0e5a47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>{% translate "Confirmation par téléphone" %}</strong> {% translate "avant l'envoi de votre colis." %}</span></li>
+    </ul>
+
+    {% if product.description %}
+      <section>
+        <h2 class="mb-2 text-[17px] font-bold">{% translate "Description" %}</h2>
+        <div class="text-[15px] leading-relaxed text-ink-soft [&_p+p]:mt-3">{{ product.description|linebreaks }}</div>
+      </section>
+    {% endif %}
+
+    {% with specs=product.specifications.all %}
+    {% if specs %}
+      <section>
+        <h2 class="mb-1 text-[17px] font-bold">{% translate "Caractéristiques" %}</h2>
+        <dl>
+          {% for spec in specs %}
+            <div class="flex justify-between gap-4 border-b border-line py-3 text-sm">
+              <dt class="text-muted">{{ spec.label }}</dt>
+              <dd class="text-end font-semibold">{{ spec.value }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+      </section>
+    {% endif %}
+    {% endwith %}
+  </div>
+</article>
+
+{% if related %}
+<section class="container-page mt-14" aria-labelledby="similaires">
+  <h2 id="similaires" class="mb-5 text-2xl font-extrabold tracking-tight">{% translate "Dans la même catégorie" %}</h2>
+  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+    {% for product in related %}{% include "catalog/_product_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

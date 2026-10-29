@@ -31,13 +31,41 @@
   </div>
 
   <header class="border-b border-line bg-white">
-    <div class="container-page flex items-center justify-between gap-6 py-4">
+    <div class="container-page flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
       <a href="{% url 'home' %}" class="text-[28px] font-extrabold tracking-tight text-ink no-underline">souk<span class="text-brand">.</span></a>
-      {% include "partials/language_switch.html" %}
+      <form role="search" action="{% url 'catalog:list' %}" method="get" class="order-last flex min-w-0 basis-full items-center rounded-[10px] border border-line bg-[#f1f4f2] ps-3.5 focus-within:border-brand sm:order-none sm:basis-auto sm:flex-1">
+        <label for="recherche" class="sr-only">{% translate "Rechercher" %}</label>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56615b" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="recherche" type="search" name="q" value="{{ query|default:'' }}" maxlength="100" placeholder="{% translate 'Rechercher un produit, une marque…' %}" class="h-11 min-w-0 flex-1 border-0 bg-transparent px-3 text-[15px] text-ink outline-none">
+      </form>
+      <div class="ms-auto flex items-center gap-2">
+        {% include "partials/language_switch.html" %}
+        <a href="{% url 'cart:detail' %}" class="btn-dark">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+          {% translate "Panier" %}
+          {% include "cart/_count.html" %}
+        </a>
+      </div>
     </div>
+    {% if nav_categories %}
+    <nav aria-label="{% translate 'Catégories' %}" class="container-page flex gap-2 overflow-x-auto pb-3.5">
+      <a href="{% url 'catalog:list' %}" class="chip{% if request.resolver_match.url_name == 'list' %} chip-active{% endif %}">{% translate "Tout" %}</a>
+      {% for cat in nav_categories %}
+        <a href="{{ cat.get_absolute_url }}" class="chip{% if category.pk == cat.pk or category.parent_id == cat.pk %} chip-active{% endif %}">{{ cat.name }}</a>
+      {% endfor %}
+      <a href="{% url 'catalog:list' %}?promo=on" class="chip chip-sale">{% translate "Promotions" %}</a>
+    </nav>
+    {% endif %}
   </header>
 
   <main id="contenu">
+    {% if messages %}
+      <div class="container-page mt-4 flex flex-col gap-2">
+        {% for message in messages %}
+          <p role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}" class="rounded-lg px-4 py-3 text-sm font-semibold {% if message.level_tag == 'error' %}bg-sale-soft text-sale{% else %}bg-brand-soft text-brand{% endif %}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
 

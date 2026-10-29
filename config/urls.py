@@ -3,6 +3,7 @@ from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
 
+from apps.catalog import views as catalog_views
 from apps.core import views as core_views
 
 admin.site.site_header = "Administration de secours"
@@ -16,7 +17,10 @@ urlpatterns = [
 
 # French at "/", Arabic under "/ar/".
 urlpatterns += i18n_patterns(
-    path("", core_views.home, name="home"),
+    path("", catalog_views.home, name="home"),
+    path("", include("apps.catalog.urls")),
+    path("", include("apps.cart.urls")),
+    path("", include("apps.orders.urls")),
     prefix_default_language=False,
 )
 

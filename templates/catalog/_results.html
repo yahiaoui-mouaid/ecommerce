@@ -1,0 +1,39 @@
+{% load i18n %}
+<div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-[28px] font-extrabold tracking-tight">
+      {% if category %}{{ category.name }}{% elif brand %}{{ brand.name }}{% elif query %}{% blocktranslate %}Résultats pour « {{ query }} »{% endblocktranslate %}{% else %}{% translate "Tous les produits" %}{% endif %}
+    </h1>
+    <p class="mt-1 text-sm text-muted">{% blocktranslate count counter=page_obj.paginator.count %}{{ counter }} produit{% plural %}{{ counter }} produits{% endblocktranslate %}</p>
+  </div>
+  <label class="flex items-center gap-2.5 text-sm text-muted">{{ form.tri.label }}
+    <select name="tri" form="filtres" class="field h-[42px] w-auto">
+      {% for value, label in form.tri.field.choices %}
+        <option value="{{ value }}" {% if form.cleaned_data.tri == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+</div>
+
+{% if page_obj.object_list %}
+  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
+    {% for product in page_obj.object_list %}{% include "catalog/_product_card.html" %}{% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+  <nav aria-label="{% translate 'Pagination' %}" class="mt-8 flex justify-center gap-2">
+    {% if page_obj.has_previous %}
+      <a href="{% querystring page=page_obj.previous_page_number %}" class="btn-outline">{% translate "Précédent" %}</a>
+    {% endif %}
+    <span class="btn pointer-events-none text-muted">{% blocktranslate with n=page_obj.number total=page_obj.paginator.num_pages %}Page {{ n }} sur {{ total }}{% endblocktranslate %}</span>
+    {% if page_obj.has_next %}
+      <a href="{% querystring page=page_obj.next_page_number %}" class="btn-outline">{% translate "Suivant" %}</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+{% else %}
+  <div class="rounded-xl border border-line bg-white p-8 text-center">
+    <p class="font-semibold">{% translate "Aucun produit ne correspond à votre recherche." %}</p>
+    <p class="mt-1 text-sm text-muted">{% translate "Essayez un autre mot ou retirez des filtres." %}</p>
+  </div>
+{% endif %}

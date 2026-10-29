@@ -1,0 +1,13 @@
+{% with choices=field.field.queryset %}
+{% if choices %}
+<fieldset class="flex flex-col gap-1">
+  <legend class="mb-2 text-[13px] font-bold tracking-wider text-muted uppercase">{{ field.label }}</legend>
+  {% for choice in choices %}
+    <label class="flex min-h-8 items-center gap-2.5 text-sm">
+      <input type="checkbox" name="{{ field.html_name }}" value="{{ choice.slug }}" {% if choice.slug in field.value %}checked{% endif %} class="size-[18px] accent-brand">
+      {{ choice.name }}
+    </label>
+  {% endfor %}
+</fieldset>
+{% endif %}
+{% endwith %}

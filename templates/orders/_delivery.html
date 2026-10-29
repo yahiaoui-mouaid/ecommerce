@@ -1,0 +1,41 @@
+{% load i18n money %}
+{% if form.selected_wilaya %}
+<div class="flex flex-col gap-4">
+  {% if form.has_communes %}
+    <div class="flex flex-col gap-1.5">
+      <label for="id_commune" class="text-sm font-semibold">{{ form.commune.label }}</label>
+      <select id="id_commune" name="commune" required class="field" {% if form.commune.errors and not hide_errors %}aria-invalid="true" aria-describedby="err-commune"{% endif %}>
+        <option value="">{% translate "Choisissez votre commune" %}</option>
+        {% for c in form.fields.commune.queryset %}
+          <option value="{{ c.pk }}" {% if form.data.commune == c.pk|stringformat:"d" %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+      {% if form.commune.errors and not hide_errors %}<p id="err-commune" class="text-sm font-semibold text-sale">{{ form.commune.errors.0 }}</p>{% endif %}
+    </div>
+  {% else %}
+    {% include "orders/_field.html" with field=form.commune_name type="text" autocomplete="address-level2" %}
+  {% endif %}
+
+  <fieldset class="flex flex-col gap-2.5">
+    <legend class="mb-2 text-sm font-semibold">{% translate "Mode de livraison" %}</legend>
+    {% for option in delivery_options %}
+      <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-[10px] border border-line-strong px-3.5 has-[:checked]:border-2 has-[:checked]:border-brand">
+        <input type="radio" name="delivery_type" value="{{ option.value }}" {% if option.value == delivery_chosen %}checked{% endif %}
+               hx-get="{% url 'orders:delivery' %}" hx-trigger="change" hx-target="#livraison" hx-include="[name=wilaya],[name=delivery_type],[name=commune],[name=commune_name]"
+               class="size-5 accent-brand">
+        <span class="flex-1 text-[15px] font-semibold">{{ option.label }}</span>
+        <span class="text-sm font-bold">{{ option.fee|dzd }}</span>
+      </label>
+    {% endfor %}
+    {% if form.delivery_type.errors and not hide_errors %}<p class="text-sm font-semibold text-sale">{{ form.delivery_type.errors.0 }}</p>{% endif %}
+  </fieldset>
+
+  <div class="flex flex-col gap-1 border-t border-line pt-4 text-[15px]">
+    <div class="flex justify-between"><span class="text-muted">{% translate "Sous-total" %}</span><span>{{ subtotal|dzd }}</span></div>
+    <div class="flex justify-between"><span class="text-muted">{% translate "Livraison" %}</span><span>{{ delivery_fee|dzd }}</span></div>
+    <div class="mt-2 flex items-baseline justify-between"><span class="font-bold">{% translate "À payer à la livraison" %}</span><span class="text-[22px] font-extrabold">{{ total|dzd }}</span></div>
+  </div>
+</div>
+{% else %}
+  <p class="text-sm text-muted">{% translate "Choisissez votre wilaya pour voir les frais de livraison." %}</p>
+{% endif %}

@@ -1,0 +1,10 @@
+{% load i18n %}
+{% if error %}
+  <p role="alert" class="rounded-lg bg-sale-soft px-4 py-3 text-sm font-semibold text-sale">{{ error }}</p>
+{% else %}
+  <p role="status" class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-brand-soft px-4 py-3 text-sm font-semibold text-brand">
+    {% translate "Ajouté au panier." %}
+    <a href="{% url 'cart:detail' %}" class="font-bold">{% translate "Voir le panier" %} →</a>
+  </p>
+{% endif %}
+{% include "cart/_count.html" with oob=True %}

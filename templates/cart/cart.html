@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load i18n money %}
+
+{% block title %}{% translate "Panier" %} — {% translate "Boutique" %}{% endblock %}
+
+{% block content %}
+<div id="panier" class="container-page pt-8">
+  <h1 class="mb-6 text-[28px] font-extrabold tracking-tight">{% translate "Votre panier" %}</h1>
+
+  {% if lines %}
+  <div class="flex flex-wrap items-start gap-6">
+    <ul class="flex min-w-0 flex-[999_1_520px] flex-col divide-y divide-line rounded-xl border border-line bg-white">
+      {% for line in lines %}
+      <li class="flex gap-4 p-4">
+        <a href="{{ line.product.get_absolute_url }}" class="block size-20 shrink-0 overflow-hidden rounded-lg bg-placeholder">
+          {% with img=line.product.main_image %}{% if img %}<img src="{{ img.url }}" alt="" width="80" height="80" class="size-full object-contain">{% endif %}{% endwith %}
+        </a>
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <a href="{{ line.product.get_absolute_url }}" class="font-semibold text-ink">{{ line.product.name }}</a>
+          {% if line.variant.label %}<span class="text-sm text-muted">{{ line.variant.label }}</span>{% endif %}
+          <span class="text-sm text-muted">{{ line.unit_price|dzd }}</span>
+          {% if not line.available %}
+            <span class="text-sm font-semibold text-sale">{% translate "Indisponible dans cette quantité" %}</span>
+          {% endif %}
+          <div class="mt-2 flex flex-wrap items-center gap-3">
+            <form method="post" action="{% url 'cart:update' %}" hx-post="{% url 'cart:update' %}" hx-trigger="change" hx-target="#panier" hx-select="#panier" hx-swap="outerHTML" class="flex items-center gap-2">
+              {% csrf_token %}
+              <input type="hidden" name="variant" value="{{ line.variant.pk }}">
+              <label class="sr-only" for="qte-{{ line.variant.pk }}">{% translate "Quantité" %}</label>
+              <select id="qte-{{ line.variant.pk }}" name="quantity" class="field h-10 w-20">
+                {% for n in max_qty %}<option value="{{ n }}" {% if n == line.quantity %}selected{% endif %}>{{ n }}</option>{% endfor %}
+              </select>
+              <noscript><button type="submit" class="btn-outline min-h-10">{% translate "OK" %}</button></noscript>
+            </form>
+            <form method="post" action="{% url 'cart:update' %}">
+              {% csrf_token %}
+              <input type="hidden" name="variant" value="{{ line.variant.pk }}">
+              <input type="hidden" name="quantity" value="0">
+              <button type="submit" class="min-h-10 cursor-pointer text-sm font-semibold text-sale underline">{% translate "Retirer" %}</button>
+            </form>
+          </div>
+        </div>
+        <span class="shrink-0 font-bold">{{ line.line_total|dzd }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <aside class="flex flex-[1_1_300px] flex-col gap-4 rounded-xl border border-line bg-white p-5">
+      <div class="flex justify-between text-[15px]"><span class="text-muted">{% translate "Sous-total" %}</span><span class="font-bold">{{ subtotal|dzd }}</span></div>
+      <p class="text-sm text-muted">{% translate "Les frais de livraison dépendent de votre wilaya et s'affichent à l'étape suivante." %}</p>
+      {% if has_unavailable %}
+        <p role="alert" class="rounded-lg bg-sale-soft p-3 text-sm font-semibold text-sale">{% translate "Retirez ou réduisez les articles indisponibles pour continuer." %}</p>
+      {% else %}
+        <a href="{% url 'orders:checkout' %}" class="btn-primary min-h-[52px] text-base">{% translate "Commander" %}</a>
+      {% endif %}
+      <p class="text-center text-xs text-muted">{% translate "Paiement à la livraison" %}</p>
+    </aside>
+  </div>
+  {% else %}
+    <div class="rounded-xl border border-line bg-white p-8 text-center">
+      <p class="font-semibold">{% translate "Votre panier est vide." %}</p>
+      <a href="{% url 'catalog:list' %}" class="btn-primary mt-4">{% translate "Voir les produits" %}</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

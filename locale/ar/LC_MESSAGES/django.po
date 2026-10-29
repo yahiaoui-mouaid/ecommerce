@@ -76,3 +76,534 @@ msgstr "هذه الصفحة غير موجودة أو لم تعد متاحة."
 #: templates/404.html
 msgid "Retour à l'accueil"
 msgstr "العودة إلى الصفحة الرئيسية"
+
+#: templates/base.html apps/catalog/filters.py
+msgid "Rechercher"
+msgstr "بحث"
+
+#: templates/base.html
+msgid "Rechercher un produit, une marque…"
+msgstr "ابحث عن منتج أو علامة تجارية…"
+
+#: templates/base.html
+msgid "Catégories"
+msgstr "الفئات"
+
+#: templates/base.html
+msgid "Tout"
+msgstr "الكل"
+
+#: templates/base.html
+msgid "Promotions"
+msgstr "التخفيضات"
+
+#: templates/catalog/home.html
+msgid "Voir les produits"
+msgstr "تصفح المنتجات"
+
+#: templates/catalog/home.html
+msgid "À la une"
+msgstr "منتجات مميزة"
+
+#: templates/catalog/home.html apps/catalog/filters.py
+msgid "Nouveautés"
+msgstr "وصل حديثًا"
+
+#: templates/catalog/home.html templates/catalog/_results.html
+msgid "Tous les produits"
+msgstr "جميع المنتجات"
+
+#: templates/catalog/product_list.html
+#, python-format
+msgid "Recherche « %(query)s »"
+msgstr "بحث «%(query)s»"
+
+#: templates/catalog/product_list.html
+msgid "Filtres"
+msgstr "التصفية"
+
+#: templates/catalog/product_list.html
+msgid "Réinitialiser"
+msgstr "إعادة الضبط"
+
+#: templates/catalog/product_list.html
+msgid "Prix (DA)"
+msgstr "السعر (د.ج)"
+
+#: templates/catalog/product_list.html
+msgid "Disponibilité"
+msgstr "التوفر"
+
+#: templates/catalog/product_list.html
+msgid "Appliquer"
+msgstr "تطبيق"
+
+#: apps/catalog/filters.py
+msgid "Prix croissant"
+msgstr "السعر: من الأقل إلى الأعلى"
+
+#: apps/catalog/filters.py
+msgid "Prix décroissant"
+msgstr "السعر: من الأعلى إلى الأقل"
+
+#: apps/catalog/filters.py
+msgid "Catégorie"
+msgstr "الفئة"
+
+#: apps/catalog/filters.py
+msgid "Marque"
+msgstr "العلامة التجارية"
+
+#: apps/catalog/filters.py
+msgid "Min"
+msgstr "الأدنى"
+
+#: apps/catalog/filters.py
+msgid "Max"
+msgstr "الأقصى"
+
+#: apps/catalog/filters.py
+msgid "En stock uniquement"
+msgstr "المتوفر فقط"
+
+#: apps/catalog/filters.py
+msgid "En promotion"
+msgstr "عليه تخفيض"
+
+#: apps/catalog/filters.py
+msgid "Trier par"
+msgstr "ترتيب حسب"
+
+#: templates/catalog/_results.html
+#, python-format
+msgid "Résultats pour « %(query)s »"
+msgstr "نتائج البحث عن «%(query)s»"
+
+#: templates/catalog/_results.html
+msgid "%(counter)s produit"
+msgid_plural "%(counter)s produits"
+msgstr[0] "%(counter)s منتج"
+msgstr[1] "منتج واحد"
+msgstr[2] "منتجان"
+msgstr[3] "%(counter)s منتجات"
+msgstr[4] "%(counter)s منتجًا"
+msgstr[5] "%(counter)s منتج"
+
+#: templates/catalog/_results.html
+msgid "Pagination"
+msgstr "التنقل بين الصفحات"
+
+#: templates/catalog/_results.html
+msgid "Précédent"
+msgstr "السابق"
+
+#: templates/catalog/_results.html
+#, python-format
+msgid "Page %(n)s sur %(total)s"
+msgstr "الصفحة %(n)s من %(total)s"
+
+#: templates/catalog/_results.html
+msgid "Suivant"
+msgstr "التالي"
+
+#: templates/catalog/_results.html
+msgid "Aucun produit ne correspond à votre recherche."
+msgstr "لا يوجد منتج يطابق بحثك."
+
+#: templates/catalog/_results.html
+msgid "Essayez un autre mot ou retirez des filtres."
+msgstr "جرّب كلمة أخرى أو أزل بعض عوامل التصفية."
+
+#: templates/catalog/_product_card.html apps/catalog/views.py
+msgid "Rupture de stock"
+msgstr "نفد المخزون"
+
+#: templates/catalog/_product_card.html
+msgid "Stock limité"
+msgstr "كمية محدودة"
+
+#: templates/catalog/_product_card.html apps/catalog/views.py
+msgid "En stock"
+msgstr "متوفر"
+
+#: apps/catalog/views.py
+#, python-format
+msgid "Plus que %(n)s en stock"
+msgid_plural "Plus que %(n)s en stock"
+msgstr[0] "بقي %(n)s فقط"
+msgstr[1] "بقيت قطعة واحدة فقط"
+msgstr[2] "بقيت قطعتان فقط"
+msgstr[3] "بقيت %(n)s قطع فقط"
+msgstr[4] "بقيت %(n)s قطعة فقط"
+msgstr[5] "بقيت %(n)s قطعة فقط"
+
+#: apps/catalog/views.py
+#, python-format
+msgid "Économisez %(amount)s"
+msgstr "وفّر %(amount)s"
+
+#: apps/catalog/templatetags/money.py
+msgid "DA"
+msgstr "د.ج"
+
+#: templates/catalog/product_detail.html
+msgid "Aperçu gérant : ce produit n'est pas visible par les clients."
+msgstr "معاينة المسيّر: هذا المنتج غير ظاهر للزبائن."
+
+#: templates/catalog/product_detail.html
+msgid "Fil d’Ariane"
+msgstr "مسار التنقل"
+
+#: templates/catalog/product_detail.html
+msgid "Accueil"
+msgstr "الرئيسية"
+
+#: templates/catalog/product_detail.html
+msgid "Photos du produit"
+msgstr "صور المنتج"
+
+#: templates/catalog/product_detail.html
+#, python-format
+msgid "Photo %(n)s"
+msgstr "الصورة %(n)s"
+
+#: templates/catalog/product_detail.html
+msgid "Choisissez"
+msgstr "اختر"
+
+#: templates/catalog/product_detail.html
+msgid "vous payez en espèces au livreur."
+msgstr "تدفع نقدًا لعامل التوصيل."
+
+#: templates/catalog/product_detail.html
+msgid "frais selon votre wilaya, affichés avant de valider."
+msgstr "تختلف الرسوم حسب ولايتك وتظهر قبل التأكيد."
+
+#: templates/catalog/product_detail.html
+msgid "Confirmation par téléphone"
+msgstr "تأكيد عبر الهاتف"
+
+#: templates/catalog/product_detail.html
+msgid "avant l'envoi de votre colis."
+msgstr "قبل إرسال طردك."
+
+#: templates/catalog/product_detail.html
+msgid "Description"
+msgstr "الوصف"
+
+#: templates/catalog/product_detail.html
+msgid "Caractéristiques"
+msgstr "المواصفات"
+
+#: templates/catalog/product_detail.html
+msgid "Dans la même catégorie"
+msgstr "من نفس الفئة"
+
+#: templates/base.html templates/cart/cart.html
+msgid "Panier"
+msgstr "السلة"
+
+#: apps/cart/views.py
+msgid "Ce produit n'est pas disponible."
+msgstr "هذا المنتج غير متوفر."
+
+#: apps/cart/views.py
+msgid "Stock insuffisant pour cette quantité."
+msgstr "الكمية المتوفرة لا تكفي."
+
+#: apps/cart/views.py
+msgid "Votre panier est plein."
+msgstr "سلتك ممتلئة."
+
+#: apps/cart/views.py templates/cart/_added.html
+msgid "Ajouté au panier."
+msgstr "أُضيف إلى السلة."
+
+#: templates/cart/_added.html
+msgid "Voir le panier"
+msgstr "عرض السلة"
+
+#: templates/cart/cart.html templates/orders/checkout.html
+msgid "Votre panier"
+msgstr "سلتك"
+
+#: templates/cart/cart.html
+msgid "Indisponible dans cette quantité"
+msgstr "غير متوفر بهذه الكمية"
+
+#: templates/cart/cart.html templates/catalog/product_detail.html
+msgid "Quantité"
+msgstr "الكمية"
+
+#: templates/cart/cart.html
+msgid "OK"
+msgstr "تأكيد"
+
+#: templates/cart/cart.html
+msgid "Retirer"
+msgstr "حذف"
+
+#: templates/cart/cart.html templates/orders/_delivery.html
+msgid "Sous-total"
+msgstr "المجموع الفرعي"
+
+#: templates/cart/cart.html
+msgid ""
+"Les frais de livraison dépendent de votre wilaya et s'affichent à l'étape "
+"suivante."
+msgstr "تختلف رسوم التوصيل حسب ولايتك وتظهر في الخطوة التالية."
+
+#: templates/cart/cart.html
+msgid "Retirez ou réduisez les articles indisponibles pour continuer."
+msgstr "احذف المنتجات غير المتوفرة أو قلّل كميتها للمتابعة."
+
+#: templates/cart/cart.html
+msgid "Commander"
+msgstr "اطلب الآن"
+
+#: templates/cart/cart.html apps/orders/services.py
+msgid "Votre panier est vide."
+msgstr "سلتك فارغة."
+
+#: templates/catalog/product_detail.html
+msgid "Ajouter au panier"
+msgstr "أضف إلى السلة"
+
+#: apps/orders/forms.py
+msgid "Nom et prénom"
+msgstr "الاسم واللقب"
+
+#: apps/orders/forms.py
+msgid "Numéro de téléphone"
+msgstr "رقم الهاتف"
+
+#: apps/orders/forms.py
+msgid "Wilaya"
+msgstr "الولاية"
+
+#: apps/orders/forms.py
+msgid "Commune"
+msgstr "البلدية"
+
+#: apps/orders/forms.py templates/orders/_delivery.html
+msgid "Mode de livraison"
+msgstr "طريقة التوصيل"
+
+#: apps/orders/forms.py
+msgid "Adresse de livraison"
+msgstr "عنوان التوصيل"
+
+#: apps/orders/forms.py
+msgid "Remarque"
+msgstr "ملاحظة"
+
+#: apps/orders/forms.py
+msgid ""
+"Entrez un numéro de mobile algérien valide (05, 06 ou 07 suivi de 8 "
+"chiffres)."
+msgstr "أدخل رقم هاتف نقال جزائري صحيح (05 أو 06 أو 07 متبوعًا بـ 8 أرقام)."
+
+#: apps/orders/forms.py
+msgid "Le formulaire a expiré. Vérifiez vos informations et validez à nouveau."
+msgstr "انتهت صلاحية الاستمارة. تحقق من معلوماتك وأكّد الطلب مرة أخرى."
+
+#: apps/orders/forms.py
+msgid "Choisissez votre commune."
+msgstr "اختر بلديتك."
+
+#: apps/orders/forms.py
+msgid "Indiquez votre commune."
+msgstr "اكتب اسم بلديتك."
+
+#: apps/orders/forms.py
+msgid "Ce mode de livraison n'est pas disponible pour votre wilaya."
+msgstr "طريقة التوصيل هذه غير متاحة لولايتك."
+
+#: apps/orders/models.py apps/orders/views.py
+msgid "À domicile"
+msgstr "إلى المنزل"
+
+#: apps/orders/models.py
+msgid "Point relais"
+msgstr "نقطة الاستلام"
+
+#: apps/orders/views.py
+msgid "Point relais (stop-desk)"
+msgstr "نقطة الاستلام (المكتب)"
+
+#: apps/orders/models.py
+msgid "Nouvelle"
+msgstr "جديدة"
+
+#: apps/orders/models.py
+msgid "Confirmée"
+msgstr "مؤكدة"
+
+#: apps/orders/models.py
+msgid "Expédiée"
+msgstr "مُرسلة"
+
+#: apps/orders/models.py
+msgid "Livrée"
+msgstr "مُسلّمة"
+
+#: apps/orders/models.py
+msgid "Retournée"
+msgstr "مُرتجعة"
+
+#: apps/orders/models.py
+msgid "Annulée"
+msgstr "ملغاة"
+
+#: apps/orders/views.py
+msgid "Certains articles ne sont plus disponibles."
+msgstr "بعض المنتجات لم تعد متوفرة."
+
+#: apps/orders/views.py
+msgid "Un article vient d'être épuisé. Vérifiez votre panier avant de commander."
+msgstr "نفد أحد المنتجات للتو. راجع سلتك قبل الطلب."
+
+#: apps/orders/services.py
+msgid ""
+"Trop de commandes envoyées depuis cette connexion. Réessayez plus tard ou "
+"appelez-nous."
+msgstr "تم إرسال طلبات كثيرة من هذا الاتصال. أعد المحاولة لاحقًا أو اتصل بنا."
+
+#: apps/orders/services.py
+msgid ""
+"Vous avez déjà des commandes en cours. Nous vous appellerons pour les "
+"confirmer."
+msgstr "لديك طلبات قيد المعالجة. سنتصل بك لتأكيدها."
+
+#: apps/orders/services.py
+msgid "Ce mode de livraison n'est pas disponible pour cette wilaya."
+msgstr "طريقة التوصيل هذه غير متاحة لهذه الولاية."
+
+#: templates/orders/checkout.html
+msgid "Finaliser la commande"
+msgstr "إتمام الطلب"
+
+#: templates/orders/checkout.html
+msgid "Vos coordonnées"
+msgstr "معلوماتك"
+
+#: templates/orders/checkout.html
+msgid "Ex. Amina Benali"
+msgstr "مثال: أمينة بن علي"
+
+#: templates/orders/checkout.html
+msgid "Nous vous appelons sur ce numéro pour confirmer la commande."
+msgstr "سنتصل بك على هذا الرقم لتأكيد الطلب."
+
+#: templates/orders/checkout.html
+msgid "Choisissez votre wilaya"
+msgstr "اختر ولايتك"
+
+#: templates/orders/checkout.html
+msgid "La livraison n'est pas encore ouverte. Revenez bientôt."
+msgstr "التوصيل غير متاح بعد. عد قريبًا."
+
+#: templates/orders/checkout.html
+msgid "Rue, cité, bâtiment, repère…"
+msgstr "الشارع، الحي، العمارة، علامة مميزة…"
+
+#: templates/orders/checkout.html
+msgid "facultatif"
+msgstr "اختياري"
+
+#: templates/orders/checkout.html
+msgid "Ex. appeler après 17 h"
+msgstr "مثال: الاتصال بعد الساعة 17"
+
+#: templates/orders/checkout.html
+msgid "Confirmer la commande"
+msgstr "تأكيد الطلب"
+
+#: templates/orders/checkout.html
+msgid "Vos coordonnées servent uniquement à traiter et livrer votre commande."
+msgstr "تُستخدم معلوماتك فقط لمعالجة طلبك وتوصيله."
+
+#: templates/orders/checkout.html
+msgid "Modifier le panier"
+msgstr "تعديل السلة"
+
+#: templates/orders/_delivery.html
+msgid "Choisissez votre commune"
+msgstr "اختر بلديتك"
+
+#: templates/orders/_delivery.html templates/orders/confirmation.html
+msgid "Livraison"
+msgstr "التوصيل"
+
+#: templates/orders/_delivery.html templates/orders/confirmation.html
+msgid "À payer à la livraison"
+msgstr "المبلغ المستحق عند الاستلام"
+
+#: templates/orders/_delivery.html
+msgid "Choisissez votre wilaya pour voir les frais de livraison."
+msgstr "اختر ولايتك لعرض رسوم التوصيل."
+
+#: templates/orders/confirmation.html
+msgid "Commande reçue"
+msgstr "تم استلام الطلب"
+
+#: templates/orders/confirmation.html
+msgid "Commande annulée"
+msgstr "الطلب ملغى"
+
+#: templates/orders/confirmation.html
+msgid "Commande reçue, merci !"
+msgstr "تم استلام طلبك، شكرًا!"
+
+#: templates/orders/confirmation.html
+#, python-format
+msgid ""
+"Nous vous appellerons au <strong dir=\"ltr\">%(phone)s</strong> pour "
+"confirmer votre commande avant l'envoi."
+msgstr ""
+"سنتصل بك على الرقم <strong dir=\"ltr\">%(phone)s</strong> لتأكيد طلبك قبل "
+"الإرسال."
+
+#: templates/orders/confirmation.html
+msgid "Numéro de commande"
+msgstr "رقم الطلب"
+
+#: templates/orders/confirmation.html
+msgid "Statut"
+msgstr "الحالة"
+
+#: templates/orders/confirmation.html
+msgid "Récapitulatif"
+msgstr "ملخص الطلب"
+
+#: templates/orders/confirmation.html
+msgid "Appel de confirmation"
+msgstr "مكالمة التأكيد"
+
+#: templates/orders/confirmation.html
+msgid "gardez votre téléphone à portée."
+msgstr "أبقِ هاتفك قريبًا منك."
+
+#: templates/orders/confirmation.html
+msgid "Expédition"
+msgstr "الإرسال"
+
+#: templates/orders/confirmation.html
+msgid "le colis est remis au livreur."
+msgstr "يُسلَّم الطرد لعامل التوصيل."
+
+#: templates/orders/confirmation.html
+msgid "Réception"
+msgstr "الاستلام"
+
+#: templates/orders/confirmation.html
+msgid "vous payez le livreur en espèces."
+msgstr "تدفع لعامل التوصيل نقدًا."
+
+#: templates/orders/confirmation.html
+msgid "Cette page reste accessible pendant 7 jours via son lien."
+msgstr "تبقى هذه الصفحة متاحة لمدة 7 أيام عبر رابطها."
+
+#: templates/orders/confirmation.html
+msgid "Continuer mes achats"
+msgstr "مواصلة التسوق"
