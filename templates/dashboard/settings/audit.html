@@ -1,0 +1,38 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Journal{% endblock %}
+
+{% block content %}
+<h1 class="mb-2 text-[28px] font-extrabold tracking-tight">Journal d'audit</h1>
+<p class="mb-5 text-sm text-muted">Connexions, modifications et exports. Les entrées ne peuvent pas être modifiées.</p>
+<form method="get" class="mb-4 flex gap-2">
+  <label class="sr-only" for="q">Recherche</label>
+  <input id="q" type="search" name="q" value="{{ q }}" placeholder="Action, utilisateur ou objet" class="field h-10 max-w-sm">
+  <button class="btn-dark min-h-10">OK</button>
+</form>
+<section class="card overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead><tr><th class="cell-head">Date</th><th class="cell-head">Utilisateur</th><th class="cell-head">Action</th><th class="cell-head">Objet</th><th class="cell-head">Détails</th><th class="cell-head">IP</th></tr></thead>
+    <tbody>
+      {% for e in page_obj.object_list %}
+        <tr class="align-top">
+          <td class="cell text-muted">{{ e.created_at|date:"d/m/Y H:i:s" }}</td>
+          <td class="cell font-semibold">{{ e.actor_name|default:"—" }}</td>
+          <td class="cell">{{ e.action }}</td>
+          <td class="cell">{{ e.object_repr|default:"—" }}</td>
+          <td class="cell max-w-md text-xs whitespace-normal text-muted">{% if e.changes %}<code class="break-all">{{ e.changes }}</code>{% endif %}</td>
+          <td class="cell text-xs text-muted">{{ e.ip|default:"" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="px-3 py-10 text-center text-muted">Aucune entrée.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% if page_obj.has_other_pages %}
+<nav aria-label="Pagination" class="mt-5 flex justify-center gap-2">
+  {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}" class="btn-outline">Précédent</a>{% endif %}
+  <span class="btn pointer-events-none text-muted">Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}" class="btn-outline">Suivant</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

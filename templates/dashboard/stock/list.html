@@ -1,0 +1,68 @@
+{% extends "dashboard/base.html" %}
+{% load money %}
+{% block title %}Stock{% endblock %}
+
+{% block content %}
+<div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+  <h1 class="text-[28px] font-extrabold tracking-tight">Stock</h1>
+  <div class="flex flex-wrap gap-2">
+    <a href="{% url 'dashboard:stock_movements' %}" class="btn-outline">Mouvements</a>
+    {% if perms.inventory.add_stockmovement %}<a href="{% url 'dashboard:stock_adjust' %}" class="btn-primary">Réception / ajustement</a>{% endif %}
+  </div>
+</div>
+
+<div class="mb-5 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4">
+  <div class="card flex flex-col gap-1 p-[18px]"><span class="text-[13px] font-semibold text-muted">Références actives</span><span class="text-[26px] font-extrabold tabular-nums">{{ totals.skus }}</span></div>
+  <div class="card flex flex-col gap-1 p-[18px]"><span class="text-[13px] font-semibold text-muted">Stock bas</span><span class="text-[26px] font-extrabold text-warn tabular-nums">{{ totals.low }}</span></div>
+  <div class="card flex flex-col gap-1 p-[18px]"><span class="text-[13px] font-semibold text-muted">Ruptures</span><span class="text-[26px] font-extrabold text-sale tabular-nums">{{ totals.out }}</span></div>
+  {% if can_see_cost %}
+  <div class="card flex flex-col gap-1 p-[18px]"><span class="text-[13px] font-semibold text-muted">Valeur du stock (coût)</span><span class="text-[26px] font-extrabold tabular-nums">{{ totals.cost|default:0|dzd }}</span>{% if totals.missing_cost %}<span class="text-xs text-warn">{{ totals.missing_cost }} référence(s) sans coût</span>{% endif %}</div>
+  {% endif %}
+  <div class="card flex flex-col gap-1 p-[18px]"><span class="text-[13px] font-semibold text-muted">Valeur au prix de vente</span><span class="text-[26px] font-extrabold tabular-nums">{{ totals.retail|default:0|dzd }}</span></div>
+</div>
+
+<div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+  <nav aria-label="Filtre" class="flex flex-wrap gap-1.5">
+    <a href="?" class="chip{% if not view %} chip-active{% endif %}">Tout</a>
+    <a href="?filtre=bas" class="chip{% if view == 'bas' %} chip-active{% endif %}">Stock bas et ruptures</a>
+    <a href="?filtre=rupture" class="chip{% if view == 'rupture' %} chip-active{% endif %}">Ruptures</a>
+    <a href="?filtre=inactifs" class="chip{% if view == 'inactifs' %} chip-active{% endif %}">Variantes désactivées</a>
+  </nav>
+  <form method="get" class="flex gap-2">
+    {% if view %}<input type="hidden" name="filtre" value="{{ view }}">{% endif %}
+    <label class="sr-only" for="q">Recherche</label>
+    <input id="q" type="search" name="q" value="{{ q }}" placeholder="SKU ou produit" class="field h-10 w-56">
+    <button class="btn-dark min-h-10">OK</button>
+  </form>
+</div>
+
+<section class="card overflow-x-auto">
+  <table class="w-full text-sm tabular-nums">
+    <thead><tr><th class="cell-head">SKU</th><th class="cell-head">Produit / variante</th><th class="cell-head text-end">En stock</th><th class="cell-head text-end">Réservé</th><th class="cell-head text-end">Disponible</th><th class="cell-head text-end">Seuil</th><th class="cell-head">État</th>{% if can_see_cost %}<th class="cell-head text-end">Coût unit.</th>{% endif %}<th class="cell-head"><span class="sr-only">Action</span></th></tr></thead>
+    <tbody>
+      {% for v in page_obj.object_list %}
+        <tr class="hover:bg-[#f1f6f3]">
+          <td class="cell text-[13px] text-muted">{{ v.sku }}</td>
+          <td class="cell font-semibold"><a href="{{ v.product.get_dashboard_url }}">{{ v }}</a></td>
+          <td class="cell text-end">{{ v.qty_on_hand }}</td>
+          <td class="cell text-end text-muted">{{ v.qty_reserved }}</td>
+          <td class="cell text-end font-extrabold">{{ v.avail }}</td>
+          <td class="cell text-end text-muted">{{ v.low_stock_threshold }}</td>
+          <td class="cell">{% if v.avail <= 0 %}<span class="badge bg-sale-soft text-sale">Rupture</span>{% elif v.avail <= v.low_stock_threshold %}<span class="badge bg-warn-soft text-warn">Stock bas</span>{% else %}<span class="badge bg-brand-soft text-brand">OK</span>{% endif %}</td>
+          {% if can_see_cost %}<td class="cell text-end">{{ v.cost_price|dzd|default:"—" }}</td>{% endif %}
+          <td class="cell text-end">{% if perms.inventory.add_stockmovement %}<a href="{% url 'dashboard:stock_adjust' %}?variante={{ v.pk }}" class="btn-outline min-h-9 px-3 text-sm">Ajuster</a>{% endif %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="9" class="px-3 py-10 text-center text-muted">Rien à afficher.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% if page_obj.has_other_pages %}
+<nav aria-label="Pagination" class="mt-5 flex justify-center gap-2">
+  {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}" class="btn-outline">Précédent</a>{% endif %}
+  <span class="btn pointer-events-none text-muted">Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}" class="btn-outline">Suivant</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

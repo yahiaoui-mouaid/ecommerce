@@ -93,3 +93,49 @@ def customer(wilaya):
         "delivery_type": "home",
         "customer_note": "",
     }
+
+
+def make_manager(username, role=None, **kwargs):
+    from django.contrib.auth import get_user_model
+    from django.contrib.auth.models import Group
+
+    user = get_user_model().objects.create_user(
+        username, password="un-mot-de-passe-solide", **kwargs
+    )
+    if role:
+        user.groups.add(Group.objects.get(name=role))
+    return user
+
+
+def login_verified(client, user):
+    """Log in with a confirmed TOTP device, as if the 2FA step had been passed."""
+    import time
+
+    from django_otp import DEVICE_ID_SESSION_KEY
+    from django_otp.plugins.otp_totp.models import TOTPDevice
+
+    device = TOTPDevice.objects.create(user=user, name="test", confirmed=True)
+    client.force_login(user)
+    session = client.session
+    session[DEVICE_ID_SESSION_KEY] = device.persistent_id
+    session["dashboard_started"] = session["dashboard_last_seen"] = time.time()
+    session.save()
+    return device
+
+
+@pytest.fixture
+def owner(db, client):
+    from apps.accounts.roles import OWNER
+
+    user = make_manager("proprio", OWNER, email="proprio@example.com")
+    login_verified(client, user)
+    return user
+
+
+@pytest.fixture
+def superadmin(db, client):
+    from django.contrib.auth import get_user_model
+
+    user = get_user_model().objects.create_superuser("admin", password="x" * 20)
+    login_verified(client, user)
+    return user

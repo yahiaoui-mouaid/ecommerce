@@ -1,0 +1,8 @@
+<fieldset class="grid gap-3 rounded-lg border border-line p-4 sm:grid-cols-2 lg:grid-cols-4">
+  <legend class="px-1 text-sm font-semibold">{% if vform.instance.pk %}{{ vform.instance.sku }}{% if vform.instance.pk %} · en stock {{ vform.instance.qty_on_hand }}, réservé {{ vform.instance.qty_reserved }}{% endif %}{% else %}Nouvelle variante{% endif %}</legend>
+  {% for hidden in vform.hidden_fields %}{{ hidden }}{% endfor %}
+  {% for error in vform.non_field_errors %}<p class="text-xs font-semibold text-sale sm:col-span-2 lg:col-span-4">{{ error }}</p>{% endfor %}
+  {% for field in vform.visible_fields %}
+    <div class="flex flex-col gap-1">{% include "dashboard/_field.html" %}</div>
+  {% endfor %}
+</fieldset>

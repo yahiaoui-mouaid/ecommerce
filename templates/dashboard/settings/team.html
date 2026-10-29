@@ -1,0 +1,32 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Équipe{% endblock %}
+
+{% block content %}
+<div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+  <h1 class="text-[28px] font-extrabold tracking-tight">Équipe</h1>
+  <a href="{% url 'dashboard:team_new' %}" class="btn-primary">+ Nouveau gérant</a>
+</div>
+<section class="card mb-5 overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead><tr><th class="cell-head">Utilisateur</th><th class="cell-head">Nom</th><th class="cell-head">Rôle</th><th class="cell-head">2FA</th><th class="cell-head">Dernière connexion</th><th class="cell-head">État</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+        <tr>
+          <td class="cell font-semibold"><a href="{% url 'dashboard:team_edit' u.pk %}">{{ u.username }}</a></td>
+          <td class="cell">{{ u.get_full_name|default:"—" }}</td>
+          <td class="cell">{{ u.role|default:"Aucun accès" }}</td>
+          <td class="cell">{% if u.pk in with_2fa %}<span class="badge bg-brand-soft text-brand">Activée</span>{% else %}<span class="badge bg-warn-soft text-warn">À configurer</span>{% endif %}</td>
+          <td class="cell text-muted">{{ u.last_login|date:"d/m/Y H:i"|default:"Jamais" }}</td>
+          <td class="cell">{% if u.is_active %}Actif{% else %}<span class="text-muted">Désactivé</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="card p-5">
+  <h2 class="mb-3 text-[17px] font-bold">Rôles</h2>
+  <dl class="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[180px_1fr]">
+    {% for name, text in roles.items %}<dt class="font-semibold">{{ name }}</dt><dd class="text-muted">{{ text }}</dd>{% endfor %}
+  </dl>
+</section>
+{% endblock %}

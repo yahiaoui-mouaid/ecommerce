@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Livraison{% endblock %}
+
+{% block content %}
+<h1 class="mb-2 text-[28px] font-extrabold tracking-tight">Tarifs de livraison</h1>
+<p class="mb-5 max-w-2xl text-sm text-muted">Cochez « Livrable » et indiquez au moins un tarif pour qu'une wilaya apparaisse au moment de la commande. Laissez un tarif vide si ce mode n'est pas proposé.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ formset.management_form }}
+  {% if formset.non_form_errors %}<p role="alert" class="mb-3 rounded-lg bg-sale-soft p-3 text-sm font-semibold text-sale">{{ formset.non_form_errors }}</p>{% endif %}
+  <section class="card overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr><th class="cell-head">Wilaya</th><th class="cell-head">Livrable</th><th class="cell-head">À domicile (DA)</th><th class="cell-head">Point relais (DA)</th><th class="cell-head">Délai (jours)</th></tr></thead>
+      <tbody>
+        {% for f in formset.forms %}
+          <tr class="{% if f.instance.is_deliverable %}bg-[#f1f6f3]{% endif %}">
+            <td class="cell font-semibold">{{ f.id }}{{ f.instance }}</td>
+            <td class="cell"><label class="sr-only" for="{{ f.is_deliverable.id_for_label }}">Livrable — {{ f.instance.name_fr }}</label>{{ f.is_deliverable }}{% for e in f.is_deliverable.errors %}<p class="text-xs font-semibold text-sale">{{ e }}</p>{% endfor %}</td>
+            <td class="cell"><label class="sr-only" for="{{ f.home_fee.id_for_label }}">À domicile — {{ f.instance.name_fr }}</label><div class="w-28">{{ f.home_fee }}</div>{% for e in f.home_fee.errors %}<p class="text-xs font-semibold text-sale">{{ e }}</p>{% endfor %}</td>
+            <td class="cell"><label class="sr-only" for="{{ f.stopdesk_fee.id_for_label }}">Point relais — {{ f.instance.name_fr }}</label><div class="w-28">{{ f.stopdesk_fee }}</div>{% for e in f.stopdesk_fee.errors %}<p class="text-xs font-semibold text-sale">{{ e }}</p>{% endfor %}</td>
+            <td class="cell"><label class="sr-only" for="{{ f.estimated_days.id_for_label }}">Délai — {{ f.instance.name_fr }}</label><div class="w-20">{{ f.estimated_days }}</div></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <button type="submit" class="btn-primary mt-4">Enregistrer les tarifs</button>
+</form>
+{% endblock %}

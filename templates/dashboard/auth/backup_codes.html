@@ -1,0 +1,11 @@
+{% extends "dashboard/auth/base_auth.html" %}
+{% block title %}Codes de secours{% endblock %}
+
+{% block content %}
+<h1 class="mb-1 text-xl font-bold">Vos codes de secours</h1>
+<p class="mb-4 text-sm leading-relaxed text-muted">Si vous perdez votre téléphone, chaque code permet <strong>une</strong> connexion. Notez-les sur papier et gardez-les en lieu sûr. Ils ne seront plus affichés.</p>
+<ul class="mb-5 grid grid-cols-2 gap-2 rounded-lg bg-panel p-4 font-mono text-[15px]" dir="ltr">
+  {% for code in codes %}<li class="select-all">{{ code }}</li>{% endfor %}
+</ul>
+<a href="{% url 'dashboard:home' %}" class="btn-primary w-full">J'ai noté mes codes</a>
+{% endblock %}

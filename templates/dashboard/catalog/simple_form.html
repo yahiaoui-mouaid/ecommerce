@@ -1,0 +1,13 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<a href="{% url back %}" class="text-sm">← Retour</a>
+<h1 class="mt-2 mb-5 text-[28px] font-extrabold tracking-tight">{{ title }}</h1>
+<form method="post" class="card flex max-w-xl flex-col gap-4 p-5">
+  {% csrf_token %}
+  {% for error in form.non_field_errors %}<p role="alert" class="rounded-lg bg-sale-soft p-3 text-sm font-semibold text-sale">{{ error }}</p>{% endfor %}
+  {% for field in form.visible_fields %}<div class="flex flex-col gap-1">{% include "dashboard/_field.html" %}</div>{% endfor %}
+  <button type="submit" class="btn-primary self-start">Enregistrer</button>
+</form>
+{% endblock %}

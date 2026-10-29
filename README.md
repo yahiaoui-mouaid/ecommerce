@@ -21,7 +21,9 @@ uv run python manage.py runserver
 ```
 
 - Shop: http://127.0.0.1:8000/ (French) and http://127.0.0.1:8000/ar/ (Arabic, right to left)
-- Emergency admin: http://127.0.0.1:8000/gestion-admin/ (path set by `DJANGO_ADMIN_URL`)
+- Manager dashboard: http://127.0.0.1:8000/gestion/ (password, then mandatory 2FA)
+- Emergency admin: http://127.0.0.1:8000/gestion-admin/ (path set by `DJANGO_ADMIN_URL`; needs a
+  2FA-verified session, so sign in through `/gestion/` first)
 
 ### Checks
 
@@ -54,7 +56,7 @@ uv run python manage.py import_communes path/to/communes.csv
 
 ### Catalog
 
-Until the manager dashboard arrives (Phase 3), products are managed in the admin:
+Products are managed in the dashboard (`/gestion/produits/`):
 categories (one level of sub-categories), brands, and products with their variants
 (SKU, price, sale price and dates, cost, stock), photos and specifications. A product
 can only be published once it has an active variant.
@@ -84,10 +86,11 @@ order keeps a copy of names, prices and costs so later catalog edits never chang
   transaction with row locks, so the last unit can never be sold twice. Cancelling releases
   the reservation, shipping deducts the stock, a returned parcel can be restocked or written
   off. Every change is a row in the stock ledger (`apps/inventory/services.py` is the only
-  code that changes quantities). Managers add stock in the admin under
-  *Inventaire › Mouvements de stock › Ajouter* (receipt, correction or loss, reason required).
+  code that changes quantities). Managers add stock in the dashboard under
+  *Stock › Réception / ajustement* (receipt, correction or loss, reason required).
 - **Statuses**: new → confirmed → shipped → delivered, or cancelled (before shipping) /
-  returned (after). The admin offers these as actions; orders are never edited directly.
+  returned (after), handled from the order page in the dashboard; orders are never edited
+  directly.
 - **Anti-spam**: hidden honeypot field, signed form timestamp (too fast or older than 2 h is
   refused), at most `ORDER_MAX_PER_IP_PER_HOUR` orders per connection (keyed IP hash, no raw IP
   stored), at most `ORDER_MAX_OPEN_PER_PHONE` open orders per phone, and a second open order
@@ -103,7 +106,41 @@ order keeps a copy of names, prices and costs so later catalog edits never chang
 uv run python manage.py expire_unconfirmed_orders
 ```
 
-To test checkout locally, enable at least one wilaya (fees + "livrable") in the admin.
+To test checkout locally, enable at least one wilaya in *Gestion › Livraison*.
+
+### Manager dashboard
+
+`/gestion/` is the shop's back office, in French.
+
+- **Sign-in**: username and password (5 failures lock the account + IP for 1 h), then a
+  6-digit code from an authenticator app. 2FA is mandatory: at first sign-in the manager
+  scans a QR code and receives 10 single-use backup codes. Every page re-checks the session;
+  it ends after 45 min of inactivity and after 12 h at most.
+- **Roles** (groups, kept in sync after every `migrate`):
+  - *Propriétaire*: everything, including cost prices, stock value, CSV exports, delivery
+    fees, team and the audit log.
+  - *Gérant*: orders, products, categories, brands and stock. No costs, no exports.
+  - *Agent commandes*: orders only.
+- **Sections**: home (what to do today), orders (filters, call log, confirm, ship with tracking
+  number, deliver, return, cancel with reason, printable delivery slip, CSV export with
+  contact details only on request), products (variants, prices and sales, initial stock,
+  specifications, photos), categories and brands, stock (levels, low stock, value,
+  adjustments, ledger), delivery fees per wilaya, team (create managers, roles, reset 2FA),
+  my account (password, backup codes) and the audit log.
+- **Access control**: every dashboard view declares its permission; a test fails if one does
+  not, and a middleware refuses every `/gestion/` page to anyone not signed in with 2FA.
+- **Audit log**: sign-ins (and failures, without the password), 2FA events, order actions,
+  product and price changes, stock adjustments, photo changes, exports, delivery fees and team
+  changes, with the manager's IP.
+
+First run: `createsuperuser`, then open `/gestion/` and set up 2FA. Create the other managers
+from *Équipe*.
+
+Daily low-stock email to managers who handle stock (needs an email address on their account):
+
+```bash
+uv run python manage.py send_low_stock_digest
+```
 
 ## Project layout
 
@@ -117,7 +154,10 @@ To test checkout locally, enable at least one wilaya (fees + "livrable") in the 
 | `apps/inventory` | Stock ledger and the stock service (reserve, release, ship, returns, adjustments) |
 | `apps/cart` | Session cart |
 | `apps/orders` | Checkout, orders, status workflow, confirmation page, expiry command |
-| `apps/finance`, `analytics`, `dashboard`, `audit` | Filled in by later phases |
+| `apps/dashboard` | Manager back office: 2FA sign-in, access guard, all dashboard screens |
+| `apps/audit` | Audit log |
+| `apps/accounts` roles | `roles.py`: the three roles and their permissions |
+| `apps/finance`, `analytics` | Filled in by later phases |
 | `templates/` | Base layout (FR/AR), pages, error pages |
 | `frontend/app.css` | Tailwind source with the design tokens |
 | `scripts/vendor.mjs` | Copies HTMX, Alpine and fonts into `static/vendor` (self-hosted, no CDN) |
@@ -134,10 +174,11 @@ docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod exec web 
 Caddy obtains the HTTPS certificate automatically for `SITE_DOMAIN`. The web container runs
 migrations and `collectstatic` on start. PostgreSQL is not exposed outside the Docker network.
 
-Add the order expiry job to the server's crontab (hourly):
+Add the scheduled jobs to the server's crontab (order expiry hourly, low-stock email daily):
 
 ```text
 0 * * * * cd /srv/boutique && docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod exec -T web python manage.py expire_unconfirmed_orders
+0 8 * * * cd /srv/boutique && docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod exec -T web python manage.py send_low_stock_digest
 ```
 
-Backups, monitoring and two-factor login are later roadmap phases and are required before launch.
+Backups and monitoring are later roadmap phases and are required before launch.

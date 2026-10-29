@@ -1,0 +1,23 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Mon compte{% endblock %}
+
+{% block content %}
+<h1 class="mb-5 text-[28px] font-extrabold tracking-tight">Mon compte</h1>
+<div class="flex flex-wrap items-start gap-5">
+  <form method="post" class="card flex max-w-md flex-[2_1_340px] flex-col gap-4 p-5">
+    {% csrf_token %}
+    <h2 class="text-[17px] font-bold">Changer le mot de passe</h2>
+    {% for field in form.visible_fields %}<div class="flex flex-col gap-1">{% include "dashboard/_field.html" %}</div>{% endfor %}
+    <button type="submit" class="btn-primary self-start">Changer</button>
+  </form>
+  <section class="card flex flex-[1_1_280px] flex-col gap-3 p-5">
+    <h2 class="text-[17px] font-bold">Codes de secours</h2>
+    <p class="text-sm">Il vous reste <strong>{{ backup_left }}</strong> code(s) de secours.</p>
+    <form method="post" action="{% url 'dashboard:account_backup_codes' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn-outline">Générer de nouveaux codes</button>
+    </form>
+    <p class="text-xs text-muted">Les anciens codes ne fonctionneront plus.</p>
+  </section>
+</div>
+{% endblock %}

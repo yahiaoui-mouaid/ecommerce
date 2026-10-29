@@ -2,7 +2,6 @@ import io
 import re
 
 import pytest
-from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -103,9 +102,7 @@ def test_deleting_a_photo_removes_its_files(make_product, django_capture_on_comm
     assert not default_storage.exists(images.path_for(key, 320))
 
 
-def test_admin_product_page_has_no_inline_scripts(client, make_product):
-    admin = get_user_model().objects.create_superuser("admin", password="x" * 20)
-    client.force_login(admin)
+def test_admin_product_page_has_no_inline_scripts(client, make_product, superadmin):
     from django.conf import settings
 
     html = client.get(f"/{settings.ADMIN_URL}catalog/product/{make_product().pk}/change/").content

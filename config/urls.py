@@ -2,10 +2,13 @@ from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
+from django_otp.admin import OTPAdminSite
 
 from apps.catalog import views as catalog_views
 from apps.core import views as core_views
 
+# The emergency admin also requires a 2FA-verified session (set up through /gestion/).
+admin.site.__class__ = OTPAdminSite
 admin.site.site_header = "Administration de secours"
 admin.site.site_title = "Administration"
 
@@ -13,6 +16,7 @@ urlpatterns = [
     path("healthz", core_views.healthz, name="healthz"),
     path("i18n/", include("django.conf.urls.i18n")),
     path(settings.ADMIN_URL, admin.site.urls),
+    path("gestion/", include("apps.dashboard.urls")),
 ]
 
 # French at "/", Arabic under "/ar/".

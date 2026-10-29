@@ -1,0 +1,7 @@
+<div class="grid items-end gap-2 sm:grid-cols-[1fr_2fr_90px_auto]">
+  {% for hidden in sform.hidden_fields %}{{ hidden }}{% endfor %}
+  <div class="flex flex-col gap-1">{% include "dashboard/_field.html" with field=sform.label %}</div>
+  <div class="flex flex-col gap-1">{% include "dashboard/_field.html" with field=sform.value %}</div>
+  <div class="flex flex-col gap-1">{% include "dashboard/_field.html" with field=sform.position %}</div>
+  {% if sform.instance.pk %}<div class="flex flex-col gap-1">{% include "dashboard/_field.html" with field=sform.DELETE %}</div>{% else %}<span></span>{% endif %}
+</div>

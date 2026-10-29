@@ -1,7 +1,6 @@
 from datetime import timedelta
 
 import pytest
-from django.contrib.auth import get_user_model
 from django.utils import timezone
 
 from apps.locations.models import Commune
@@ -235,9 +234,8 @@ def test_client_ip_trusts_only_the_configured_proxy(rf, settings):
 # --- Admin ----------------------------------------------------------------------
 
 
-def test_admin_stock_adjustment_goes_through_the_ledger(client, stocked, settings):
-    admin = get_user_model().objects.create_superuser("admin", password="x" * 20)
-    client.force_login(admin)
+def test_admin_stock_adjustment_goes_through_the_ledger(client, stocked, settings, superadmin):
+    admin = superadmin
     variant = stocked(qty=0)
     url = f"/{settings.ADMIN_URL}inventory/stockmovement/add/"
     response = client.post(
@@ -256,13 +254,11 @@ def test_admin_stock_adjustment_goes_through_the_ledger(client, stocked, setting
     assert variant.qty_on_hand == 7
 
 
-def test_admin_order_actions_use_the_workflow(client, stocked, wilaya, settings):
-    admin = get_user_model().objects.create_superuser("admin", password="x" * 20)
+def test_admin_order_actions_use_the_workflow(client, stocked, wilaya, settings, superadmin):
+    admin = superadmin
     add(client, stocked(qty=5))
     client.post("/commander/", checkout_data(wilaya))
     order = Order.objects.get()
-
-    client.force_login(admin)
     client.post(
         f"/{settings.ADMIN_URL}orders/order/",
         {"action": "confirm", "_selected_action": [order.pk]},

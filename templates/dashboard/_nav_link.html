@@ -1,0 +1,5 @@
+{% if match in section or match2 and match2 in section %}{% firstof "1" as active %}{% endif %}
+<a href="{{ href }}" {% if active %}aria-current="page"{% endif %} class="flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium no-underline {% if active %}bg-brand text-white{% else %}text-[#c9d3ce] hover:bg-[#25312b] hover:text-white{% endif %}">
+  {{ label }}
+  {% if count %}<span class="ms-auto rounded-full px-2 py-px text-xs font-bold text-white {% if warn %}bg-warn{% else %}bg-[#2e3b34]{% endif %}">{{ count }}</span>{% endif %}
+</a>

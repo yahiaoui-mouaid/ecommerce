@@ -1,0 +1,101 @@
+{% extends "dashboard/base.html" %}
+{% load money dashboard %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="text-sm text-muted">{% now "l j F Y" %}</p>
+    <h1 class="mt-1 text-[28px] font-extrabold tracking-tight">Aujourd'hui</h1>
+  </div>
+  {% if perms.catalog.add_product %}<a href="{% url 'dashboard:product_new' %}" class="btn-primary">+ Nouveau produit</a>{% endif %}
+</div>
+
+<div class="mb-6 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+  <a href="{% url 'dashboard:orders' %}?statut=new" class="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-[18px] text-ink no-underline hover:border-line-strong">
+    <span class="text-[13px] font-semibold text-muted">À confirmer par téléphone</span>
+    <span class="text-[28px] font-extrabold tabular-nums">{{ new_count }}</span>
+    {% if oldest_new %}<span class="text-[13px] font-semibold text-info">Plus ancienne : il y a {{ oldest_new.created_at|timesince }}</span>{% endif %}
+  </a>
+  <a href="{% url 'dashboard:orders' %}?statut=confirmed" class="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-[18px] text-ink no-underline hover:border-line-strong">
+    <span class="text-[13px] font-semibold text-muted">Confirmées, à expédier</span>
+    <span class="text-[28px] font-extrabold tabular-nums">{{ to_ship }}</span>
+  </a>
+  {% if perms.inventory.view_stockmovement %}
+  <a href="{% url 'dashboard:stock' %}?filtre=bas" class="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-[18px] text-ink no-underline hover:border-line-strong">
+    <span class="text-[13px] font-semibold text-muted">Stock bas / ruptures</span>
+    <span class="text-[28px] font-extrabold tabular-nums">{{ low_count }} <span class="text-base font-semibold text-muted">bas · {{ out_count }} rupture{{ out_count|pluralize }}</span></span>
+  </a>
+  {% endif %}
+  <div class="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-[18px]">
+    <span class="text-[13px] font-semibold text-muted">Livraisons réussies · 30 j</span>
+    <span class="text-[28px] font-extrabold tabular-nums">{% if delivery_rate is not None %}{{ delivery_rate }} %{% else %}—{% endif %}</span>
+    <span class="text-[13px] text-muted">Confirmation : {% if confirmation_rate is not None %}{{ confirmation_rate }} %{% else %}—{% endif %}</span>
+  </div>
+</div>
+
+<section class="mb-6 rounded-xl border border-line bg-white p-5">
+  <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+    <h2 class="text-[17px] font-bold">Commandes des 7 derniers jours</h2>
+    <span class="text-[13px] text-muted">L'argent réellement encaissé apparaîtra avec le module Finances.</span>
+  </div>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
+    {% for stage in funnel %}
+      <div class="flex flex-col gap-2">
+        <span class="text-[13px] font-semibold text-muted">{{ stage.label }} · {{ stage.count }}</span>
+        <span class="text-xl font-extrabold tabular-nums">{{ stage.total|dzd }}</span>
+        <progress max="100" value="{{ stage.pct }}" class="h-2.5 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-info [&::-webkit-progress-bar]:bg-placeholder [&::-webkit-progress-value]:bg-info">{{ stage.pct }} %</progress>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="flex flex-wrap items-start gap-6">
+  <section class="min-w-0 flex-[999_1_520px] rounded-xl border border-line bg-white p-5">
+    <div class="mb-2 flex items-center justify-between">
+      <h2 class="text-[17px] font-bold">À confirmer par téléphone</h2>
+      <a href="{% url 'dashboard:orders' %}" class="text-sm font-semibold">Toutes les commandes</a>
+    </div>
+    {% if queue %}
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm tabular-nums">
+        <thead><tr class="border-b border-line text-start text-xs tracking-wide text-muted uppercase"><th class="px-3 py-2.5 text-start">Réf.</th><th class="px-3 py-2.5 text-start">Client</th><th class="px-3 py-2.5 text-start">Wilaya</th><th class="px-3 py-2.5 text-end">Total</th><th class="px-3 py-2.5 text-start">Reçue</th><th class="px-3 py-2.5 text-start">Appels</th></tr></thead>
+        <tbody>
+          {% for o in queue %}
+          <tr class="border-b border-placeholder">
+            <td class="px-3 py-3 font-bold whitespace-nowrap"><a href="{% url 'dashboard:order_detail' o.public_ref %}">{{ o.public_ref }}</a>{% if o.is_flagged %} <span class="rounded-full bg-warn-soft px-2 text-xs text-warn">à vérifier</span>{% endif %}</td>
+            <td class="px-3 py-3 whitespace-nowrap">{{ o.customer_name }}</td>
+            <td class="px-3 py-3 whitespace-nowrap">{{ o.wilaya }}</td>
+            <td class="px-3 py-3 text-end font-semibold whitespace-nowrap">{{ o.total|dzd }}</td>
+            <td class="px-3 py-3 whitespace-nowrap text-muted">il y a {{ o.created_at|timesince }}</td>
+            <td class="px-3 py-3">{{ o.call_attempts }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p class="py-6 text-center text-sm text-muted">Aucune commande en attente.</p>
+    {% endif %}
+  </section>
+
+  {% if perms.inventory.view_stockmovement %}
+  <section class="min-w-0 flex-[1_1_320px] rounded-xl border border-line bg-white p-5">
+    <div class="mb-2 flex items-center justify-between">
+      <h2 class="text-[17px] font-bold">Alertes de stock</h2>
+      <a href="{% url 'dashboard:stock' %}?filtre=bas" class="text-sm font-semibold">Stock</a>
+    </div>
+    <ul>
+      {% for v in low_stock %}
+        <li class="flex items-center justify-between gap-3 border-b border-placeholder py-3">
+          <span class="flex min-w-0 flex-col"><span class="text-sm font-semibold">{{ v }}</span><span class="text-xs text-muted">{{ v.sku }} · seuil {{ v.low_stock_threshold }}</span></span>
+          {% if v.avail <= 0 %}<span class="shrink-0 rounded-full bg-sale-soft px-2.5 py-0.5 text-xs font-bold text-sale">Rupture</span>
+          {% else %}<span class="shrink-0 rounded-full bg-warn-soft px-2.5 py-0.5 text-xs font-bold text-warn">{{ v.avail }} dispo.</span>{% endif %}
+        </li>
+      {% empty %}
+        <li class="py-6 text-center text-sm text-muted">Aucune alerte.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

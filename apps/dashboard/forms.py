@@ -1,0 +1,164 @@
+from django import forms
+from django.forms import inlineformset_factory
+from django.utils.text import slugify
+
+from apps.catalog.models import (
+    Brand,
+    Category,
+    Product,
+    ProductSpecification,
+    ProductVariant,
+)
+
+DATETIME = forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M")
+
+
+class StyledMixin:
+    """Give every widget the dashboard's input styles."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            widget = field.widget
+            if isinstance(widget, forms.CheckboxInput):
+                widget.attrs.setdefault("class", "size-4 accent-brand")
+            elif isinstance(widget, forms.Textarea):
+                widget.attrs.setdefault("class", "field h-auto py-2")
+                widget.attrs.setdefault("rows", 4)
+            elif not isinstance(widget, forms.HiddenInput):
+                widget.attrs.setdefault("class", "field h-10")
+
+
+def unique_slug(model, value, exclude_pk=None):
+    base = slugify(value)[:120] or "element"
+    slug, n = base, 2
+    while model.objects.filter(slug=slug).exclude(pk=exclude_pk).exists():
+        slug, n = f"{base}-{n}", n + 1
+    return slug
+
+
+class SlugMixin:
+    """Fill an empty slug from the name, keeping it unique."""
+
+    def clean_slug(self):
+        slug = self.cleaned_data.get("slug") or ""
+        source = slug or self.cleaned_data.get("name") or self.data.get(self.add_prefix("name"), "")
+        model = self._meta.model
+        if slug and model.objects.filter(slug=slug).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError("Cette adresse est déjà utilisée.")
+        return slug or unique_slug(model, source, self.instance.pk)
+
+
+class ProductForm(SlugMixin, StyledMixin, forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = [
+            "name",
+            "slug",
+            "category",
+            "brand",
+            "status",
+            "is_featured",
+            "short_description",
+            "description",
+        ]
+        labels = {"slug": "Adresse (laisser vide pour la générer)"}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["slug"].required = False
+        self.fields["category"].queryset = Category.objects.filter(is_active=True)
+        self.fields["brand"].queryset = Brand.objects.filter(is_active=True)
+
+
+class VariantForm(StyledMixin, forms.ModelForm):
+    initial_stock = forms.IntegerField(
+        label="Stock initial", min_value=0, required=False, help_text="Enregistré comme réception."
+    )
+
+    class Meta:
+        model = ProductVariant
+        fields = [
+            "sku",
+            "label",
+            "price",
+            "sale_price",
+            "sale_starts_at",
+            "sale_ends_at",
+            "cost_price",
+            "low_stock_threshold",
+            "position",
+            "is_active",
+        ]
+        widgets = {"sale_starts_at": DATETIME, "sale_ends_at": DATETIME}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            del self.fields["initial_stock"]
+
+    def clean(self):
+        cleaned = super().clean()
+        price, sale = cleaned.get("price"), cleaned.get("sale_price")
+        if price is not None and price <= 0:
+            self.add_error("price", "Le prix doit être positif.")
+        if sale is not None and price is not None and not 0 < sale < price:
+            self.add_error("sale_price", "Le prix promo doit être inférieur au prix.")
+        start, end = cleaned.get("sale_starts_at"), cleaned.get("sale_ends_at")
+        if start and end and end <= start:
+            self.add_error("sale_ends_at", "La fin doit être après le début.")
+        return cleaned
+
+
+def variant_formset_class(can_see_cost: bool, new_product: bool):
+    fields = [f for f in VariantForm.Meta.fields if can_see_cost or f != "cost_price"]
+    return inlineformset_factory(
+        Product,
+        ProductVariant,
+        form=VariantForm,
+        fields=fields,
+        extra=1 if new_product else 0,
+        min_num=1,
+        validate_min=True,
+        can_delete=False,  # variants with orders cannot be deleted; deactivate them instead
+    )
+
+
+class SpecificationForm(StyledMixin, forms.ModelForm):
+    class Meta:
+        model = ProductSpecification
+        fields = ["label", "value", "position"]
+
+
+SpecificationFormSet = inlineformset_factory(
+    Product, ProductSpecification, form=SpecificationForm, extra=1, can_delete=True
+)
+
+
+class CategoryForm(SlugMixin, StyledMixin, forms.ModelForm):
+    class Meta:
+        model = Category
+        fields = ["name", "slug", "parent", "description", "sort_order", "is_active"]
+        labels = {"slug": "Adresse (laisser vide pour la générer)"}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["slug"].required = False
+        parents = Category.objects.filter(parent__isnull=True)
+        if self.instance.pk:
+            parents = parents.exclude(pk=self.instance.pk)
+            if self.instance.children.exists():
+                # A category with sub-categories must stay at the top level.
+                parents = parents.none()
+        self.fields["parent"].queryset = parents
+
+
+class BrandForm(SlugMixin, StyledMixin, forms.ModelForm):
+    class Meta:
+        model = Brand
+        fields = ["name", "slug", "is_active"]
+        labels = {"slug": "Adresse (laisser vide pour la générer)"}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["slug"].required = False

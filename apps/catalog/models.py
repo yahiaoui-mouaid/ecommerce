@@ -168,6 +168,9 @@ class Product(models.Model):
     def get_absolute_url(self):
         return reverse("catalog:product", args=[self.slug])
 
+    def get_dashboard_url(self):
+        return reverse("dashboard:product_edit", args=[self.pk])
+
     @property
     def is_on_sale(self):
         return bool(getattr(self, "sale_count", 0))
@@ -229,6 +232,7 @@ class ProductVariant(models.Model):
         ordering = ["position", "pk"]
         verbose_name = "variante"
         verbose_name_plural = "variantes"
+        permissions = [("view_cost_price", "Voir les coûts d'achat et la valeur du stock")]
         constraints = [
             models.CheckConstraint(condition=Q(price__gt=0), name="variant_price_positive"),
             models.CheckConstraint(

@@ -29,6 +29,9 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.postgres",
     "axes",
+    "django_otp",
+    "django_otp.plugins.otp_totp",
+    "django_otp.plugins.otp_static",
     "apps.core",
     "apps.accounts",
     "apps.locations",
@@ -50,7 +53,9 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django_otp.middleware.OTPMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "apps.dashboard.middleware.DashboardGuardMiddleware",
     "apps.core.request_info.AttributionMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # Must stay last (django-axes requirement).
@@ -198,3 +203,14 @@ ORDER_CONFIRMATION_LINK_DAYS = 7
 ORDER_NOTIFICATION_EMAILS = env.list("ORDER_NOTIFICATION_EMAILS", default=[])
 # Reverse proxies in front of Django whose X-Forwarded-For entries are trusted (Caddy = 1).
 TRUSTED_PROXY_COUNT = env.int("TRUSTED_PROXY_COUNT", default=0)
+
+# --- Manager dashboard -----------------------------------------------------
+SHOP_NAME = env("SHOP_NAME", default="Boutique")
+LOGIN_URL = "dashboard:login"
+DASHBOARD_PREFIX = "/gestion/"
+# Dashboard sessions end after this much inactivity, and in any case after the maximum.
+DASHBOARD_IDLE_TIMEOUT = 45 * 60
+DASHBOARD_MAX_SESSION = 12 * 60 * 60
+OTP_TOTP_ISSUER = SHOP_NAME
+AXES_LOCKOUT_TEMPLATE = "dashboard/auth/locked.html"
+LOW_STOCK_EMAIL_ENABLED = env.bool("LOW_STOCK_EMAIL_ENABLED", default=True)

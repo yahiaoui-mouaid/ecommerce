@@ -1,0 +1,20 @@
+{% extends "dashboard/auth/base_auth.html" %}
+{% block title %}Vérification{% endblock %}
+
+{% block content %}
+<h1 class="mb-1 text-xl font-bold">Code de vérification</h1>
+<p class="mb-5 text-sm text-muted">Entrez le code à 6 chiffres affiché dans votre application d'authentification, ou un code de secours.</p>
+<form method="post" class="flex flex-col gap-4">
+  {% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <label class="flex flex-col gap-1.5 text-sm font-semibold">Code
+    <input type="text" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="16" required autofocus class="field text-center text-xl tracking-[0.3em]" {% if form.token.errors %}aria-invalid="true" aria-describedby="err-token"{% endif %}>
+  </label>
+  {% if form.token.errors %}<p id="err-token" role="alert" class="text-sm font-semibold text-sale">{{ form.token.errors.0 }}</p>{% endif %}
+  <button type="submit" class="btn-primary">Vérifier</button>
+</form>
+<form method="post" action="{% url 'dashboard:logout' %}" class="mt-4">
+  {% csrf_token %}
+  <button type="submit" class="cursor-pointer text-sm text-muted underline">Annuler et se déconnecter</button>
+</form>
+{% endblock %}

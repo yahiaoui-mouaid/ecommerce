@@ -85,6 +85,7 @@ class Order(models.Model):
         ordering = ["-created_at"]
         verbose_name = "commande"
         verbose_name_plural = "commandes"
+        permissions = [("export_order", "Exporter les commandes")]
         constraints = [
             models.CheckConstraint(
                 condition=Q(total=F("subtotal") + F("delivery_fee")), name="order_total_adds_up"

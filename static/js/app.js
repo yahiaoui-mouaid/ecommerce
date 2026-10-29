@@ -16,6 +16,26 @@ document.addEventListener("alpine:init", () => {
     },
   }));
 
+  // Django formsets: "add a row" clones the <template data-empty-form> with the next index.
+  Alpine.data("formset", () => ({
+    add() {
+      const template = this.$root.querySelector("template[data-empty-form]");
+      const total = this.$root.querySelector('input[name$="-TOTAL_FORMS"]');
+      const index = parseInt(total.value, 10);
+      this.$refs.rows.insertAdjacentHTML(
+        "beforeend",
+        template.innerHTML.replaceAll("__prefix__", String(index)),
+      );
+      total.value = String(index + 1);
+    },
+  }));
+
+  Alpine.data("printPage", () => ({
+    print() {
+      window.print();
+    },
+  }));
+
   // Product page: price and stock follow the selected variant. Data comes from the
   // server-rendered <script id="variant-data" type="application/json">.
   Alpine.data("variantPicker", () => ({
