@@ -28,8 +28,9 @@ class CloudinaryStorage(Storage):
         import cloudinary.uploader
 
         content.seek(0)
+        # Sent as (filename, bytes): Cloudinary skips a Django File without a name as "empty".
         cloudinary.uploader.upload(
-            content,
+            (name.rsplit("/", 1)[-1], content.read()),
             public_id=self._public_id(name),
             resource_type="image",
             overwrite=False,
