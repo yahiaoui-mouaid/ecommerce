@@ -347,3 +347,9 @@ def test_audit_log_page(client, owner):
     html = client.get("/gestion/journal/").content.decode()
     assert "connexion" in html and owner.username in html
     assert client.get("/gestion/journal/?q=export").status_code == 200
+
+
+def test_new_product_form_starts_with_one_variant(client, owner):
+    html = client.get("/gestion/produits/nouveau/").content.decode()
+    assert 'name="variants-TOTAL_FORMS" value="1"' in html
+    assert 'name="variants-0-sku"' in html and 'name="variants-1-sku"' not in html

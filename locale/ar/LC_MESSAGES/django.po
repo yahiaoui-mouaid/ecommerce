@@ -2427,3 +2427,23 @@ msgstr "تبقى هذه الصفحة متاحة لمدة 7 أيام عبر را�
 #: templates/orders/confirmation.html:48
 msgid "Continuer mes achats"
 msgstr "مواصلة التسوق"
+
+#: templates/dashboard/catalog/product_form.html
+msgid "Choisir des photos"
+msgstr "اختيار الصور"
+
+#: templates/dashboard/catalog/product_form.html
+msgid "Aucune photo choisie"
+msgstr "لم يتم اختيار أي صورة"
+
+#: templates/dashboard/catalog/product_form.html
+msgid "JPEG, PNG ou WebP, 8 Mo max, 10 à la fois"
+msgstr "JPEG أو PNG أو WebP، 8 ميغابايت كحد أقصى، 10 صور في المرة"
+
+#: templates/dashboard/catalog/product_form.html
+msgid "Ajouter les photos"
+msgstr "إضافة الصور"
+
+#: templates/dashboard/catalog/product_form.html
+msgid "photo(s) choisie(s)"
+msgstr "صورة/صور مختارة"

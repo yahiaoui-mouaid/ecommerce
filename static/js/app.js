@@ -30,6 +30,16 @@ document.addEventListener("alpine:init", () => {
     },
   }));
 
+  // Product photos: a large "choose photos" area instead of the browser's plain file input.
+  Alpine.data("photoPicker", () => ({
+    empty: true,
+    pick(event) {
+      const count = event.target.files.length;
+      this.empty = count === 0;
+      if (count) this.$refs.status.textContent = `${count} ${this.$refs.many.content.textContent}`;
+    },
+  }));
+
   // Delivery fees: tick every wilaya at once, and copy fees into the ticked rows.
   Alpine.data("wilayaBulk", () => ({
     init() {
@@ -61,5 +71,46 @@ document.addEventListener("alpine:init", () => {
       }
     },
   }));
-});
 
+  // Delivery slip: the print button.
+  Alpine.data("printPage", () => ({
+    print() {
+      window.print();
+    },
+  }));
+
+  // Product page: price and stock follow the selected variant. Data comes from the
+  // server-rendered <script id="variant-data" type="application/json">.
+  Alpine.data("variantPicker", () => ({
+    variants: [],
+    selected: "",
+    init() {
+      const el = document.getElementById("variant-data");
+      this.variants = el ? JSON.parse(el.textContent) : [];
+      const checked = this.$root.querySelector('input[name="variant"]:checked');
+      const firstInStock = this.variants.find((v) => v.stock !== "out");
+      this.selected = checked ? checked.value : (firstInStock || this.variants[0] || {}).id || "";
+    },
+    get current() {
+      return this.variants.find((v) => v.id === this.selected) || {};
+    },
+    get price() {
+      return this.current.price || "";
+    },
+    get regular() {
+      return this.current.regular || "";
+    },
+    get saving() {
+      return this.current.saving || "";
+    },
+    get soldOut() {
+      return this.current.stock === "out";
+    },
+    get stockText() {
+      return this.current.stock_text || "";
+    },
+    get stockClass() {
+      return { in: "text-brand", low: "text-warn", out: "text-muted" }[this.current.stock] || "";
+    },
+  }));
+});

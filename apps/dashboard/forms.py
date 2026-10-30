@@ -115,15 +115,15 @@ class VariantForm(StyledMixin, forms.ModelForm):
         return cleaned
 
 
-def variant_formset_class(can_see_cost: bool, new_product: bool):
+def variant_formset_class(can_see_cost: bool):
     fields = [f for f in VariantForm.Meta.fields if can_see_cost or f != "cost_price"]
     return inlineformset_factory(
         Product,
         ProductVariant,
         form=VariantForm,
         fields=fields,
-        extra=1 if new_product else 0,
-        min_num=1,
+        extra=0,
+        min_num=1,  # a new product starts with exactly one variant form
         validate_min=True,
         can_delete=False,  # variants with orders cannot be deleted; deactivate them instead
     )

@@ -77,7 +77,7 @@ def product_edit(request, pk=None):
     if pk is None and not request.user.has_perm("catalog.add_product"):
         return redirect("dashboard:products")
     can_see_cost = request.user.has_perm("catalog.view_cost_price")
-    VariantFormSet = variant_formset_class(can_see_cost, new_product=pk is None)
+    VariantFormSet = variant_formset_class(can_see_cost)
 
     # Snapshot before validation: a valid ModelForm already writes into the instance.
     before = {f: str(getattr(product, f)) for f in ProductForm.Meta.fields} if pk else {}

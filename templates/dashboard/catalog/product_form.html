@@ -56,12 +56,16 @@
 <section id="photos" class="card mt-6 flex flex-col gap-4 p-5">
   <h2 class="text-[17px] font-bold">{% translate "Photos" %}</h2>
   {% if product.pk %}
-    <form method="post" action="{% url 'dashboard:product_photos' product.pk %}" enctype="multipart/form-data" class="flex flex-wrap items-end gap-3">
+    <form method="post" action="{% url 'dashboard:product_photos' product.pk %}" enctype="multipart/form-data" x-data="photoPicker" class="flex flex-col gap-3">
       {% csrf_token %}
-      <label class="label-sm">{% translate "Ajouter des photos (JPEG, PNG ou WebP, 8 Mo max, 10 à la fois)" %}
-        <input type="file" name="photos" multiple required accept="image/jpeg,image/png,image/webp" class="text-sm">
+      <label class="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-line-strong bg-[#f7f9f8] p-6 text-center hover:border-brand focus-within:border-brand focus-within:ring-2 focus-within:ring-brand-soft">
+        <input type="file" name="photos" multiple required accept="image/jpeg,image/png,image/webp" x-on:change="pick" class="sr-only">
+        <span class="btn-primary pointer-events-none">+ {% translate "Choisir des photos" %}</span>
+        <span class="text-sm font-semibold" x-ref="status">{% translate "Aucune photo choisie" %}</span>
+        <span class="text-xs text-muted">{% translate "JPEG, PNG ou WebP, 8 Mo max, 10 à la fois" %}</span>
       </label>
-      <button type="submit" class="btn-dark">{% translate "Envoyer" %}</button>
+      <button type="submit" class="btn-dark self-start disabled:cursor-not-allowed disabled:opacity-50" x-bind:disabled="empty">{% translate "Ajouter les photos" %}</button>
+      <template x-ref="many"><span>{% translate "photo(s) choisie(s)" %}</span></template>
     </form>
     <p class="text-xs text-muted">{% translate "Les photos sont redimensionnées et leurs métadonnées (dont la localisation GPS) sont supprimées. La première photo (plus petit ordre) est l'image principale." %}</p>
     <ul class="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
