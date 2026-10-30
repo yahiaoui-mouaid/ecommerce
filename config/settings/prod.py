@@ -2,7 +2,10 @@ from .base import *  # noqa: F403
 from .base import env
 
 DEBUG = False
-ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS")
+ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=[])
+# Render sets this to the service's own *.onrender.com host name.
+if RENDER_HOST := env("RENDER_EXTERNAL_HOSTNAME", default=""):
+    ALLOWED_HOSTS.append(RENDER_HOST)
 ADMIN_URL = env("DJANGO_ADMIN_URL")
 
 # Caddy terminates TLS and sets X-Forwarded-Proto.
