@@ -33,6 +33,13 @@ class WilayaFeeForm(StyledMixin, forms.ModelForm):
     class Meta:
         model = Wilaya
         fields = ["is_deliverable", "home_fee", "stopdesk_fee", "estimated_days"]
+        # Hooks for the "select all / apply to checked" tools (wilayaBulk in app.js).
+        widgets = {
+            "is_deliverable": forms.CheckboxInput(attrs={"data-bulk": "check"}),
+            "home_fee": forms.NumberInput(attrs={"data-bulk": "home"}),
+            "stopdesk_fee": forms.NumberInput(attrs={"data-bulk": "stopdesk"}),
+            "estimated_days": forms.NumberInput(attrs={"data-bulk": "days"}),
+        }
 
     def clean(self):
         cleaned = super().clean()

@@ -273,6 +273,19 @@ def test_delivery_fees(client, owner):
     assert AuditLog.objects.filter(action="tarifs de livraison modifiés").exists()
 
 
+def test_delivery_fees_page_has_the_bulk_tools(client, owner):
+    html = client.get("/gestion/livraison/").content.decode()
+    assert 'x-data="wilayaBulk"' in html and 'x-ref="all"' in html
+    assert html.count('data-bulk="check"') == Wilaya.objects.count() == 58
+    assert html.count('data-bulk="home"') == 58
+
+
+def test_all_wilayas_can_be_enabled_in_one_save(client, owner):
+    every = {w.code: {"is_deliverable": "on", "home_fee": "600"} for w in Wilaya.objects.all()}
+    client.post("/gestion/livraison/", fee_post(every))
+    assert Wilaya.objects.filter(is_deliverable=True, home_fee=600).count() == 58
+
+
 def test_owner_manages_team(client, owner):
     base = {
         "username": "agent1",

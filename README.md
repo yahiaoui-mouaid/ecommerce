@@ -46,10 +46,12 @@ install. On Windows, use the command above or install gettext separately.
 
 ### Wilayas and communes
 
-The 58 wilayas are created by a migration, with delivery switched off. For each wilaya you
-deliver to, set the home and stop-desk fees and tick "livrable" in the admin.
-
-Communes are imported from a UTF-8 CSV with the columns `wilaya_code,name_fr,name_ar`:
+The 58 wilayas and their 1,541 communes (French and Arabic, `apps/locations/data/communes.csv`,
+from github.com/othmanus/algeria-cities) are created by migrations, with delivery switched off.
+In *Gestion › Livraison*, tick the wilayas you deliver to (or all of them at once), set the fees
+(or apply the same fees to every ticked wilaya), and save. Customers then pick their commune
+from a list. To add or rename communes later, import a UTF-8 CSV with the columns
+`wilaya_code,name_fr,name_ar` (existing communes are updated, none deleted):
 
 ```bash
 uv run python manage.py import_communes path/to/communes.csv

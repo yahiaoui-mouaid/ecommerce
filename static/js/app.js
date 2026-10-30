@@ -29,5 +29,37 @@ document.addEventListener("alpine:init", () => {
       total.value = String(index + 1);
     },
   }));
+
+  // Delivery fees: tick every wilaya at once, and copy fees into the ticked rows.
+  Alpine.data("wilayaBulk", () => ({
+    init() {
+      this.sync();
+    },
+    rows(kind) {
+      return [...this.$root.querySelectorAll(`[data-bulk="${kind}"]`)];
+    },
+    toggleAll(event) {
+      this.rows("check").forEach((box) => {
+        box.checked = event.target.checked;
+      });
+      this.sync();
+    },
+    sync() {
+      const boxes = this.rows("check");
+      const ticked = boxes.filter((box) => box.checked).length;
+      this.$refs.all.checked = ticked === boxes.length && ticked > 0;
+      this.$refs.all.indeterminate = ticked > 0 && ticked < boxes.length;
+    },
+    applyFees() {
+      const checks = this.rows("check");
+      for (const kind of ["home", "stopdesk", "days"]) {
+        const value = this.$refs[kind].value;
+        if (value === "") continue;
+        this.rows(kind).forEach((input, i) => {
+          if (checks[i].checked) input.value = value;
+        });
+      }
+    },
+  }));
 });
 

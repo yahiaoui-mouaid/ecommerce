@@ -6,14 +6,22 @@
 {% get_current_language as LANG %}
 <h1 class="mb-2 text-[28px] font-extrabold tracking-tight">{% translate "Tarifs de livraison" %}</h1>
 <p class="mb-5 max-w-2xl text-sm text-muted">{% translate "Cochez « Livrable » et indiquez au moins un tarif pour qu'une wilaya apparaisse au moment de la commande. Laissez un tarif vide si ce mode n'est pas proposé." %}</p>
-<form method="post">
+<form method="post" x-data="wilayaBulk">
   {% csrf_token %}
+  <section class="card mb-4 flex flex-wrap items-end gap-3 p-4">
+    <p class="w-full text-sm font-semibold">{% translate "Appliquer aux wilayas cochées" %}</p>
+    <label class="label-sm">{% translate "À domicile (DA)" %}<input type="number" min="0" step="1" x-ref="home" class="field h-10 w-32"></label>
+    <label class="label-sm">{% translate "Point relais (DA)" %}<input type="number" min="0" step="1" x-ref="stopdesk" class="field h-10 w-32"></label>
+    <label class="label-sm">{% translate "Délai (jours)" %}<input type="number" min="0" step="1" x-ref="days" class="field h-10 w-24"></label>
+    <button type="button" x-on:click="applyFees" class="btn-outline">{% translate "Appliquer" %}</button>
+    <p class="w-full text-xs text-muted">{% translate "Les champs laissés vides ne changent pas. Pensez à enregistrer ensuite." %}</p>
+  </section>
   {{ formset.management_form }}
   {% if formset.non_form_errors %}<p role="alert" class="mb-3 rounded-lg bg-sale-soft p-3 text-sm font-semibold text-sale">{{ formset.non_form_errors }}</p>{% endif %}
   <section class="card overflow-x-auto">
     <table class="w-full text-sm">
-      <thead><tr><th class="cell-head">{% translate "Wilaya" %}</th><th class="cell-head">{% translate "Livrable" %}</th><th class="cell-head">{% translate "À domicile (DA)" %}</th><th class="cell-head">{% translate "Point relais (DA)" %}</th><th class="cell-head">{% translate "Délai (jours)" %}</th></tr></thead>
-      <tbody>
+      <thead><tr><th class="cell-head">{% translate "Wilaya" %}</th><th class="cell-head"><label class="flex items-center gap-2"><input type="checkbox" x-ref="all" x-on:change="toggleAll" class="accent-brand"> {% translate "Livrable (toutes)" %}</label></th><th class="cell-head">{% translate "À domicile (DA)" %}</th><th class="cell-head">{% translate "Point relais (DA)" %}</th><th class="cell-head">{% translate "Délai (jours)" %}</th></tr></thead>
+      <tbody x-on:change="sync">
         {% for f in formset.forms %}
           {% if LANG == "ar" %}{% firstof f.instance.name_ar as wname %}{% else %}{% firstof f.instance.name_fr as wname %}{% endif %}
           <tr class="{% if f.instance.is_deliverable %}bg-[#f1f6f3]{% endif %}">

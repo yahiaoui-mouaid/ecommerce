@@ -5,6 +5,7 @@ from django import forms
 from django.conf import settings
 from django.core import signing
 from django.db.models import Q
+from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 
 from apps.locations.models import Commune, Wilaya
@@ -56,7 +57,9 @@ class CheckoutForm(forms.Form):
         except (ValueError, Wilaya.DoesNotExist):
             pass
         communes = (
-            Commune.objects.filter(wilaya=self.selected_wilaya, is_active=True)
+            Commune.objects.filter(wilaya=self.selected_wilaya, is_active=True).order_by(
+                "name_ar" if get_language() == "ar" else "name_fr"
+            )
             if self.selected_wilaya
             else Commune.objects.none()
         )

@@ -26,7 +26,7 @@ def checkout_data(w, **overrides):
         "customer_name": "Client Test",
         "phone": "06 61 00 05 12",
         "wilaya": w.pk,
-        "commune_name": "Kouba",
+        "commune": Commune.objects.get(wilaya=w, name_fr="Kouba").pk,
         "delivery_type": "home",
         "address": "Cité test, bâtiment 1",
         "customer_note": "",
@@ -133,7 +133,7 @@ def test_price_is_taken_at_checkout_time_not_when_added(client, stocked, wilaya)
     [
         ({"phone": "12345"}, "phone"),
         ({"address": ""}, "address"),
-        ({"commune_name": ""}, "commune_name"),
+        ({"commune": ""}, "commune"),
         ({"wilaya": "999"}, "wilaya"),
     ],
 )
@@ -164,14 +164,37 @@ def test_too_fast_submission_is_refused(client, stocked, wilaya, settings):
 
 
 def test_commune_must_come_from_the_list_when_the_wilaya_has_communes(client, stocked, wilaya):
-    kouba = Commune.objects.create(wilaya=wilaya, name_fr="Kouba", name_ar="القبة")
+    kouba = Commune.objects.get(wilaya=wilaya, name_fr="Kouba")
     add(client, stocked(qty=5))
-    response = client.post("/commander/", checkout_data(wilaya))
+    response = client.post("/commander/", checkout_data(wilaya, commune="", commune_name="X"))
+    assert "commune" in response.context["form"].errors
+
+    other_wilaya = Commune.objects.exclude(wilaya=wilaya).first()
+    response = client.post("/commander/", checkout_data(wilaya, commune=other_wilaya.pk))
     assert "commune" in response.context["form"].errors
 
     client.post("/commander/", checkout_data(wilaya, commune=kouba.pk))
     order = Order.objects.get()
     assert (order.commune, order.commune_name) == (kouba, "Kouba")
+
+
+def test_free_text_commune_when_the_wilaya_has_none(client, stocked, wilaya):
+    Commune.objects.filter(wilaya=wilaya).update(is_active=False)
+    add(client, stocked(qty=5))
+    response = client.post("/commander/", checkout_data(wilaya, commune="", commune_name=""))
+    assert "commune_name" in response.context["form"].errors
+
+    client.post("/commander/", checkout_data(wilaya, commune="", commune_name="Kouba"))
+    assert Order.objects.get().commune_name == "Kouba"
+
+
+def test_commune_list_follows_the_wilaya_and_the_language(client, stocked, wilaya):
+    add(client, stocked(qty=5))
+    html = client.get("/commander/livraison/", {"wilaya": wilaya.pk}).content.decode()
+    assert html.count("<option") == 1 + Commune.objects.filter(wilaya=wilaya).count()
+    assert "Kouba" in html and "Bab El Oued" in html and "Oran" not in html
+    html = client.get("/ar/commander/livraison/", {"wilaya": wilaya.pk}).content.decode()
+    assert "القبة" in html
 
 
 def test_sold_out_at_checkout_sends_customer_back_to_cart(client, stocked, wilaya):

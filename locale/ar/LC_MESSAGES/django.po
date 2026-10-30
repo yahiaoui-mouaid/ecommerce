@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ecommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 16:08+0000\n"
+"POT-Creation-Date: 2026-10-30 19:47+0000\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -114,6 +114,10 @@ msgstr "الاسم"
 msgid "catégorie parente"
 msgstr "الفئة الأم"
 
+#: apps/catalog/models.py:38 apps/catalog/models.py:141
+msgid "description"
+msgstr "الوصف"
+
 #: apps/catalog/models.py:39 apps/catalog/models.py:232
 #: apps/catalog/models.py:285 apps/catalog/models.py:312
 msgid "ordre"
@@ -155,10 +159,6 @@ msgstr "مؤرشف"
 #: apps/catalog/models.py:139
 msgid "résumé"
 msgstr "ملخص"
-
-#: apps/catalog/models.py:141
-msgid "description"
-msgstr "الوصف"
 
 #: apps/catalog/models.py:143
 msgid "Texte simple. Les retours à la ligne sont conservés."
@@ -534,78 +534,78 @@ msgstr "حذف البيانات القديمة"
 msgid "données client effacées sur demande"
 msgstr "حذف بيانات زبون بطلب منه"
 
-#: apps/dashboard/views/admin.py:42
+#: apps/dashboard/views/admin.py:49
 msgid "Indiquez au moins un tarif."
 msgstr "حدّد سعرًا واحدًا على الأقل."
 
-#: apps/dashboard/views/admin.py:45
+#: apps/dashboard/views/admin.py:52
 msgid "Montant négatif."
 msgstr "مبلغ سالب."
 
-#: apps/dashboard/views/admin.py:65
+#: apps/dashboard/views/admin.py:72
 #, python-format
 msgid "%(n)s wilaya(s) mise(s) à jour."
 msgstr "تم تحديث %(n)s ولاية."
 
-#: apps/dashboard/views/admin.py:74 templates/dashboard/settings/team.html:12
+#: apps/dashboard/views/admin.py:81 templates/dashboard/settings/team.html:12
 msgid "Rôle"
 msgstr "الدور"
 
-#: apps/dashboard/views/admin.py:76 templates/dashboard/auth/login.html:16
+#: apps/dashboard/views/admin.py:83 templates/dashboard/auth/login.html:16
 msgid "Mot de passe"
 msgstr "كلمة السر"
 
-#: apps/dashboard/views/admin.py:81
+#: apps/dashboard/views/admin.py:88
 msgid "Confirmer le mot de passe"
 msgstr "تأكيد كلمة السر"
 
-#: apps/dashboard/views/admin.py:89
+#: apps/dashboard/views/admin.py:96
 msgid "Compte actif"
 msgstr "حساب نشط"
 
-#: apps/dashboard/views/admin.py:96
+#: apps/dashboard/views/admin.py:103
 msgid "Laisser vide pour ne pas changer."
 msgstr "اتركه فارغًا لعدم التغيير."
 
-#: apps/dashboard/views/admin.py:99
+#: apps/dashboard/views/admin.py:106
 msgid "Pour les alertes (stock bas, nouvelles commandes)."
 msgstr "للتنبيهات (مخزون منخفض، طلبات جديدة)."
 
-#: apps/dashboard/views/admin.py:106
+#: apps/dashboard/views/admin.py:113
 msgid "Les mots de passe ne correspondent pas."
 msgstr "كلمتا السر غير متطابقتين."
 
-#: apps/dashboard/views/admin.py:114
+#: apps/dashboard/views/admin.py:121
 msgid "Vous ne pouvez pas désactiver votre propre compte."
 msgstr "لا يمكنك تعطيل حسابك الخاص."
 
-#: apps/dashboard/views/admin.py:116
+#: apps/dashboard/views/admin.py:123
 msgid "Demandez à un autre propriétaire de changer votre rôle."
 msgstr "اطلب من مالك آخر تغيير دورك."
 
-#: apps/dashboard/views/admin.py:152
+#: apps/dashboard/views/admin.py:159
 msgid "Ce compte ne peut être modifié que par un super-administrateur."
 msgstr "لا يمكن تعديل هذا الحساب إلا من طرف مدير عام."
 
-#: apps/dashboard/views/admin.py:165
+#: apps/dashboard/views/admin.py:172
 msgid "Compte enregistré."
 msgstr "تم حفظ الحساب."
 
-#: apps/dashboard/views/admin.py:169
+#: apps/dashboard/views/admin.py:176
 msgid "La double authentification sera demandée à sa première connexion."
 msgstr "ستُطلب المصادقة الثنائية عند أول تسجيل دخول."
 
-#: apps/dashboard/views/admin.py:185
+#: apps/dashboard/views/admin.py:192
 msgid "Non autorisé."
 msgstr "غير مسموح."
 
-#: apps/dashboard/views/admin.py:192
+#: apps/dashboard/views/admin.py:199
 #, python-format
 msgid ""
 "%(user)s devra configurer une nouvelle application à sa prochaine connexion."
 msgstr "سيتعين على %(user)s إعداد تطبيق جديد عند تسجيل الدخول القادم."
 
-#: apps/dashboard/views/admin.py:213
+#: apps/dashboard/views/admin.py:220
 msgid "Mot de passe changé."
 msgstr "تم تغيير كلمة السر."
 
@@ -897,57 +897,57 @@ msgstr "بلدية"
 msgid "communes"
 msgstr "بلديات"
 
-#: apps/orders/forms.py:35
+#: apps/orders/forms.py:36
 msgid "Nom et prénom"
 msgstr "الاسم واللقب"
 
-#: apps/orders/forms.py:36
+#: apps/orders/forms.py:37
 msgid "Numéro de téléphone"
 msgstr "رقم الهاتف"
 
-#: apps/orders/forms.py:37 templates/dashboard/home.html:60
+#: apps/orders/forms.py:38 templates/dashboard/home.html:60
 #: templates/dashboard/orders/list.html:20
 #: templates/dashboard/orders/list.html:40
-#: templates/dashboard/settings/delivery_fees.html:15
+#: templates/dashboard/settings/delivery_fees.html:23
 msgid "Wilaya"
 msgstr "الولاية"
 
-#: apps/orders/forms.py:39 apps/orders/forms.py:41
+#: apps/orders/forms.py:40 apps/orders/forms.py:42
 msgid "Commune"
 msgstr "البلدية"
 
-#: apps/orders/forms.py:43 templates/orders/_delivery.html:20
+#: apps/orders/forms.py:44 templates/orders/_delivery.html:20
 msgid "Mode de livraison"
 msgstr "طريقة التوصيل"
 
-#: apps/orders/forms.py:45
+#: apps/orders/forms.py:46
 msgid "Adresse de livraison"
 msgstr "عنوان التوصيل"
 
-#: apps/orders/forms.py:46 templates/dashboard/orders/detail.html:26
+#: apps/orders/forms.py:47 templates/dashboard/orders/detail.html:26
 msgid "Remarque"
 msgstr "ملاحظة"
 
-#: apps/orders/forms.py:70
+#: apps/orders/forms.py:73
 msgid ""
 "Entrez un numéro de mobile algérien valide (05, 06 ou 07 suivi de 8 "
 "chiffres)."
 msgstr "أدخل رقم هاتف نقال جزائري صحيح (05 أو 06 أو 07 متبوعًا بـ 8 أرقام)."
 
-#: apps/orders/forms.py:97
+#: apps/orders/forms.py:100
 msgid ""
 "Le formulaire a expiré. Vérifiez vos informations et validez à nouveau."
 msgstr "انتهت صلاحية الاستمارة. تحقق من معلوماتك وأكّد الطلب مرة أخرى."
 
-#: apps/orders/forms.py:105
+#: apps/orders/forms.py:108
 msgid "Choisissez votre commune."
 msgstr "اختر بلديتك."
 
-#: apps/orders/forms.py:109
+#: apps/orders/forms.py:112
 msgid "Indiquez votre commune."
 msgstr "اكتب اسم بلديتك."
 
-#: apps/orders/forms.py:115
+#: apps/orders/forms.py:118
 msgid "Ce mode de livraison n'est pas disponible pour votre wilaya."
 msgstr "طريقة التوصيل هذه غير متاحة لولايتك."
 
@@ -977,11 +977,11 @@ msgid "Annulée"
 msgstr "ملغاة"
 
 #: apps/orders/models.py:33 apps/orders/views.py:31
-#: templates/dashboard/settings/delivery_fees.html:22
+#: templates/dashboard/settings/delivery_fees.html:30
 msgid "À domicile"
 msgstr "إلى المنزل"
 
-#: apps/orders/models.py:34 templates/dashboard/settings/delivery_fees.html:23
+#: apps/orders/models.py:34 templates/dashboard/settings/delivery_fees.html:31
 msgid "Point relais"
 msgstr "نقطة الاستلام"
 
@@ -1319,6 +1319,7 @@ msgid "Disponibilité"
 msgstr "التوفر"
 
 #: templates/catalog/product_list.html:44
+#: templates/dashboard/settings/delivery_fees.html:16
 msgid "Appliquer"
 msgstr "تطبيق"
 
@@ -2084,28 +2085,43 @@ msgstr ""
 "فعّل «متاح للتوصيل» وحدّد سعرًا واحدًا على الأقل لتظهر الولاية عند الطلب. "
 "اترك السعر فارغًا إن لم تكن طريقة التوصيل متاحة."
 
-#: templates/dashboard/settings/delivery_fees.html:15
-#: templates/dashboard/settings/delivery_fees.html:21
-msgid "Livrable"
-msgstr "متاح للتوصيل"
+#: templates/dashboard/settings/delivery_fees.html:12
+msgid "Appliquer aux wilayas cochées"
+msgstr "تطبيق على الولايات المحددة"
 
-#: templates/dashboard/settings/delivery_fees.html:15
+#: templates/dashboard/settings/delivery_fees.html:13
+#: templates/dashboard/settings/delivery_fees.html:23
 msgid "À domicile (DA)"
 msgstr "إلى المنزل (د.ج)"
 
-#: templates/dashboard/settings/delivery_fees.html:15
+#: templates/dashboard/settings/delivery_fees.html:14
+#: templates/dashboard/settings/delivery_fees.html:23
 msgid "Point relais (DA)"
 msgstr "نقطة الاستلام (د.ج)"
 
 #: templates/dashboard/settings/delivery_fees.html:15
+#: templates/dashboard/settings/delivery_fees.html:23
 msgid "Délai (jours)"
 msgstr "المدة (أيام)"
 
-#: templates/dashboard/settings/delivery_fees.html:24
+#: templates/dashboard/settings/delivery_fees.html:17
+msgid ""
+"Les champs laissés vides ne changent pas. Pensez à enregistrer ensuite."
+msgstr "الحقول الفارغة لا تتغير. لا تنسَ الحفظ بعد ذلك."
+
+#: templates/dashboard/settings/delivery_fees.html:23
+msgid "Livrable (toutes)"
+msgstr "متاح للتوصيل (الكل)"
+
+#: templates/dashboard/settings/delivery_fees.html:29
+msgid "Livrable"
+msgstr "متاح للتوصيل"
+
+#: templates/dashboard/settings/delivery_fees.html:32
 msgid "Délai"
 msgstr "المدة"
 
-#: templates/dashboard/settings/delivery_fees.html:30
+#: templates/dashboard/settings/delivery_fees.html:38
 msgid "Enregistrer les tarifs"
 msgstr "حفظ الأسعار"
 
