@@ -14,7 +14,6 @@ from django.utils.translation import gettext_lazy as _l
 from django.views.decorators.http import require_GET, require_POST
 
 from apps.audit.services import record
-from apps.finance.models import Courier
 from apps.locations.models import Wilaya
 from apps.orders import services
 from apps.orders.models import Order
@@ -89,9 +88,9 @@ def order_list(request):
 @require_GET
 def order_detail(request, ref):
     order = get_object_or_404(
-        Order.objects.select_related(
-            "wilaya", "courier", "settlement_line__settlement"
-        ).prefetch_related("items__variant__product", "history__changed_by"),
+        Order.objects.select_related("wilaya").prefetch_related(
+            "items__variant__product", "history__changed_by"
+        ),
         public_ref=ref,
     )
     return render(
@@ -100,7 +99,6 @@ def order_detail(request, ref):
         {
             "order": order,
             "can_change": request.user.has_perm("orders.change_order"),
-            "couriers": Courier.objects.filter(is_active=True),
         },
     )
 
@@ -126,18 +124,8 @@ def order_action(request, ref):
             services.change_status(order, Status.CANCELLED, user=user, note=note)
         elif action == "ship":
             tracking = request.POST.get("tracking_number", "").strip()[:60]
-            couriers = Courier.objects.filter(is_active=True)
-            courier = couriers.filter(pk=request.POST.get("courier") or 0).first()
-            if courier is None and couriers.exists():
-                messages.error(request, _("Choisissez le livreur."))
-                return redirect("dashboard:order_detail", ref)
             services.change_status(
-                order,
-                Status.SHIPPED,
-                user=user,
-                note=note,
-                tracking_number=tracking,
-                courier=courier,
+                order, Status.SHIPPED, user=user, note=note, tracking_number=tracking
             )
         elif action == "deliver":
             services.change_status(order, Status.DELIVERED, user=user, note=note)
@@ -172,9 +160,7 @@ def order_action(request, ref):
 @require_GET
 def order_slip(request, ref):
     order = get_object_or_404(
-        Order.objects.select_related(
-            "wilaya", "courier", "settlement_line__settlement"
-        ).prefetch_related("items"),
+        Order.objects.select_related("wilaya").prefetch_related("items"),
         public_ref=ref,
     )
     record(request, "bon de livraison imprimé", order)

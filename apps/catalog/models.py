@@ -35,7 +35,7 @@ class Category(models.Model):
         verbose_name=_("catégorie parente"),
         limit_choices_to={"parent__isnull": True},
     )
-    description = models.TextField(blank=True)
+    description = models.TextField(_("description"), blank=True)
     sort_order = models.PositiveSmallIntegerField(_("ordre"), default=0)
     is_active = models.BooleanField(_("active"), default=True)
 

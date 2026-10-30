@@ -8,10 +8,7 @@ from django.utils.translation import gettext as _
 from django.utils.translation import ngettext
 from django.views.decorators.http import require_GET
 
-from apps.analytics import tracking
-from apps.analytics.models import AnalyticsEvent
-
-from .filters import ProductFilterForm, apply_filters, normalize_query
+from .filters import ProductFilterForm, apply_filters
 from .models import Brand, Category, Product, ProductImage, ProductVariant
 from .templatetags.money import dzd
 
@@ -50,15 +47,6 @@ def product_list(request, category_slug=None, brand_slug=None):
     values = form.values()
     products = apply_filters(products, values)
     page = Paginator(products, PAGE_SIZE).get_page(request.GET.get("page"))
-
-    query = normalize_query(values.get("q", ""))
-    if query and page.number == 1:
-        tracking.record(
-            request,
-            AnalyticsEvent.Type.SEARCH,
-            search_query=query.lower(),
-            result_count=page.paginator.count,
-        )
 
     context = {
         "form": form,

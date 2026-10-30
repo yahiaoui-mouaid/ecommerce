@@ -87,8 +87,8 @@ GitHub › repository › Settings › Secrets and variables › Actions:
 - **Secrets**: `DJANGO_SECRET_KEY` (same value as on Render), `DATABASE_URL` (Neon).
 - **Variables**: `SCHEDULED_JOBS_ENABLED` = `true`.
 
-Actions tab › *Scheduled jobs* › Run workflow › pick `rollup_analytics` to test it once.
-After that it runs by itself: order expiry hourly, analytics totals and data retention nightly.
+Actions tab › *Scheduled jobs* › Run workflow › pick `purge_personal_data` to test it once.
+After that it runs by itself: order expiry hourly and data retention nightly.
 GitHub pauses scheduled workflows after 60 days without commits; push something or re-enable it.
 
 ## 7. Security checklist for the demo

@@ -5,7 +5,6 @@ from django.shortcuts import render
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
-from apps.finance.services import money_with_couriers
 from apps.orders.models import Order
 
 from ..access import dashboard_view
@@ -60,11 +59,6 @@ def home(request):
             "low_count": low_qs.count() - out_count,
             "out_count": out_count,
             "funnel": funnel,
-            "with_couriers": (
-                sum(r["total"] for r in money_with_couriers())
-                if request.user.has_perm("finance.view_finances")
-                else None
-            ),
             "delivery_rate": pct(outcome["delivered"], outcome["decided"]),
             "confirmation_rate": pct(outcome["confirmed"], outcome["all"]),
         },

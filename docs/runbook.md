@@ -32,7 +32,6 @@ alias dc='docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod
 ```text
 DC=docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod
 0 * * * *  cd /srv/boutique && $DC exec -T web python manage.py expire_unconfirmed_orders
-15 2 * * * cd /srv/boutique && $DC exec -T web python manage.py rollup_analytics
 30 3 * * * cd /srv/boutique && $DC exec -T web python manage.py purge_personal_data
 0 8 * * *  cd /srv/boutique && $DC exec -T web python manage.py send_low_stock_digest
 0 3 * * *  cd /srv/boutique && deploy/backup.sh >> /var/log/boutique-backup.log 2>&1

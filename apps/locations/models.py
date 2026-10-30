@@ -37,7 +37,7 @@ class Wilaya(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.code:02d} — {self.name_fr}"
+        return f"{self.code:02d} — {self.name}"
 
     @property
     def name(self):

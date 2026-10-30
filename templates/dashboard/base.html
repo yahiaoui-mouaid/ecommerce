@@ -26,12 +26,6 @@
     {% if perms.inventory.view_stockmovement %}
       {% translate "Stock" as l %}{% url 'dashboard:stock' as u %}{% include "dashboard/_nav_link.html" with href=u label=l count=counts.low_stock warn=True match="stock" %}
     {% endif %}
-    {% if perms.analytics.view_analytics %}
-      {% translate "Analyse" as l %}{% url 'dashboard:analytics' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="analytics" %}
-    {% endif %}
-    {% if perms.finance.view_finances %}
-      {% translate "Finances" as l %}{% url 'dashboard:finance' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="finance" match2="courier" match3="settlement" match4="expense" %}
-    {% endif %}
     {% if perms.locations.change_wilaya %}
       {% translate "Livraison" as l %}{% url 'dashboard:delivery_fees' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="delivery_fees" %}
     {% endif %}

@@ -34,7 +34,8 @@ uv run ruff format . && uv run ruff check .
 
 ### Translations
 
-Strings live in `locale/ar/LC_MESSAGES/django.po`. Compile them after editing:
+Strings live in `locale/ar/LC_MESSAGES/django.po`. `manage.py makemessages -l ar` also picks up
+`_l("…")` (the project's alias for `gettext_lazy`). Compile them after editing:
 
 ```bash
 uvx --from babel pybabel compile -d locale -D django
@@ -133,46 +134,6 @@ To test checkout locally, enable at least one wilaya in *Gestion › Livraison*.
   product and price changes, stock adjustments, photo changes, exports, delivery fees and team
   changes, with the manager's IP.
 
-### Visit analytics (owner and manager)
-
-`/gestion/analyse/` shows visitors, visits, page and product views, conversion, a daily chart,
-traffic sources, devices and browsers, the order funnel (visit → product → cart → checkout →
-order), product performance, searches (including searches with no result), and orders and
-delivery success per wilaya.
-
-It is first-party and privacy-friendly (`apps/analytics/tracking.py`):
-
-- A small script sends one anonymous event per page to `/e/`; searches, cart additions, checkout
-  starts and orders are recorded on the server. Nothing is sent to a third party.
-- Two first-party cookies with random values: `_v` (visitor, 6 months) and `_s` (visit,
-  30 minutes, with its source). Browsers sending Global Privacy Control or Do Not Track get no
-  cookies and are counted as anonymous page views. Both are described on the privacy page.
-- No IP addresses, no fingerprinting; device and browser are coarse categories. Country is only
-  recorded behind a proxy that provides it (`ANALYTICS_COUNTRY_HEADER`, e.g. `HTTP_CF_IPCOUNTRY`
-  with Cloudflare). Customer geography comes from the orders' wilaya.
-- Bots and signed-in managers are not counted; the endpoint is size- and rate-limited.
-- Events are never linked to an order or a customer. Raw events are deleted after
-  `RETENTION_ANALYTICS_DAYS` (180); `rollup_analytics` (nightly) keeps daily totals for the
-  long-term history.
-
-### Finances (owner only)
-
-`/gestion/finances/` follows the money through four separate stages, each counted in the
-chosen period by its own date: **submitted** (orders created), **confirmed**, **delivered**
-(revenue actually earned) and **collected** (cash actually received from couriers).
-
-- **Couriers**: add the delivery companies you use; the courier is chosen when an order is
-  shipped.
-- **Money with couriers**: delivered parcels whose cash has not been handed over yet, per
-  courier, at any time.
-- **Settlements** (*versements*): when a courier pays, tick the parcels (delivered ones bring
-  cash, returned ones only fees), adjust the courier's fees, and enter the net amount really
-  received. Any difference with the parcel detail is flagged. A parcel can be settled once.
-- **Expenses**: advertising, packaging, rent, salaries… (courier fees go with settlements).
-- **Estimated profit** = delivered revenue − cost of goods (purchase cost copied on each order
-  line) − courier fees − return fees − expenses. It is marked *incomplete* while some delivered
-  items have no purchase cost or some deliveries are not yet settled.
-
 First run: `createsuperuser`, then open `/gestion/` and set up 2FA. Create the other managers
 from *Équipe*.
 
@@ -197,8 +158,6 @@ uv run python manage.py send_low_stock_digest
 | `apps/dashboard` | Manager back office: 2FA sign-in, access guard, all dashboard screens |
 | `apps/audit` | Audit log |
 | `apps/accounts` roles | `roles.py`: the three roles and their permissions |
-| `apps/finance` | Couriers, settlements, expenses and the money figures (`services.py`) |
-| `apps/analytics` | Visit events, tracking rules, reports and daily rollups |
 | `templates/` | Base layout (FR/AR), pages, error pages |
 | `frontend/app.css` | Tailwind source with the design tokens |
 | `scripts/vendor.mjs` | Copies HTMX, Alpine and fonts into `static/vendor` (self-hosted, no CDN) |

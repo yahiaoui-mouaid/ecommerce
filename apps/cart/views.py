@@ -5,8 +5,6 @@ from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 
-from apps.analytics import tracking
-from apps.analytics.models import AnalyticsEvent
 from apps.catalog.models import Product, ProductVariant
 
 from .cart import Cart
@@ -64,12 +62,6 @@ def cart_add(request):
             error = _("Votre panier est plein.")
         else:
             error = None
-            tracking.record(
-                request,
-                AnalyticsEvent.Type.ADD_TO_CART,
-                product=variant.product,
-                quantity=form.cleaned_data["quantity"],
-            )
 
     if is_htmx(request):
         return render(

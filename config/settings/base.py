@@ -39,8 +39,6 @@ INSTALLED_APPS = [
     "apps.inventory",
     "apps.cart",
     "apps.orders",
-    "apps.finance",
-    "apps.analytics",
     "apps.dashboard",
     "apps.audit",
 ]
@@ -237,10 +235,3 @@ RETENTION_CANCELLED_ORDER_DAYS = env.int("RETENTION_CANCELLED_ORDER_DAYS", defau
 RETENTION_COMPLETED_ORDER_DAYS = env.int("RETENTION_COMPLETED_ORDER_DAYS", default=730)
 RETENTION_LOGIN_ATTEMPTS_DAYS = env.int("RETENTION_LOGIN_ATTEMPTS_DAYS", default=90)
 RETENTION_AUDIT_DAYS = env.int("RETENTION_AUDIT_DAYS", default=730)
-# Raw visit events; daily totals are kept beyond this.
-RETENTION_ANALYTICS_DAYS = env.int("RETENTION_ANALYTICS_DAYS", default=180)
-
-# --- Analytics ----------------------------------------------------------------
-# Request header carrying the visitor's country set by a trusted proxy, e.g. Cloudflare's
-# "HTTP_CF_IPCOUNTRY". Empty: no country is recorded (there is no IP geolocation here).
-ANALYTICS_COUNTRY_HEADER = env("ANALYTICS_COUNTRY_HEADER", default="")

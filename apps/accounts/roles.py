@@ -29,28 +29,19 @@ ROLES = {
         *_STOCK,
         "locations.change_wilaya",
         "audit.view_auditlog",
-        "analytics.view_analytics",
-        "finance.view_finances",
-        "finance.add_courier",
-        "finance.change_courier",
-        "finance.add_couriersettlement",
-        "finance.add_expense",
-        "finance.change_expense",
-        "finance.delete_expense",
     ],
     MANAGER: [
         "accounts.access_dashboard",
         *_ORDERS,
         *_CATALOG,
         *_STOCK,
-        "analytics.view_analytics",
     ],
     ORDER_AGENT: ["accounts.access_dashboard", *_ORDERS],
 }
 
 ROLE_DESCRIPTIONS = {
-    OWNER: _("Tout, y compris coûts, finances, versements, exports, équipe et journal."),
-    MANAGER: _("Commandes, produits, stock et analyse des visites. Pas de coûts ni d'exports."),
+    OWNER: _("Tout, y compris coûts, exports, équipe et journal."),
+    MANAGER: _("Commandes, produits et stock. Pas de coûts ni d'exports."),
     ORDER_AGENT: _("Commandes uniquement : confirmer, expédier, livrer."),
 }
 

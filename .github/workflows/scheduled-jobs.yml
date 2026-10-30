@@ -6,14 +6,13 @@ name: Scheduled jobs
 on:
   schedule:
     - cron: "7 * * * *"    # hourly: cancel unconfirmed orders past their delay
-    - cron: "15 1 * * *"   # 02:15 Algiers: analytics daily totals
     - cron: "30 2 * * *"   # 03:30 Algiers: data retention
   workflow_dispatch:
     inputs:
       command:
         description: Command to run now
         type: choice
-        options: [expire_unconfirmed_orders, rollup_analytics, purge_personal_data]
+        options: [expire_unconfirmed_orders, purge_personal_data]
 
 permissions:
   contents: read
@@ -42,7 +41,6 @@ jobs:
         run: |
           case "${{ github.event.schedule }}" in
             "7 * * * *")  cmd=expire_unconfirmed_orders ;;
-            "15 1 * * *") cmd=rollup_analytics ;;
             "30 2 * * *") cmd=purge_personal_data ;;
             *)            cmd="${{ inputs.command }}" ;;
           esac

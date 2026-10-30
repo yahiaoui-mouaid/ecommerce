@@ -26,13 +26,6 @@
     <span class="text-[28px] font-extrabold tabular-nums">{{ low_count }} <span class="text-base font-semibold text-muted">{% blocktranslate count n=out_count %}bas · {{ n }} rupture{% plural %}bas · {{ n }} ruptures{% endblocktranslate %}</span></span>
   </a>
   {% endif %}
-  {% if with_couriers is not None %}
-  <a href="{% url 'dashboard:finance' %}" class="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-[18px] text-ink no-underline hover:border-line-strong">
-    <span class="text-[13px] font-semibold text-muted">{% translate "Argent chez les livreurs" %}</span>
-    <span class="text-[28px] font-extrabold tabular-nums">{{ with_couriers|dzd }}</span>
-    <span class="text-[13px] text-muted">{% translate "Livré, pas encore versé" %}</span>
-  </a>
-  {% endif %}
   <div class="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-[18px]">
     <span class="text-[13px] font-semibold text-muted">{% translate "Livraisons réussies · 30 j" %}</span>
     <span class="text-[28px] font-extrabold tabular-nums">{% if delivery_rate is not None %}{{ delivery_rate }} %{% else %}—{% endif %}</span>
@@ -43,7 +36,6 @@
 <section class="mb-6 rounded-xl border border-line bg-white p-5">
   <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
     <h2 class="text-[17px] font-bold">{% translate "Commandes des 7 derniers jours" %}</h2>
-    {% if perms.finance.view_finances %}<a href="{% url 'dashboard:finance' %}" class="text-[13px] font-semibold">{% translate "Encaissements et bénéfice → Finances" %}</a>{% endif %}
   </div>
   <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
     {% for stage in funnel %}

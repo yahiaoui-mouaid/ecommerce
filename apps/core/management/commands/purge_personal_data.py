@@ -6,7 +6,6 @@ from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
-from apps.analytics.models import AnalyticsEvent
 from apps.audit.models import AuditLog
 from apps.audit.services import record
 from apps.orders import privacy
@@ -35,11 +34,6 @@ class Command(BaseCommand):
         for model in (AccessAttempt, AccessLog, AccessFailureLog):
             qs = model.objects.filter(attempt_time__lt=login_cutoff)
             counts[model._meta.verbose_name_plural] = qs.count() if dry_run else qs.delete()[0]
-
-        events = AnalyticsEvent.objects.filter(
-            occurred_at__lt=now - timedelta(days=settings.RETENTION_ANALYTICS_DAYS)
-        )
-        counts["événements de visite"] = events.count() if dry_run else events.delete()[0]
 
         audit = AuditLog.objects.filter(
             created_at__lt=now - timedelta(days=settings.RETENTION_AUDIT_DAYS)

@@ -52,8 +52,7 @@ CI or the test suite on every change; the rest need a person.
 
 - [ ] Order end to end in French and in Arabic on a phone over 4G: add to cart, checkout,
       confirmation page.
-- [ ] In the dashboard: confirm, ship (with courier), deliver; record a courier settlement; the
-      finance page shows the right numbers.
+- [ ] In the dashboard: confirm, ship (with tracking number), deliver.
 - [ ] Cancel an order: stock comes back.
 - [ ] Two orders on the last unit of a product: only one goes through *(automated)*.
 - [ ] Low-stock email received.

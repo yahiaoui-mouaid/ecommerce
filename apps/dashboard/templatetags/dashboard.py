@@ -42,17 +42,11 @@ def status_badge(status):
     return STATUS_BADGES.get(status, "bg-placeholder text-muted")
 
 
-# Stored values (group names, device categories) shown in the manager's language.
+# Stored values (group names, system notes, audit actions) shown in the manager's language.
 DISPLAY_LABELS = {
     "Propriétaire": gettext_noop("Propriétaire"),
     "Gérant": gettext_noop("Gérant"),
     "Agent commandes": gettext_noop("Agent commandes"),
-    "mobile": gettext_noop("mobile"),
-    "ordinateur": gettext_noop("ordinateur"),
-    "tablette": gettext_noop("tablette"),
-    "direct": gettext_noop("direct"),
-    "Autre": gettext_noop("Autre"),
-    "Autres": gettext_noop("Autres"),
     # System notes stored in order history and flags
     "Commande reçue": gettext_noop("Commande reçue"),
     "Confirmée par téléphone": gettext_noop("Confirmée par téléphone"),

@@ -10,6 +10,14 @@ pytestmark = pytest.mark.django_db
 
 # Labels that must never appear untranslated in the Arabic dashboard (menu and common words).
 FRENCH_LEFTOVERS = ["Accueil", "Commandes</a>", "Se déconnecter", "Mon compte", "Enregistrer<"]
+# Labels and help texts of the forms (these were once missed by makemessages: `_l` strings).
+FRENCH_LEFTOVERS += [
+    "Variante",
+    "Type de mouvement",
+    "laisser vide",
+    "Enregistré comme",
+    "Obligatoire.",
+]
 
 
 def switch(client, language, next_url="/gestion/"):
@@ -38,15 +46,9 @@ def test_sign_in_page_in_arabic(client):
 
 
 def test_every_dashboard_page_renders_in_arabic(client, stocked, customer):
-    from apps.finance.models import Courier, CourierSettlement, Expense
     from apps.orders import services
 
     order, _token = services.place_order(lines=[(stocked(qty=5).pk, 1)], customer=customer)
-    courier = Courier.objects.create(name="Livreur A")
-    settlement = CourierSettlement.objects.create(
-        courier=courier, received_on="2026-10-01", net_received=0
-    )
-    expense = Expense.objects.create(spent_on="2026-10-01", category="ads", amount=100, label="Pub")
     owner = make_manager("proprio", OWNER)
     login_verified(client, owner)
     client.cookies["dashboard_lang"] = "ar"
@@ -59,19 +61,12 @@ def test_every_dashboard_page_renders_in_arabic(client, stocked, customer):
             "product_photo",
             "team_reset_2fa",
             "account_backup_codes",
-            "expense_delete",
         }:
             continue
         kwargs = {}
         for name in pattern.pattern.converters:
             if name == "ref":
                 kwargs[name] = order.public_ref
-            elif pattern.name == "settlement_detail":
-                kwargs[name] = settlement.pk
-            elif pattern.name == "expense_edit":
-                kwargs[name] = expense.pk
-            elif pattern.name == "courier_edit":
-                kwargs[name] = courier.pk
             elif pattern.name == "team_edit":
                 kwargs[name] = owner.pk
             elif pattern.name in {"product_edit"}:
@@ -113,3 +108,21 @@ def test_french_remains_the_default(client):
     login_verified(client, make_manager("proprio", OWNER))
     html = client.get("/gestion/").content.decode()
     assert 'lang="fr" dir="ltr"' in html and "Accueil" in html and "العربية" in html
+
+
+def test_stock_adjustment_form_in_arabic(client, stocked):
+    stocked()
+    login_verified(client, make_manager("proprio", OWNER))
+    client.cookies["dashboard_lang"] = "ar"
+    html = client.get(reverse("dashboard:stock_adjust")).content.decode()
+    assert "نوع الحركة" in html and "استلام بضاعة (+)" in html and "Réception" not in html
+
+
+def test_wilaya_names_follow_the_dashboard_language(client, stocked, customer):
+    from apps.orders import services
+
+    services.place_order(lines=[(stocked().pk, 1)], customer=customer)
+    login_verified(client, make_manager("proprio", OWNER))
+    client.cookies["dashboard_lang"] = "ar"
+    html = client.get(reverse("dashboard:orders")).content.decode()
+    assert "الجزائر" in html

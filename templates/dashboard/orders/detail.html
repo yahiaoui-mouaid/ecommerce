@@ -24,12 +24,7 @@
         <dt class="text-muted">{% translate "Livraison" %}</dt><dd class="font-semibold">{{ order.get_delivery_type_display }} · {{ order.wilaya }}, {{ order.commune_name }}</dd>
         <dt class="text-muted">{% translate "Adresse" %}</dt><dd class="font-semibold">{{ order.address }}</dd>
         {% if order.customer_note %}<dt class="text-muted">{% translate "Remarque" %}</dt><dd>{{ order.customer_note }}</dd>{% endif %}
-        {% if order.courier %}<dt class="text-muted">{% translate "Livreur" %}</dt><dd class="font-semibold">{{ order.courier }}</dd>{% endif %}
         {% if order.tracking_number %}<dt class="text-muted">{% translate "N° de suivi" %}</dt><dd class="font-semibold"><span dir="ltr">{{ order.tracking_number }}</span></dd>{% endif %}
-        {% if order.status == "delivered" or order.status == "returned" %}
-          <dt class="text-muted">{% translate "Versement" %}</dt>
-          <dd>{% if order.settlement_line %}{% if perms.finance.view_finances %}<a href="{% url 'dashboard:settlement_detail' order.settlement_line.settlement.pk %}">{{ order.settlement_line.settlement }}</a>{% else %}{% translate "Réglé" %}{% endif %}{% else %}<span class="badge bg-warn-soft text-warn">{% translate "Pas encore réglé par le livreur" %}</span>{% endif %}</dd>
-        {% endif %}
         <dt class="text-muted">{% translate "Reçue le" %}</dt><dd>{{ order.created_at|date:"d/m/Y H:i" }}</dd>
         <dt class="text-muted">{% translate "Source" %}</dt><dd>{% if order.utm_source or order.referrer_domain %}{{ order.utm_source|default:order.referrer_domain }}{% else %}{% translate "Directe" %}{% endif %}{% if order.utm_campaign %} · {{ order.utm_campaign }}{% endif %}</dd>
         <dt class="text-muted">{% translate "Appels" %}</dt><dd>{% blocktranslate count n=order.call_attempts %}{{ n }} sans réponse{% plural %}{{ n }} sans réponse{% endblocktranslate %}</dd>
@@ -84,17 +79,6 @@
         <h2 class="text-[17px] font-bold">{% translate "Expédition" %}</h2>
         <form method="post" action="{% url 'dashboard:order_action' order.public_ref %}" class="flex flex-col gap-2">
           {% csrf_token %}
-          {% if couriers %}
-            <label class="label-sm">{% translate "Livreur" %}
-              <select name="courier" required class="field h-10">
-                <option value="">{% translate "Choisir…" %}</option>
-                {% for c in couriers %}<option value="{{ c.pk }}">{{ c.name }}</option>{% endfor %}
-              </select>
-            </label>
-          {% elif perms.finance.add_courier %}
-            {% url 'dashboard:couriers' as couriers_url %}
-            <p class="text-xs text-muted">{% blocktranslate trimmed %}Astuce : ajoutez vos livreurs dans <a href="{{ couriers_url }}">Finances › Livreurs</a> pour suivre l'argent qu'ils vous doivent.{% endblocktranslate %}</p>
-          {% endif %}
           <label class="label-sm">{% translate "N° de suivi du livreur" %}<input type="text" name="tracking_number" maxlength="60" dir="ltr" class="field h-10"></label>
           <button name="action" value="ship" class="btn-primary">{% translate "Remise au livreur" %}</button>
         </form>
