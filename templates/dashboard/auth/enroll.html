@@ -1,25 +1,26 @@
 {% extends "dashboard/auth/base_auth.html" %}
-{% block title %}Activer la double authentification{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Activer la double authentification" %}{% endblock %}
 
 {% block content %}
-<h1 class="mb-1 text-xl font-bold">Activer la double authentification</h1>
-<p class="mb-4 text-sm text-muted">Obligatoire pour tous les gérants. Une seule fois sur ce compte.</p>
+<h1 class="mb-1 text-xl font-bold">{% translate "Activer la double authentification" %}</h1>
+<p class="mb-4 text-sm text-muted">{% translate "Obligatoire pour tous les gérants. Une seule fois sur ce compte." %}</p>
 <ol class="mb-5 flex list-decimal flex-col gap-2 ps-5 text-sm leading-relaxed">
-  <li>Installez une application d'authentification sur votre téléphone (Google Authenticator, Microsoft Authenticator, Aegis…).</li>
-  <li>Scannez ce code QR avec l'application.</li>
-  <li>Entrez le code à 6 chiffres qu'elle affiche.</li>
+  <li>{% translate "Installez une application d'authentification sur votre téléphone (Google Authenticator, Microsoft Authenticator, Aegis…)." %}</li>
+  <li>{% translate "Scannez ce code QR avec l'application." %}</li>
+  <li>{% translate "Entrez le code à 6 chiffres qu'elle affiche." %}</li>
 </ol>
-<div class="mx-auto mb-3 w-52 rounded-lg border border-line bg-white p-2 [&_svg]:h-auto [&_svg]:w-full" role="img" aria-label="Code QR à scanner">{{ qr_svg }}</div>
+<div class="mx-auto mb-3 w-52 rounded-lg border border-line bg-white p-2 [&_svg]:h-auto [&_svg]:w-full" role="img" aria-label="{% translate 'Code QR à scanner' %}">{{ qr_svg }}</div>
 <details class="mb-5 text-sm">
-  <summary class="cursor-pointer text-muted">Impossible de scanner ? Saisir la clé à la main</summary>
+  <summary class="cursor-pointer text-muted">{% translate "Impossible de scanner ? Saisir la clé à la main" %}</summary>
   <p class="mt-2 rounded-lg bg-panel p-3 font-mono text-[13px] break-all select-all" dir="ltr">{{ secret }}</p>
 </details>
 <form method="post" class="flex flex-col gap-4">
   {% csrf_token %}
-  <label class="flex flex-col gap-1.5 text-sm font-semibold">Code affiché par l'application
-    <input type="text" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required class="field text-center text-xl tracking-[0.3em]" {% if form.token.errors %}aria-invalid="true" aria-describedby="err-token"{% endif %}>
+  <label class="flex flex-col gap-1.5 text-sm font-semibold">{% translate "Code affiché par l'application" %}
+    <input type="text" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required dir="ltr" class="field text-center text-xl tracking-[0.3em]" {% if form.token.errors %}aria-invalid="true" aria-describedby="err-token"{% endif %}>
   </label>
   {% if form.token.errors %}<p id="err-token" role="alert" class="text-sm font-semibold text-sale">{{ form.token.errors.0 }}</p>{% endif %}
-  <button type="submit" class="btn-primary">Activer</button>
+  <button type="submit" class="btn-primary">{% translate "Activer" %}</button>
 </form>
 {% endblock %}

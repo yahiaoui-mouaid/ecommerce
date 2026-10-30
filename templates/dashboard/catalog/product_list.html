@@ -1,32 +1,32 @@
 {% extends "dashboard/base.html" %}
-{% load money %}
-{% block title %}Produits{% endblock %}
+{% load money i18n %}
+{% block title %}{% translate "Produits" %}{% endblock %}
 
 {% block content %}
 <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
-  <h1 class="text-[28px] font-extrabold tracking-tight">Produits</h1>
-  {% if perms.catalog.add_product %}<a href="{% url 'dashboard:product_new' %}" class="btn-primary">+ Nouveau produit</a>{% endif %}
+  <h1 class="text-[28px] font-extrabold tracking-tight">{% translate "Produits" %}</h1>
+  {% if perms.catalog.add_product %}<a href="{% url 'dashboard:product_new' %}" class="btn-primary">+ {% translate "Nouveau produit" %}</a>{% endif %}
 </div>
 
 <form method="get" class="card mb-4 flex flex-wrap items-end gap-3 p-3.5">
-  <label class="label-sm flex-[2_1_220px]">Recherche<input type="search" name="q" value="{{ q }}" placeholder="Nom ou SKU" class="field h-10"></label>
-  <label class="label-sm flex-[1_1_160px]">Statut
-    <select name="statut" class="field h-10"><option value="">Tous</option>{% for v, l in statuses %}<option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <label class="label-sm flex-[2_1_220px]">{% translate "Recherche" %}<input type="search" name="q" value="{{ q }}" placeholder="{% translate 'Nom ou SKU' %}" class="field h-10"></label>
+  <label class="label-sm flex-[1_1_160px]">{% translate "Statut" %}
+    <select name="statut" class="field h-10"><option value="">{% translate "Tous" %}</option>{% for v, l in statuses %}<option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
   </label>
-  <label class="label-sm flex-[1_1_160px]">Catégorie
-    <select name="categorie" class="field h-10"><option value="">Toutes</option>{% for c in categories %}<option value="{{ c.pk }}" {% if category == c.pk|stringformat:"d" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+  <label class="label-sm flex-[1_1_160px]">{% translate "Catégorie" %}
+    <select name="categorie" class="field h-10"><option value="">{% translate "Toutes" %}</option>{% for c in categories %}<option value="{{ c.pk }}" {% if category == c.pk|stringformat:"d" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
   </label>
-  <button type="submit" class="btn-dark min-h-10">Filtrer</button>
+  <button type="submit" class="btn-dark min-h-10">{% translate "Filtrer" %}</button>
 </form>
 
 <section class="card overflow-x-auto">
   <table class="w-full text-sm tabular-nums">
-    <thead><tr><th class="cell-head"><span class="sr-only">Photo</span></th><th class="cell-head">Produit</th><th class="cell-head">Catégorie</th><th class="cell-head">Statut</th><th class="cell-head text-end">Prix</th><th class="cell-head text-end">Disponible</th><th class="cell-head">Modifié</th></tr></thead>
+    <thead><tr><th class="cell-head"><span class="sr-only">{% translate "Photo" %}</span></th><th class="cell-head">{% translate "Produit" %}</th><th class="cell-head">{% translate "Catégorie" %}</th><th class="cell-head">{% translate "Statut" %}</th><th class="cell-head text-end">{% translate "Prix" %}</th><th class="cell-head text-end">{% translate "Disponible" %}</th><th class="cell-head">{% translate "Modifié" %}</th></tr></thead>
     <tbody>
       {% for p in page_obj.object_list %}
         <tr class="hover:bg-[#f1f6f3]">
           <td class="cell w-14">{% with img=p.main_image %}{% if img %}<img src="{{ img.url }}" alt="" width="40" height="40" class="size-10 rounded object-contain">{% else %}<span class="block size-10 rounded bg-placeholder"></span>{% endif %}{% endwith %}</td>
-          <td class="cell font-semibold"><a href="{{ p.get_dashboard_url }}">{{ p.name }}</a>{% if p.is_featured %} <span class="badge bg-info-soft text-info">À la une</span>{% endif %}{% if p.brand %}<span class="block text-xs font-normal text-muted">{{ p.brand }}</span>{% endif %}</td>
+          <td class="cell font-semibold"><a href="{{ p.get_dashboard_url }}">{{ p.name }}</a>{% if p.is_featured %} <span class="badge bg-info-soft text-info">{% translate "À la une" %}</span>{% endif %}{% if p.brand %}<span class="block text-xs font-normal text-muted">{{ p.brand }}</span>{% endif %}</td>
           <td class="cell">{{ p.category }}</td>
           <td class="cell"><span class="badge {% if p.status == 'published' %}bg-brand-soft text-brand{% elif p.status == 'draft' %}bg-warn-soft text-warn{% else %}bg-placeholder text-muted{% endif %}">{{ p.get_status_display }}</span></td>
           <td class="cell text-end">{{ p.min_price|dzd|default:"—" }}</td>
@@ -34,17 +34,10 @@
           <td class="cell text-muted">{{ p.updated_at|date:"d/m/Y" }}</td>
         </tr>
       {% empty %}
-        <tr><td colspan="7" class="px-3 py-10 text-center text-muted">Aucun produit.</td></tr>
+        <tr><td colspan="7" class="px-3 py-10 text-center text-muted">{% translate "Aucun produit." %}</td></tr>
       {% endfor %}
     </tbody>
   </table>
 </section>
-
-{% if page_obj.has_other_pages %}
-<nav aria-label="Pagination" class="mt-5 flex justify-center gap-2">
-  {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}" class="btn-outline">Précédent</a>{% endif %}
-  <span class="btn pointer-events-none text-muted">Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
-  {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}" class="btn-outline">Suivant</a>{% endif %}
-</nav>
-{% endif %}
+{% include "dashboard/_pagination.html" %}
 {% endblock %}

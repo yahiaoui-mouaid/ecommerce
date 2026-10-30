@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Accès refusé" %}{% endblock %}
+{% block content %}
+<section class="container-page flex flex-col items-start gap-4 py-16">
+  <h1 class="text-3xl font-extrabold">{% translate "Accès refusé" %}</h1>
+  <p class="text-muted">{% translate "Vous n'avez pas l'autorisation d'ouvrir cette page." %}</p>
+  <a href="{% url 'home' %}" class="btn-primary">{% translate "Retour à l'accueil" %}</a>
+</section>
+{% endblock %}

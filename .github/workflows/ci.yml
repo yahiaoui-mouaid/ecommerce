@@ -60,6 +60,14 @@ jobs:
           DJANGO_ADMIN_URL: ci-admin-path/
           DJANGO_HSTS_SECONDS: "31536000"
           DJANGO_HSTS_INCLUDE_SUBDOMAINS: "true"
+          SHOP_LEGAL_NAME: CI SARL
+          SHOP_ADDRESS: CI
+          SHOP_PHONE: "0555000000"
+          SHOP_EMAIL: ci@example.dz
+          SHOP_HOURS: CI
+          SHOP_RC: CI
+          SHOP_NIF: CI
+          SHOP_HOSTING: CI
         run: uv run python manage.py check --deploy --fail-level WARNING
 
       - name: Tests

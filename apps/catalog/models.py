@@ -5,6 +5,7 @@ from django.db import models
 from django.db.models import Case, Count, F, Max, Min, Q, When
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from . import images
 
@@ -23,7 +24,7 @@ def sale_active_q(prefix: str = "", at=None) -> Q:
 
 
 class Category(models.Model):
-    name = models.CharField("nom", max_length=120)
+    name = models.CharField(_("nom"), max_length=120)
     slug = models.SlugField(max_length=140, unique=True)
     parent = models.ForeignKey(
         "self",
@@ -31,17 +32,17 @@ class Category(models.Model):
         null=True,
         blank=True,
         related_name="children",
-        verbose_name="catégorie parente",
+        verbose_name=_("catégorie parente"),
         limit_choices_to={"parent__isnull": True},
     )
     description = models.TextField(blank=True)
-    sort_order = models.PositiveSmallIntegerField("ordre", default=0)
-    is_active = models.BooleanField("active", default=True)
+    sort_order = models.PositiveSmallIntegerField(_("ordre"), default=0)
+    is_active = models.BooleanField(_("active"), default=True)
 
     class Meta:
         ordering = ["sort_order", "name"]
-        verbose_name = "catégorie"
-        verbose_name_plural = "catégories"
+        verbose_name = _("catégorie")
+        verbose_name_plural = _("catégories")
 
     def __str__(self):
         return f"{self.parent.name} › {self.name}" if self.parent_id else self.name
@@ -55,14 +56,14 @@ class Category(models.Model):
 
 
 class Brand(models.Model):
-    name = models.CharField("nom", max_length=120, unique=True)
+    name = models.CharField(_("nom"), max_length=120, unique=True)
     slug = models.SlugField(max_length=140, unique=True)
-    is_active = models.BooleanField("active", default=True)
+    is_active = models.BooleanField(_("active"), default=True)
 
     class Meta:
         ordering = ["name"]
-        verbose_name = "marque"
-        verbose_name_plural = "marques"
+        verbose_name = _("marque")
+        verbose_name_plural = _("marques")
 
     def __str__(self):
         return self.name
@@ -118,14 +119,14 @@ class ProductQuerySet(models.QuerySet):
 
 class Product(models.Model):
     class Status(models.TextChoices):
-        DRAFT = "draft", "Brouillon"
-        PUBLISHED = "published", "Publié"
-        ARCHIVED = "archived", "Archivé"
+        DRAFT = "draft", _("Brouillon")
+        PUBLISHED = "published", _("Publié")
+        ARCHIVED = "archived", _("Archivé")
 
-    name = models.CharField("nom", max_length=200)
+    name = models.CharField(_("nom"), max_length=200)
     slug = models.SlugField(max_length=220, unique=True)
     category = models.ForeignKey(
-        Category, on_delete=models.PROTECT, related_name="products", verbose_name="catégorie"
+        Category, on_delete=models.PROTECT, related_name="products", verbose_name=_("catégorie")
     )
     brand = models.ForeignKey(
         Brand,
@@ -133,17 +134,19 @@ class Product(models.Model):
         null=True,
         blank=True,
         related_name="products",
-        verbose_name="marque",
+        verbose_name=_("marque"),
     )
-    short_description = models.CharField("résumé", max_length=300, blank=True)
+    short_description = models.CharField(_("résumé"), max_length=300, blank=True)
     description = models.TextField(
-        "description", blank=True, help_text="Texte simple. Les retours à la ligne sont conservés."
+        _("description"),
+        blank=True,
+        help_text=_("Texte simple. Les retours à la ligne sont conservés."),
     )
     status = models.CharField(
-        "statut", max_length=12, choices=Status.choices, default=Status.DRAFT, db_index=True
+        _("statut"), max_length=12, choices=Status.choices, default=Status.DRAFT, db_index=True
     )
-    is_featured = models.BooleanField("mis en avant", default=False)
-    published_at = models.DateTimeField("publié le", null=True, blank=True, editable=False)
+    is_featured = models.BooleanField(_("mis en avant"), default=False)
+    published_at = models.DateTimeField(_("publié le"), null=True, blank=True, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -151,8 +154,8 @@ class Product(models.Model):
 
     class Meta:
         ordering = ["-published_at", "-created_at"]
-        verbose_name = "produit"
-        verbose_name_plural = "produits"
+        verbose_name = _("produit")
+        verbose_name_plural = _("produits")
         indexes = [
             GinIndex(fields=["name"], name="product_name_trgm", opclasses=["gin_trgm_ops"]),
         ]
@@ -204,35 +207,35 @@ def stock_status(available: int, threshold: int) -> str:
 
 class ProductVariant(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="variants")
-    sku = models.CharField("référence (SKU)", max_length=64, unique=True)
+    sku = models.CharField(_("référence (SKU)"), max_length=64, unique=True)
     label = models.CharField(
-        "variante", max_length=120, blank=True, help_text="Ex. « 42 / Noir ». Vide si unique."
+        _("variante"), max_length=120, blank=True, help_text=_("Ex. « 42 / Noir ». Vide si unique.")
     )
-    price = models.DecimalField("prix (DA)", max_digits=12, decimal_places=2)
+    price = models.DecimalField(_("prix (DA)"), max_digits=12, decimal_places=2)
     sale_price = models.DecimalField(
-        "prix promo (DA)", max_digits=12, decimal_places=2, null=True, blank=True
+        _("prix promo (DA)"), max_digits=12, decimal_places=2, null=True, blank=True
     )
-    sale_starts_at = models.DateTimeField("début promo", null=True, blank=True)
-    sale_ends_at = models.DateTimeField("fin promo", null=True, blank=True)
+    sale_starts_at = models.DateTimeField(_("début promo"), null=True, blank=True)
+    sale_ends_at = models.DateTimeField(_("fin promo"), null=True, blank=True)
     cost_price = models.DecimalField(
-        "coût d'achat (DA)",
+        _("coût d'achat (DA)"),
         max_digits=12,
         decimal_places=2,
         null=True,
         blank=True,
-        help_text="Visible uniquement par le propriétaire. Sert au calcul du bénéfice.",
+        help_text=_("Visible uniquement par le propriétaire. Sert au calcul du bénéfice."),
     )
-    qty_on_hand = models.PositiveIntegerField("en stock", default=0)
-    qty_reserved = models.PositiveIntegerField("réservé", default=0, editable=False)
-    low_stock_threshold = models.PositiveSmallIntegerField("seuil stock bas", default=3)
-    is_active = models.BooleanField("active", default=True)
-    position = models.PositiveSmallIntegerField("ordre", default=0)
+    qty_on_hand = models.PositiveIntegerField(_("en stock"), default=0)
+    qty_reserved = models.PositiveIntegerField(_("réservé"), default=0, editable=False)
+    low_stock_threshold = models.PositiveSmallIntegerField(_("seuil stock bas"), default=3)
+    is_active = models.BooleanField(_("active"), default=True)
+    position = models.PositiveSmallIntegerField(_("ordre"), default=0)
 
     class Meta:
         ordering = ["position", "pk"]
-        verbose_name = "variante"
-        verbose_name_plural = "variantes"
-        permissions = [("view_cost_price", "Voir les coûts d'achat et la valeur du stock")]
+        verbose_name = _("variante")
+        verbose_name_plural = _("variantes")
+        permissions = [("view_cost_price", _("Voir les coûts d'achat et la valeur du stock"))]
         constraints = [
             models.CheckConstraint(condition=Q(price__gt=0), name="variant_price_positive"),
             models.CheckConstraint(
@@ -277,14 +280,14 @@ class ProductVariant(models.Model):
 
 class ProductSpecification(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="specifications")
-    label = models.CharField("caractéristique", max_length=80)
-    value = models.CharField("valeur", max_length=200)
-    position = models.PositiveSmallIntegerField("ordre", default=0)
+    label = models.CharField(_("caractéristique"), max_length=80)
+    value = models.CharField(_("valeur"), max_length=200)
+    position = models.PositiveSmallIntegerField(_("ordre"), default=0)
 
     class Meta:
         ordering = ["position", "pk"]
-        verbose_name = "caractéristique"
-        verbose_name_plural = "caractéristiques"
+        verbose_name = _("caractéristique")
+        verbose_name_plural = _("caractéristiques")
 
     def __str__(self):
         return f"{self.label}: {self.value}"
@@ -300,18 +303,18 @@ class ProductImage(models.Model):
         null=True,
         blank=True,
         related_name="images",
-        verbose_name="variante",
+        verbose_name=_("variante"),
     )
     key = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     width = models.PositiveIntegerField(editable=False)
     height = models.PositiveIntegerField(editable=False)
-    alt_text = models.CharField("texte alternatif", max_length=200, blank=True)
-    position = models.PositiveSmallIntegerField("ordre", default=0)
+    alt_text = models.CharField(_("texte alternatif"), max_length=200, blank=True)
+    position = models.PositiveSmallIntegerField(_("ordre"), default=0)
 
     class Meta:
         ordering = ["position", "pk"]
-        verbose_name = "photo"
-        verbose_name_plural = "photos"
+        verbose_name = _("photo")
+        verbose_name_plural = _("photos")
 
     def __str__(self):
         return f"Photo {self.position} — {self.product}"

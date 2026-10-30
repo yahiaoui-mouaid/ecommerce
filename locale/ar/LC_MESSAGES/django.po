@@ -3,230 +3,317 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ecommerce\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-30 12:15+0100\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
-#: templates/base.html
-msgid "Boutique"
-msgstr "متجر"
-
-#: templates/base.html
-msgid "Commandez en ligne, payez à la livraison."
-msgstr "اطلب عبر الإنترنت وادفع عند الاستلام."
-
-#: templates/base.html
-msgid "Aller au contenu"
-msgstr "انتقل إلى المحتوى"
-
-#: templates/base.html
-msgid "Paiement à la livraison"
-msgstr "الدفع عند الاستلام"
-
-#: templates/base.html
-msgid "À domicile ou en point relais"
-msgstr "التوصيل إلى المنزل أو إلى نقطة الاستلام"
-
-#: templates/base.html
-msgid "Commande sans création de compte"
-msgstr "اطلب دون إنشاء حساب"
-
-#: templates/base.html
-msgid "Comment ça marche"
-msgstr "كيف يتم الطلب"
-
-#: templates/base.html
-msgid "1. Vous passez commande sans compte."
-msgstr "1. تطلب دون إنشاء حساب."
-
-#: templates/base.html
-msgid "2. Nous vous appelons pour confirmer."
-msgstr "2. نتصل بك لتأكيد الطلب."
-
-#: templates/base.html
-msgid "3. Vous payez le livreur à la réception."
-msgstr "3. تدفع لعامل التوصيل عند الاستلام."
-
-#: templates/core/home.html
-msgid "Commandez en une minute. Payez à la réception."
-msgstr "اطلب في دقيقة واحدة، وادفع عند الاستلام."
-
-#: templates/core/home.html
+#: apps/accounts/roles.py:52
 msgid ""
-"Choisissez vos produits, indiquez votre wilaya et votre adresse. Nous vous "
-"appelons pour confirmer, puis le livreur vous apporte la commande."
+"Tout, y compris coûts, finances, versements, exports, équipe et journal."
 msgstr ""
-"اختر منتجاتك وحدّد ولايتك وعنوانك. نتصل بك للتأكيد، ثم يوصل لك عامل التوصيل "
-"طلبك."
+"كل شيء، بما في ذلك التكاليف والمالية والدفعات والتصدير والفريق والسجل."
 
-#: templates/core/home.html
-msgid "Le catalogue arrive bientôt."
-msgstr "الكتالوج قادم قريبًا."
+#: apps/accounts/roles.py:53
+msgid ""
+"Commandes, produits, stock et analyse des visites. Pas de coûts ni "
+"d'exports."
+msgstr "الطلبات والمنتجات والمخزون وتحليل الزيارات. دون التكاليف ولا التصدير."
 
-#: templates/404.html
-msgid "Page introuvable"
-msgstr "الصفحة غير موجودة"
+#: apps/accounts/roles.py:54
+msgid "Commandes uniquement : confirmer, expédier, livrer."
+msgstr "الطلبات فقط: التأكيد والإرسال والتسليم."
 
-#: templates/404.html
-msgid "Cette page n'existe pas ou n'est plus disponible."
-msgstr "هذه الصفحة غير موجودة أو لم تعد متاحة."
+#: apps/analytics/reports.py:65 templates/dashboard/analytics/overview.html:25
+#: templates/dashboard/analytics/overview.html:35
+#: templates/dashboard/analytics/overview.html:150
+msgid "Visites"
+msgstr "الزيارات"
 
-#: templates/404.html
-msgid "Retour à l'accueil"
-msgstr "العودة إلى الصفحة الرئيسية"
+#: apps/analytics/reports.py:66
+msgid "Ont vu un produit"
+msgstr "شاهدوا منتجًا"
 
-#: templates/base.html apps/catalog/filters.py
-msgid "Rechercher"
-msgstr "بحث"
+#: apps/analytics/reports.py:67
+msgid "Ont ajouté au panier"
+msgstr "أضافوا إلى السلة"
 
-#: templates/base.html
-msgid "Rechercher un produit, une marque…"
-msgstr "ابحث عن منتج أو علامة تجارية…"
+#: apps/analytics/reports.py:68
+msgid "Ont commencé la commande"
+msgstr "بدؤوا الطلب"
 
-#: templates/base.html
-msgid "Catégories"
-msgstr "الفئات"
+#: apps/analytics/reports.py:69
+msgid "Ont envoyé une commande"
+msgstr "أرسلوا طلبًا"
 
-#: templates/base.html
-msgid "Tout"
-msgstr "الكل"
+#: apps/analytics/reports.py:166
+msgid "Produit supprimé"
+msgstr "منتج محذوف"
 
-#: templates/base.html
-msgid "Promotions"
-msgstr "التخفيضات"
+#: apps/cart/views.py:58
+msgid "Ce produit n'est pas disponible."
+msgstr "هذا المنتج غير متوفر."
 
-#: templates/catalog/home.html
-msgid "Voir les produits"
-msgstr "تصفح المنتجات"
+#: apps/cart/views.py:62
+msgid "Stock insuffisant pour cette quantité."
+msgstr "الكمية المتوفرة لا تكفي."
 
-#: templates/catalog/home.html
-msgid "À la une"
-msgstr "منتجات مميزة"
+#: apps/cart/views.py:64
+msgid "Votre panier est plein."
+msgstr "سلتك ممتلئة."
 
-#: templates/catalog/home.html apps/catalog/filters.py
+#: apps/cart/views.py:84 templates/cart/_added.html:6
+msgid "Ajouté au panier."
+msgstr "أُضيف إلى السلة."
+
+#: apps/catalog/filters.py:16 templates/catalog/home.html:27
 msgid "Nouveautés"
 msgstr "وصل حديثًا"
 
-#: templates/catalog/home.html templates/catalog/_results.html
-msgid "Tous les produits"
-msgstr "جميع المنتجات"
-
-#: templates/catalog/product_list.html
-#, python-format
-msgid "Recherche « %(query)s »"
-msgstr "بحث «%(query)s»"
-
-#: templates/catalog/product_list.html
-msgid "Filtres"
-msgstr "التصفية"
-
-#: templates/catalog/product_list.html
-msgid "Réinitialiser"
-msgstr "إعادة الضبط"
-
-#: templates/catalog/product_list.html
-msgid "Prix (DA)"
-msgstr "السعر (د.ج)"
-
-#: templates/catalog/product_list.html
-msgid "Disponibilité"
-msgstr "التوفر"
-
-#: templates/catalog/product_list.html
-msgid "Appliquer"
-msgstr "تطبيق"
-
-#: apps/catalog/filters.py
+#: apps/catalog/filters.py:17
 msgid "Prix croissant"
 msgstr "السعر: من الأقل إلى الأعلى"
 
-#: apps/catalog/filters.py
+#: apps/catalog/filters.py:18
 msgid "Prix décroissant"
 msgstr "السعر: من الأعلى إلى الأقل"
 
-#: apps/catalog/filters.py
+#: apps/catalog/filters.py:21 templates/base.html:37
+msgid "Rechercher"
+msgstr "بحث"
+
+#: apps/catalog/filters.py:23 templates/dashboard/catalog/product_list.html:16
+#: templates/dashboard/catalog/product_list.html:24
+#: templates/dashboard/finance/expenses.html:18
 msgid "Catégorie"
 msgstr "الفئة"
 
-#: apps/catalog/filters.py
+#: apps/catalog/filters.py:30
 msgid "Marque"
 msgstr "العلامة التجارية"
 
-#: apps/catalog/filters.py
+#: apps/catalog/filters.py:36
 msgid "Min"
 msgstr "الأدنى"
 
-#: apps/catalog/filters.py
+#: apps/catalog/filters.py:37
 msgid "Max"
 msgstr "الأقصى"
 
-#: apps/catalog/filters.py
+#: apps/catalog/filters.py:38
 msgid "En stock uniquement"
 msgstr "المتوفر فقط"
 
-#: apps/catalog/filters.py
+#: apps/catalog/filters.py:39
 msgid "En promotion"
 msgstr "عليه تخفيض"
 
-#: apps/catalog/filters.py
+#: apps/catalog/filters.py:40
 msgid "Trier par"
 msgstr "ترتيب حسب"
 
-#: templates/catalog/_results.html
+#: apps/catalog/images.py:40
+msgid "Image trop lourde (8 Mo maximum)."
+msgstr "الصورة كبيرة الحجم (8 ميغابايت كحد أقصى)."
+
+#: apps/catalog/images.py:43
+msgid "Format non accepté. Utilisez JPEG, PNG ou WebP."
+msgstr "صيغة غير مقبولة. استعمل JPEG أو PNG أو WebP."
+
+#: apps/catalog/images.py:45
+msgid "Image trop grande (40 mégapixels maximum)."
+msgstr "أبعاد الصورة كبيرة جدًا (40 ميغابكسل كحد أقصى)."
+
+#: apps/catalog/images.py:48
 #, python-format
-msgid "Résultats pour « %(query)s »"
-msgstr "نتائج البحث عن «%(query)s»"
+msgid "Image trop petite (%(n)s px minimum par côté)."
+msgstr "الصورة صغيرة جدًا (%(n)s بكسل على الأقل لكل ضلع)."
 
-#: templates/catalog/_results.html
-msgid "%(counter)s produit"
-msgid_plural "%(counter)s produits"
-msgstr[0] "%(counter)s منتج"
-msgstr[1] "منتج واحد"
-msgstr[2] "منتجان"
-msgstr[3] "%(counter)s منتجات"
-msgstr[4] "%(counter)s منتجًا"
-msgstr[5] "%(counter)s منتج"
+#: apps/catalog/images.py:83
+msgid "Ce fichier n'est pas une image valide."
+msgstr "هذا الملف ليس صورة صالحة."
 
-#: templates/catalog/_results.html
-msgid "Pagination"
-msgstr "التنقل بين الصفحات"
+#: apps/catalog/models.py:27 apps/catalog/models.py:59
+#: apps/catalog/models.py:128 apps/finance/models.py:12
+msgid "nom"
+msgstr "الاسم"
 
-#: templates/catalog/_results.html
-msgid "Précédent"
-msgstr "السابق"
+#: apps/catalog/models.py:35
+msgid "catégorie parente"
+msgstr "الفئة الأم"
 
-#: templates/catalog/_results.html
-#, python-format
-msgid "Page %(n)s sur %(total)s"
-msgstr "الصفحة %(n)s من %(total)s"
+#: apps/catalog/models.py:39 apps/catalog/models.py:234
+#: apps/catalog/models.py:287 apps/catalog/models.py:314
+msgid "ordre"
+msgstr "الترتيب"
 
-#: templates/catalog/_results.html
-msgid "Suivant"
-msgstr "التالي"
+#: apps/catalog/models.py:40 apps/catalog/models.py:61
+#: apps/catalog/models.py:233 apps/locations/models.py:56
+msgid "active"
+msgstr "نشطة"
 
-#: templates/catalog/_results.html
-msgid "Aucun produit ne correspond à votre recherche."
-msgstr "لا يوجد منتج يطابق بحثك."
+#: apps/catalog/models.py:44 apps/catalog/models.py:131
+#: apps/finance/models.py:124
+msgid "catégorie"
+msgstr "الفئة"
 
-#: templates/catalog/_results.html
-msgid "Essayez un autre mot ou retirez des filtres."
-msgstr "جرّب كلمة أخرى أو أزل بعض عوامل التصفية."
+#: apps/catalog/models.py:45
+msgid "catégories"
+msgstr "الفئات"
 
-#: templates/catalog/_product_card.html apps/catalog/views.py
+#: apps/catalog/models.py:65 apps/catalog/models.py:139
+msgid "marque"
+msgstr "العلامة التجارية"
+
+#: apps/catalog/models.py:66
+msgid "marques"
+msgstr "العلامات التجارية"
+
+#: apps/catalog/models.py:113
+msgid "category"
+msgstr "category"
+
+#: apps/catalog/models.py:116
+msgid "pk"
+msgstr "pk"
+
+#: apps/catalog/models.py:124
+msgid "Brouillon"
+msgstr "مسودة"
+
+#: apps/catalog/models.py:125
+msgid "Publié"
+msgstr "منشور"
+
+#: apps/catalog/models.py:126
+msgid "Archivé"
+msgstr "مؤرشف"
+
+#: apps/catalog/models.py:141
+msgid "résumé"
+msgstr "ملخص"
+
+#: apps/catalog/models.py:143
+msgid "description"
+msgstr "الوصف"
+
+#: apps/catalog/models.py:145
+msgid "Texte simple. Les retours à la ligne sont conservés."
+msgstr "نص بسيط. يُحتفظ بالأسطر الجديدة."
+
+#: apps/catalog/models.py:148
+msgid "statut"
+msgstr "الحالة"
+
+#: apps/catalog/models.py:150
+msgid "mis en avant"
+msgstr "مميَّز"
+
+#: apps/catalog/models.py:151
+msgid "publié le"
+msgstr "تاريخ النشر"
+
+#: apps/catalog/models.py:159
+msgid "produit"
+msgstr "منتج"
+
+#: apps/catalog/models.py:160
+msgid "produits"
+msgstr "منتجات"
+
+#: apps/catalog/models.py:212
+msgid "référence (SKU)"
+msgstr "المرجع (SKU)"
+
+#: apps/catalog/models.py:214 apps/catalog/models.py:238
+#: apps/catalog/models.py:308
+msgid "variante"
+msgstr "النوع"
+
+#: apps/catalog/models.py:214
+msgid "Ex. « 42 / Noir ». Vide si unique."
+msgstr "مثال: «42 / أسود». اتركه فارغًا إن كان النوع وحيدًا."
+
+#: apps/catalog/models.py:216
+msgid "prix (DA)"
+msgstr "السعر (د.ج)"
+
+#: apps/catalog/models.py:218
+msgid "prix promo (DA)"
+msgstr "سعر التخفيض (د.ج)"
+
+#: apps/catalog/models.py:220
+msgid "début promo"
+msgstr "بداية التخفيض"
+
+#: apps/catalog/models.py:221
+msgid "fin promo"
+msgstr "نهاية التخفيض"
+
+#: apps/catalog/models.py:223
+msgid "coût d'achat (DA)"
+msgstr "سعر الشراء (د.ج)"
+
+#: apps/catalog/models.py:228
+msgid "Visible uniquement par le propriétaire. Sert au calcul du bénéfice."
+msgstr "يراه المالك فقط. يُستعمل لحساب الربح."
+
+#: apps/catalog/models.py:230
+msgid "en stock"
+msgstr "في المخزون"
+
+#: apps/catalog/models.py:231
+msgid "réservé"
+msgstr "محجوز"
+
+#: apps/catalog/models.py:232
+msgid "seuil stock bas"
+msgstr "حد المخزون المنخفض"
+
+#: apps/catalog/models.py:239
+msgid "variantes"
+msgstr "الأنواع"
+
+#: apps/catalog/models.py:240
+msgid "Voir les coûts d'achat et la valeur du stock"
+msgstr "رؤية أسعار الشراء وقيمة المخزون"
+
+#: apps/catalog/models.py:285 apps/catalog/models.py:291
+msgid "caractéristique"
+msgstr "خاصية"
+
+#: apps/catalog/models.py:286
+msgid "valeur"
+msgstr "القيمة"
+
+#: apps/catalog/models.py:292
+msgid "caractéristiques"
+msgstr "الخصائص"
+
+#: apps/catalog/models.py:313
+msgid "texte alternatif"
+msgstr "النص البديل"
+
+#: apps/catalog/models.py:318
+msgid "photo"
+msgstr "صورة"
+
+#: apps/catalog/models.py:319
+msgid "photos"
+msgstr "صور"
+
+#: apps/catalog/templatetags/money.py:18
+msgid "DA"
+msgstr "د.ج"
+
+#: apps/catalog/views.py:129 templates/catalog/_product_card.html:27
 msgid "Rupture de stock"
 msgstr "نفد المخزون"
 
-#: templates/catalog/_product_card.html
-msgid "Stock limité"
-msgstr "كمية محدودة"
-
-#: templates/catalog/_product_card.html apps/catalog/views.py
-msgid "En stock"
-msgstr "متوفر"
-
-#: apps/catalog/views.py
+#: apps/catalog/views.py:132
 #, python-format
 msgid "Plus que %(n)s en stock"
 msgid_plural "Plus que %(n)s en stock"
@@ -237,325 +324,2902 @@ msgstr[3] "بقيت %(n)s قطع فقط"
 msgstr[4] "بقيت %(n)s قطعة فقط"
 msgstr[5] "بقيت %(n)s قطعة فقط"
 
-#: apps/catalog/views.py
+#: apps/catalog/views.py:134 templates/catalog/_product_card.html:31
+#: templates/dashboard/stock/list.html:41
+msgid "En stock"
+msgstr "متوفر"
+
+#: apps/catalog/views.py:140
 #, python-format
 msgid "Économisez %(amount)s"
 msgstr "وفّر %(amount)s"
 
-#: apps/catalog/templatetags/money.py
-msgid "DA"
-msgstr "د.ج"
+#: apps/dashboard/forms.py:50
+msgid "Cette adresse est déjà utilisée."
+msgstr "هذا العنوان مستعمل من قبل."
 
-#: templates/catalog/product_detail.html
-msgid "Aperçu gérant : ce produit n'est pas visible par les clients."
-msgstr "معاينة المسيّر: هذا المنتج غير ظاهر للزبائن."
+#: apps/dashboard/forms.py:109
+msgid "Le prix doit être positif."
+msgstr "يجب أن يكون السعر موجبًا."
 
-#: templates/catalog/product_detail.html
-msgid "Fil d’Ariane"
-msgstr "مسار التنقل"
+#: apps/dashboard/forms.py:111
+msgid "Le prix promo doit être inférieur au prix."
+msgstr "يجب أن يكون سعر التخفيض أقل من السعر."
 
-#: templates/catalog/product_detail.html
-msgid "Accueil"
-msgstr "الرئيسية"
+#: apps/dashboard/forms.py:114
+msgid "La fin doit être après le début."
+msgstr "يجب أن تكون النهاية بعد البداية."
 
-#: templates/catalog/product_detail.html
-msgid "Photos du produit"
-msgstr "صور المنتج"
+#: apps/dashboard/middleware.py:79
+msgid "Session expirée. Reconnectez-vous."
+msgstr "انتهت الجلسة. سجّل الدخول من جديد."
 
-#: templates/catalog/product_detail.html
+#: apps/dashboard/templatetags/dashboard.py:47
+msgid "Propriétaire"
+msgstr "المالك"
+
+#: apps/dashboard/templatetags/dashboard.py:48
+msgid "Gérant"
+msgstr "مسيّر"
+
+#: apps/dashboard/templatetags/dashboard.py:49
+msgid "Agent commandes"
+msgstr "عون الطلبات"
+
+#: apps/dashboard/templatetags/dashboard.py:50
+msgid "mobile"
+msgstr "هاتف"
+
+#: apps/dashboard/templatetags/dashboard.py:51
+msgid "ordinateur"
+msgstr "حاسوب"
+
+#: apps/dashboard/templatetags/dashboard.py:52
+msgid "tablette"
+msgstr "لوحة"
+
+#: apps/dashboard/templatetags/dashboard.py:53
+msgid "direct"
+msgstr "مباشر"
+
+#: apps/dashboard/templatetags/dashboard.py:54 apps/finance/models.py:121
+msgid "Autre"
+msgstr "آخر"
+
+#: apps/dashboard/templatetags/dashboard.py:55
+msgid "Autres"
+msgstr "أخرى"
+
+#: apps/dashboard/templatetags/dashboard.py:57
+#: templates/orders/confirmation.html:4
+msgid "Commande reçue"
+msgstr "تم استلام الطلب"
+
+#: apps/dashboard/templatetags/dashboard.py:58
+#: templates/dashboard/orders/detail.html:78
+msgid "Confirmée par téléphone"
+msgstr "مؤكدة عبر الهاتف"
+
+#: apps/dashboard/templatetags/dashboard.py:59
+msgid "Appel sans réponse"
+msgstr "مكالمة دون رد"
+
+#: apps/dashboard/templatetags/dashboard.py:60 apps/inventory/models.py:14
+msgid "Retour remis en stock"
+msgstr "مرتجع أُعيد إلى المخزون"
+
+#: apps/dashboard/templatetags/dashboard.py:61 apps/inventory/models.py:15
+msgid "Retour endommagé"
+msgstr "مرتجع تالف"
+
+#: apps/dashboard/templatetags/dashboard.py:62
+msgid "Expirée : non confirmée à temps"
+msgstr "منتهية: لم تُؤكَّد في الوقت المحدد"
+
+#: apps/dashboard/templatetags/dashboard.py:63
+msgid "Annulée par le gérant"
+msgstr "ألغاها المسيّر"
+
+#: apps/dashboard/templatetags/dashboard.py:65
+msgid "Même téléphone qu'une commande en cours"
+msgstr "نفس رقم هاتف طلب قيد المعالجة"
+
+#: apps/dashboard/templatetags/dashboard.py:67
+msgid "Client anonymisé"
+msgstr "زبون مجهول الهوية"
+
+#: apps/dashboard/templatetags/dashboard.py:68
+msgid "Stock initial"
+msgstr "المخزون الأولي"
+
+#: apps/dashboard/templatetags/dashboard.py:69
+msgid "Stock initial (avant le registre)"
+msgstr "المخزون الأولي (قبل السجل)"
+
+#: apps/dashboard/templatetags/dashboard.py:71
+msgid "connexion"
+msgstr "تسجيل الدخول"
+
+#: apps/dashboard/templatetags/dashboard.py:72
+msgid "déconnexion"
+msgstr "تسجيل الخروج"
+
+#: apps/dashboard/templatetags/dashboard.py:73
+msgid "échec de connexion"
+msgstr "فشل تسجيل الدخول"
+
+#: apps/dashboard/templatetags/dashboard.py:74
+msgid "2FA vérifiée"
+msgstr "تم التحقق بالمصادقة الثنائية"
+
+#: apps/dashboard/templatetags/dashboard.py:75
+msgid "échec 2FA"
+msgstr "فشل المصادقة الثنائية"
+
+#: apps/dashboard/templatetags/dashboard.py:76
+#: templates/dashboard/base.html:46
+msgid "2FA activée"
+msgstr "المصادقة الثنائية مفعّلة"
+
+#: apps/dashboard/templatetags/dashboard.py:77
+msgid "2FA réinitialisée"
+msgstr "إعادة ضبط المصادقة الثنائية"
+
+#: apps/dashboard/templatetags/dashboard.py:78
+msgid "codes de secours régénérés"
+msgstr "إنشاء رموز احتياطية جديدة"
+
+#: apps/dashboard/templatetags/dashboard.py:79
+msgid "mot de passe changé"
+msgstr "تغيير كلمة السر"
+
+#: apps/dashboard/templatetags/dashboard.py:80
+msgid "commande : confirm"
+msgstr "طلب: تأكيد"
+
+#: apps/dashboard/templatetags/dashboard.py:81
+msgid "commande : failed_call"
+msgstr "طلب: مكالمة دون رد"
+
+#: apps/dashboard/templatetags/dashboard.py:82
+msgid "commande : cancel"
+msgstr "طلب: إلغاء"
+
+#: apps/dashboard/templatetags/dashboard.py:83
+msgid "commande : ship"
+msgstr "طلب: إرسال"
+
+#: apps/dashboard/templatetags/dashboard.py:84
+msgid "commande : deliver"
+msgstr "طلب: تسليم"
+
+#: apps/dashboard/templatetags/dashboard.py:85
+msgid "commande : return"
+msgstr "طلب: إرجاع"
+
+#: apps/dashboard/templatetags/dashboard.py:86
+msgid "commande : note"
+msgstr "طلب: ملاحظة"
+
+#: apps/dashboard/templatetags/dashboard.py:87
+msgid "bon de livraison imprimé"
+msgstr "طباعة وصل التسليم"
+
+#: apps/dashboard/templatetags/dashboard.py:88
+msgid "export des commandes"
+msgstr "تصدير الطلبات"
+
+#: apps/dashboard/templatetags/dashboard.py:89
+msgid "produit modifié"
+msgstr "تعديل منتج"
+
+#: apps/dashboard/templatetags/dashboard.py:90
+msgid "produit créé"
+msgstr "إنشاء منتج"
+
+#: apps/dashboard/templatetags/dashboard.py:91
+msgid "photos ajoutées"
+msgstr "إضافة صور"
+
+#: apps/dashboard/templatetags/dashboard.py:92
+msgid "photo supprimée"
+msgstr "حذف صورة"
+
+#: apps/dashboard/templatetags/dashboard.py:93
+msgid "catégorie créée"
+msgstr "إنشاء فئة"
+
+#: apps/dashboard/templatetags/dashboard.py:94
+msgid "catégorie modifiée"
+msgstr "تعديل فئة"
+
+#: apps/dashboard/templatetags/dashboard.py:95
+msgid "marque créée"
+msgstr "إنشاء علامة تجارية"
+
+#: apps/dashboard/templatetags/dashboard.py:96
+msgid "marque modifiée"
+msgstr "تعديل علامة تجارية"
+
+#: apps/dashboard/templatetags/dashboard.py:97
+msgid "stock ajusté"
+msgstr "تعديل المخزون"
+
+#: apps/dashboard/templatetags/dashboard.py:98
+msgid "tarifs de livraison modifiés"
+msgstr "تعديل أسعار التوصيل"
+
+#: apps/dashboard/templatetags/dashboard.py:99
+msgid "gérant modifié"
+msgstr "تعديل مسيّر"
+
+#: apps/dashboard/templatetags/dashboard.py:100
+msgid "gérant créé"
+msgstr "إنشاء مسيّر"
+
+#: apps/dashboard/templatetags/dashboard.py:101
+msgid "livreur modifié"
+msgstr "تعديل شركة توصيل"
+
+#: apps/dashboard/templatetags/dashboard.py:102
+msgid "livreur créé"
+msgstr "إنشاء شركة توصيل"
+
+#: apps/dashboard/templatetags/dashboard.py:103
+msgid "versement enregistré"
+msgstr "تسجيل دفعة"
+
+#: apps/dashboard/templatetags/dashboard.py:104
+msgid "dépense ajoutée"
+msgstr "إضافة مصروف"
+
+#: apps/dashboard/templatetags/dashboard.py:105
+msgid "dépense modifiée"
+msgstr "تعديل مصروف"
+
+#: apps/dashboard/templatetags/dashboard.py:106
+msgid "dépense supprimée"
+msgstr "حذف مصروف"
+
+#: apps/dashboard/templatetags/dashboard.py:107
+msgid "purge des données"
+msgstr "حذف البيانات القديمة"
+
+#: apps/dashboard/templatetags/dashboard.py:108
+msgid "données client effacées sur demande"
+msgstr "حذف بيانات زبون بطلب منه"
+
+#: apps/dashboard/views/admin.py:42
+msgid "Indiquez au moins un tarif."
+msgstr "حدّد سعرًا واحدًا على الأقل."
+
+#: apps/dashboard/views/admin.py:45
+msgid "Montant négatif."
+msgstr "مبلغ سالب."
+
+#: apps/dashboard/views/admin.py:65
 #, python-format
-msgid "Photo %(n)s"
-msgstr "الصورة %(n)s"
+msgid "%(n)s wilaya(s) mise(s) à jour."
+msgstr "تم تحديث %(n)s ولاية."
 
-#: templates/catalog/product_detail.html
-msgid "Choisissez"
-msgstr "اختر"
+#: apps/dashboard/views/admin.py:96
+msgid "Laisser vide pour ne pas changer."
+msgstr "اتركه فارغًا لعدم التغيير."
 
-#: templates/catalog/product_detail.html
-msgid "vous payez en espèces au livreur."
-msgstr "تدفع نقدًا لعامل التوصيل."
+#: apps/dashboard/views/admin.py:99
+msgid "Pour les alertes (stock bas, nouvelles commandes)."
+msgstr "للتنبيهات (مخزون منخفض، طلبات جديدة)."
 
-#: templates/catalog/product_detail.html
-msgid "frais selon votre wilaya, affichés avant de valider."
-msgstr "تختلف الرسوم حسب ولايتك وتظهر قبل التأكيد."
+#: apps/dashboard/views/admin.py:106
+msgid "Les mots de passe ne correspondent pas."
+msgstr "كلمتا السر غير متطابقتين."
 
-#: templates/catalog/product_detail.html
-msgid "Confirmation par téléphone"
-msgstr "تأكيد عبر الهاتف"
+#: apps/dashboard/views/admin.py:114
+msgid "Vous ne pouvez pas désactiver votre propre compte."
+msgstr "لا يمكنك تعطيل حسابك الخاص."
 
-#: templates/catalog/product_detail.html
-msgid "avant l'envoi de votre colis."
-msgstr "قبل إرسال طردك."
+#: apps/dashboard/views/admin.py:116
+msgid "Demandez à un autre propriétaire de changer votre rôle."
+msgstr "اطلب من مالك آخر تغيير دورك."
 
-#: templates/catalog/product_detail.html
-msgid "Description"
-msgstr "الوصف"
+#: apps/dashboard/views/admin.py:152
+msgid "Ce compte ne peut être modifié que par un super-administrateur."
+msgstr "لا يمكن تعديل هذا الحساب إلا من طرف مدير عام."
 
-#: templates/catalog/product_detail.html
-msgid "Caractéristiques"
-msgstr "المواصفات"
+#: apps/dashboard/views/admin.py:165
+msgid "Compte enregistré."
+msgstr "تم حفظ الحساب."
 
-#: templates/catalog/product_detail.html
-msgid "Dans la même catégorie"
-msgstr "من نفس الفئة"
+#: apps/dashboard/views/admin.py:169
+msgid "La double authentification sera demandée à sa première connexion."
+msgstr "ستُطلب المصادقة الثنائية عند أول تسجيل دخول."
 
-#: templates/base.html templates/cart/cart.html
-msgid "Panier"
-msgstr "السلة"
+#: apps/dashboard/views/admin.py:185
+msgid "Non autorisé."
+msgstr "غير مسموح."
 
-#: apps/cart/views.py
-msgid "Ce produit n'est pas disponible."
-msgstr "هذا المنتج غير متوفر."
-
-#: apps/cart/views.py
-msgid "Stock insuffisant pour cette quantité."
-msgstr "الكمية المتوفرة لا تكفي."
-
-#: apps/cart/views.py
-msgid "Votre panier est plein."
-msgstr "سلتك ممتلئة."
-
-#: apps/cart/views.py templates/cart/_added.html
-msgid "Ajouté au panier."
-msgstr "أُضيف إلى السلة."
-
-#: templates/cart/_added.html
-msgid "Voir le panier"
-msgstr "عرض السلة"
-
-#: templates/cart/cart.html templates/orders/checkout.html
-msgid "Votre panier"
-msgstr "سلتك"
-
-#: templates/cart/cart.html
-msgid "Indisponible dans cette quantité"
-msgstr "غير متوفر بهذه الكمية"
-
-#: templates/cart/cart.html templates/catalog/product_detail.html
-msgid "Quantité"
-msgstr "الكمية"
-
-#: templates/cart/cart.html
-msgid "OK"
-msgstr "تأكيد"
-
-#: templates/cart/cart.html
-msgid "Retirer"
-msgstr "حذف"
-
-#: templates/cart/cart.html templates/orders/_delivery.html
-msgid "Sous-total"
-msgstr "المجموع الفرعي"
-
-#: templates/cart/cart.html
+#: apps/dashboard/views/admin.py:192
+#, python-format
 msgid ""
-"Les frais de livraison dépendent de votre wilaya et s'affichent à l'étape "
-"suivante."
-msgstr "تختلف رسوم التوصيل حسب ولايتك وتظهر في الخطوة التالية."
+"%(user)s devra configurer une nouvelle application à sa prochaine connexion."
+msgstr "سيتعين على %(user)s إعداد تطبيق جديد عند تسجيل الدخول القادم."
 
-#: templates/cart/cart.html
-msgid "Retirez ou réduisez les articles indisponibles pour continuer."
-msgstr "احذف المنتجات غير المتوفرة أو قلّل كميتها للمتابعة."
+#: apps/dashboard/views/admin.py:213
+msgid "Mot de passe changé."
+msgstr "تم تغيير كلمة السر."
 
-#: templates/cart/cart.html
-msgid "Commander"
-msgstr "اطلب الآن"
+#: apps/dashboard/views/auth.py:67
+msgid "Ce compte n'a pas accès au tableau de bord."
+msgstr "هذا الحساب لا يملك صلاحية الدخول إلى لوحة التحكم."
 
-#: templates/cart/cart.html apps/orders/services.py
-msgid "Votre panier est vide."
-msgstr "سلتك فارغة."
+#: apps/dashboard/views/auth.py:107
+#, python-format
+msgid "Code de secours utilisé. Il en reste %(n)s."
+msgstr "تم استعمال رمز احتياطي. بقي منها %(n)s."
 
-#: templates/catalog/product_detail.html
-msgid "Ajouter au panier"
-msgstr "أضف إلى السلة"
+#: apps/dashboard/views/auth.py:114 apps/dashboard/views/auth.py:140
+msgid "Trop d'essais. Patientez quelques secondes puis réessayez."
+msgstr "محاولات كثيرة. انتظر بضع ثوانٍ ثم أعد المحاولة."
 
-#: apps/orders/forms.py
+#: apps/dashboard/views/auth.py:116
+msgid "Code incorrect ou expiré."
+msgstr "الرمز غير صحيح أو منتهي الصلاحية."
+
+#: apps/dashboard/views/auth.py:150
+msgid "Code incorrect. Vérifiez l'heure de votre téléphone et réessayez."
+msgstr "الرمز غير صحيح. تحقق من توقيت هاتفك وأعد المحاولة."
+
+#: apps/dashboard/views/auth.py:189
+msgid "Vous êtes déconnecté."
+msgstr "تم تسجيل خروجك."
+
+#: apps/dashboard/views/catalog.py:108
+msgid "Remis en brouillon : il faut une variante active pour publier."
+msgstr "أُعيد إلى المسودة: يلزم نوع نشط واحد على الأقل للنشر."
+
+#: apps/dashboard/views/catalog.py:124
+msgid "Produit enregistré."
+msgstr "تم حفظ المنتج."
+
+#: apps/dashboard/views/catalog.py:162
+#, python-format
+msgid "%(n)s photo(s) ajoutée(s)."
+msgstr "تمت إضافة %(n)s صورة."
+
+#: apps/dashboard/views/catalog.py:173
+msgid "Photo supprimée."
+msgstr "تم حذف الصورة."
+
+#: apps/dashboard/views/catalog.py:181
+msgid "Photo mise à jour."
+msgstr "تم تحديث الصورة."
+
+#: apps/dashboard/views/catalog.py:211
+msgid "Enregistré."
+msgstr "تم الحفظ."
+
+#: apps/dashboard/views/catalog.py:229
+msgid "Modifier la catégorie"
+msgstr "تعديل الفئة"
+
+#: apps/dashboard/views/catalog.py:229
+msgid "Nouvelle catégorie"
+msgstr "فئة جديدة"
+
+#: apps/dashboard/views/catalog.py:242
+msgid "Modifier la marque"
+msgstr "تعديل العلامة التجارية"
+
+#: apps/dashboard/views/catalog.py:242
+msgid "Nouvelle marque"
+msgstr "علامة تجارية جديدة"
+
+#: apps/dashboard/views/finance.py:34
+#: templates/dashboard/analytics/overview.html:9
+#, python-format
+msgid "Du %(start)s au %(end)s"
+msgstr "من %(start)s إلى %(end)s"
+
+#: apps/dashboard/views/finance.py:98
+msgid "Livreur enregistré."
+msgstr "تم حفظ شركة التوصيل."
+
+#: apps/dashboard/views/finance.py:100
+msgid "Modifier le livreur"
+msgstr "تعديل شركة التوصيل"
+
+#: apps/dashboard/views/finance.py:100
+#: templates/dashboard/finance/couriers.html:9
+msgid "Nouveau livreur"
+msgstr "شركة توصيل جديدة"
+
+#: apps/dashboard/views/finance.py:159
+msgid "montant invalide."
+msgstr "مبلغ غير صالح."
+
+#: apps/dashboard/views/finance.py:191
+#, python-format
+msgid "Écart de %(gap)s DA entre le montant reçu et le détail des colis."
+msgstr "فرق قدره %(gap)s د.ج بين المبلغ المستلم وتفاصيل الطرود."
+
+#: apps/dashboard/views/finance.py:194
+msgid "Versement enregistré."
+msgstr "تم تسجيل الدفعة."
+
+#: apps/dashboard/views/finance.py:289
+msgid "Dépense enregistrée."
+msgstr "تم حفظ المصروف."
+
+#: apps/dashboard/views/finance.py:291
+msgid "Modifier la dépense"
+msgstr "تعديل المصروف"
+
+#: apps/dashboard/views/finance.py:291
+#: templates/dashboard/finance/expenses.html:12
+msgid "Nouvelle dépense"
+msgstr "مصروف جديد"
+
+#: apps/dashboard/views/finance.py:310
+msgid "Dépense supprimée."
+msgstr "تم حذف المصروف."
+
+#: apps/dashboard/views/home.py:22 apps/finance/services.py:78
+msgid "Soumises"
+msgstr "المرسلة"
+
+#: apps/dashboard/views/home.py:24 apps/finance/services.py:84
+msgid "Confirmées"
+msgstr "المؤكدة"
+
+#: apps/dashboard/views/home.py:27
+msgid "Expédiées"
+msgstr "المُرسلة للتوصيل"
+
+#: apps/dashboard/views/home.py:28 apps/finance/services.py:88
+msgid "Livrées"
+msgstr "المسلَّمة"
+
+#: apps/dashboard/views/orders.py:124
+msgid "Indiquez le motif de l'annulation."
+msgstr "اكتب سبب الإلغاء."
+
+#: apps/dashboard/views/orders.py:132
+msgid "Choisissez le livreur."
+msgstr "اختر شركة التوصيل."
+
+#: apps/dashboard/views/orders.py:158
+msgid "Action inconnue."
+msgstr "إجراء غير معروف."
+
+#: apps/dashboard/views/orders.py:162
+msgid "Cette action n'est plus possible : la commande a changé de statut."
+msgstr "لم يعد هذا الإجراء ممكنًا: تغيّرت حالة الطلب."
+
+#: apps/dashboard/views/orders.py:167
+msgid "Commande mise à jour."
+msgstr "تم تحديث الطلب."
+
+#: apps/dashboard/views/stock.py:129
+#, python-format
+msgid "Stock de %(sku)s : %(n)s en stock."
+msgstr "مخزون %(sku)s: %(n)s في المخزون."
+
+#: apps/finance/models.py:13
+msgid "actif"
+msgstr "نشط"
+
+#: apps/finance/models.py:15
+msgid "frais de retour habituels (DA)"
+msgstr "رسوم الإرجاع المعتادة (د.ج)"
+
+#: apps/finance/models.py:20
+msgid "Proposé par défaut pour un colis refusé lors d'un versement."
+msgstr "تُقترح تلقائيًا للطرد المرفوض عند تسجيل دفعة."
+
+#: apps/finance/models.py:22
+msgid "notes"
+msgstr "ملاحظات"
+
+#: apps/finance/models.py:26
+msgid "livreur"
+msgstr "شركة التوصيل"
+
+#: apps/finance/models.py:27
+msgid "livreurs"
+msgstr "شركات التوصيل"
+
+#: apps/finance/models.py:28
+msgid "Voir les finances"
+msgstr "رؤية المالية"
+
+#: apps/finance/models.py:38
+msgid "référence"
+msgstr "المرجع"
+
+#: apps/finance/models.py:39
+msgid "reçu le"
+msgstr "تاريخ الاستلام"
+
+#: apps/finance/models.py:41
+msgid "montant net reçu (DA)"
+msgstr "المبلغ الصافي المستلم (د.ج)"
+
+#: apps/finance/models.py:44
+msgid "Ce qui a réellement été reçu (espèces ou virement)."
+msgstr "ما تم استلامه فعلًا (نقدًا أو تحويلًا)."
+
+#: apps/finance/models.py:46 apps/inventory/models.py:35
+msgid "note"
+msgstr "ملاحظة"
+
+#: apps/finance/models.py:54
+msgid "versement"
+msgstr "دفعة"
+
+#: apps/finance/models.py:55
+msgid "versements"
+msgstr "دفعات"
+
+#: apps/finance/models.py:89
+msgid "encaissé (DA)"
+msgstr "المحصَّل (د.ج)"
+
+#: apps/finance/models.py:91
+msgid "frais de livraison (DA)"
+msgstr "رسوم التوصيل (د.ج)"
+
+#: apps/finance/models.py:94
+msgid "frais de retour (DA)"
+msgstr "رسوم الإرجاع (د.ج)"
+
+#: apps/finance/models.py:99
+msgid "ligne de versement"
+msgstr "سطر دفعة"
+
+#: apps/finance/models.py:100
+msgid "lignes de versement"
+msgstr "أسطر الدفعة"
+
+#: apps/finance/models.py:116
+msgid "Livraison (hors versements)"
+msgstr "التوصيل (خارج الدفعات)"
+
+#: apps/finance/models.py:117
+msgid "Emballage"
+msgstr "التغليف"
+
+#: apps/finance/models.py:118
+msgid "Publicité"
+msgstr "الإشهار"
+
+#: apps/finance/models.py:119
+msgid "Loyer et charges"
+msgstr "الإيجار والأعباء"
+
+#: apps/finance/models.py:120
+msgid "Salaires"
+msgstr "الأجور"
+
+#: apps/finance/models.py:123 apps/inventory/models.py:44
+msgid "date"
+msgstr "التاريخ"
+
+#: apps/finance/models.py:125
+msgid "montant (DA)"
+msgstr "المبلغ (د.ج)"
+
+#: apps/finance/models.py:126
+msgid "libellé"
+msgstr "البيان"
+
+#: apps/finance/models.py:134
+msgid "dépense"
+msgstr "مصروف"
+
+#: apps/finance/models.py:135
+msgid "dépenses"
+msgstr "مصاريف"
+
+#: apps/finance/services.py:91
+msgid "Encaissé (net)"
+msgstr "المحصَّل (صافٍ)"
+
+#: apps/finance/services.py:156
+msgid "Sélectionnez au moins un colis."
+msgstr "اختر طردًا واحدًا على الأقل."
+
+#: apps/finance/services.py:168
+msgid "Certains colis ont déjà été réglés ou ne sont plus éligibles."
+msgstr "بعض الطرود سُوِّيت من قبل أو لم تعد مؤهلة."
+
+#: apps/finance/services.py:194
+msgid "Ce mois-ci"
+msgstr "هذا الشهر"
+
+#: apps/finance/services.py:195
+msgid "Mois précédent"
+msgstr "الشهر الماضي"
+
+#: apps/finance/services.py:196
+msgid "30 derniers jours"
+msgstr "آخر 30 يومًا"
+
+#: apps/finance/services.py:197
+msgid "7 derniers jours"
+msgstr "آخر 7 أيام"
+
+#: apps/inventory/models.py:10 templates/orders/confirmation.html:44
+msgid "Réception"
+msgstr "الاستلام"
+
+#: apps/inventory/models.py:11
+msgid "Réservation (commande)"
+msgstr "حجز (طلب)"
+
+#: apps/inventory/models.py:12
+msgid "Libération (annulation)"
+msgstr "تحرير (إلغاء)"
+
+#: apps/inventory/models.py:13 templates/dashboard/orders/detail.html:84
+#: templates/orders/confirmation.html:43
+msgid "Expédition"
+msgstr "الإرسال"
+
+#: apps/inventory/models.py:16
+msgid "Correction d'inventaire"
+msgstr "تصحيح الجرد"
+
+#: apps/inventory/models.py:17
+msgid "Perte / casse"
+msgstr "ضياع / كسر"
+
+#: apps/inventory/models.py:22
+msgid "motif"
+msgstr "السبب"
+
+#: apps/inventory/models.py:23
+msgid "Δ en stock"
+msgstr "Δ المخزون"
+
+#: apps/inventory/models.py:24 templates/dashboard/stock/movements.html:21
+msgid "Δ réservé"
+msgstr "Δ المحجوز"
+
+#: apps/inventory/models.py:25
+msgid "en stock après"
+msgstr "المخزون بعد"
+
+#: apps/inventory/models.py:26
+msgid "réservé après"
+msgstr "المحجوز بعد"
+
+#: apps/inventory/models.py:33
+msgid "commande"
+msgstr "طلب"
+
+#: apps/inventory/models.py:42
+msgid "par"
+msgstr "بواسطة"
+
+#: apps/inventory/models.py:48
+msgid "mouvement de stock"
+msgstr "حركة مخزون"
+
+#: apps/inventory/models.py:49
+msgid "mouvements de stock"
+msgstr "حركات المخزون"
+
+#: apps/inventory/services.py:132
+msgid "Motif non autorisé pour un ajustement manuel."
+msgstr "سبب غير مسموح به لتعديل يدوي."
+
+#: apps/inventory/services.py:134
+msgid "Indiquez le motif de l'ajustement."
+msgstr "اكتب سبب التعديل."
+
+#: apps/inventory/services.py:136
+msgid "La quantité doit être différente de 0."
+msgstr "يجب أن تختلف الكمية عن 0."
+
+#: apps/inventory/services.py:138
+msgid "Le sens de la quantité ne correspond pas au motif."
+msgstr "اتجاه الكمية لا يتوافق مع السبب."
+
+#: apps/inventory/services.py:142
+#, python-format
+msgid "Impossible : %(n)s unité(s) réservée(s) par des commandes en cours."
+msgstr "مستحيل: %(n)s وحدة محجوزة لطلبات قيد المعالجة."
+
+#: apps/locations/models.py:10
+msgid "code"
+msgstr "الرمز"
+
+#: apps/locations/models.py:11 apps/locations/models.py:54
+msgid "nom (français)"
+msgstr "الاسم (بالفرنسية)"
+
+#: apps/locations/models.py:12 apps/locations/models.py:55
+msgid "nom (arabe)"
+msgstr "الاسم (بالعربية)"
+
+#: apps/locations/models.py:14
+msgid "frais à domicile (DA)"
+msgstr "رسوم التوصيل إلى المنزل (د.ج)"
+
+#: apps/locations/models.py:17
+msgid "frais point relais (DA)"
+msgstr "رسوم نقطة الاستلام (د.ج)"
+
+#: apps/locations/models.py:19
+msgid "livrable"
+msgstr "متاح للتوصيل"
+
+#: apps/locations/models.py:21
+msgid "délai estimé (jours)"
+msgstr "المدة التقديرية (أيام)"
+
+#: apps/locations/models.py:26
+msgid "wilaya"
+msgstr "ولاية"
+
+#: apps/locations/models.py:27
+msgid "wilayas"
+msgstr "ولايات"
+
+#: apps/locations/models.py:60
+msgid "commune"
+msgstr "بلدية"
+
+#: apps/locations/models.py:61
+msgid "communes"
+msgstr "بلديات"
+
+#: apps/orders/forms.py:35
 msgid "Nom et prénom"
 msgstr "الاسم واللقب"
 
-#: apps/orders/forms.py
+#: apps/orders/forms.py:36
 msgid "Numéro de téléphone"
 msgstr "رقم الهاتف"
 
-#: apps/orders/forms.py
+#: apps/orders/forms.py:37 templates/dashboard/analytics/overview.html:128
+#: templates/dashboard/finance/settlement_detail.html:17
+#: templates/dashboard/home.html:68 templates/dashboard/orders/list.html:20
+#: templates/dashboard/orders/list.html:40
+#: templates/dashboard/settings/delivery_fees.html:15
 msgid "Wilaya"
 msgstr "الولاية"
 
-#: apps/orders/forms.py
+#: apps/orders/forms.py:39 apps/orders/forms.py:41
 msgid "Commune"
 msgstr "البلدية"
 
-#: apps/orders/forms.py templates/orders/_delivery.html
+#: apps/orders/forms.py:43 templates/orders/_delivery.html:20
 msgid "Mode de livraison"
 msgstr "طريقة التوصيل"
 
-#: apps/orders/forms.py
+#: apps/orders/forms.py:45
 msgid "Adresse de livraison"
 msgstr "عنوان التوصيل"
 
-#: apps/orders/forms.py
+#: apps/orders/forms.py:46 templates/dashboard/orders/detail.html:26
 msgid "Remarque"
 msgstr "ملاحظة"
 
-#: apps/orders/forms.py
+#: apps/orders/forms.py:70
 msgid ""
 "Entrez un numéro de mobile algérien valide (05, 06 ou 07 suivi de 8 "
 "chiffres)."
 msgstr "أدخل رقم هاتف نقال جزائري صحيح (05 أو 06 أو 07 متبوعًا بـ 8 أرقام)."
 
-#: apps/orders/forms.py
-msgid "Le formulaire a expiré. Vérifiez vos informations et validez à nouveau."
+#: apps/orders/forms.py:97
+msgid ""
+"Le formulaire a expiré. Vérifiez vos informations et validez à nouveau."
 msgstr "انتهت صلاحية الاستمارة. تحقق من معلوماتك وأكّد الطلب مرة أخرى."
 
-#: apps/orders/forms.py
+#: apps/orders/forms.py:105
 msgid "Choisissez votre commune."
 msgstr "اختر بلديتك."
 
-#: apps/orders/forms.py
+#: apps/orders/forms.py:109
 msgid "Indiquez votre commune."
 msgstr "اكتب اسم بلديتك."
 
-#: apps/orders/forms.py
+#: apps/orders/forms.py:115
 msgid "Ce mode de livraison n'est pas disponible pour votre wilaya."
 msgstr "طريقة التوصيل هذه غير متاحة لولايتك."
 
-#: apps/orders/models.py apps/orders/views.py
-msgid "À domicile"
-msgstr "إلى المنزل"
-
-#: apps/orders/models.py
-msgid "Point relais"
-msgstr "نقطة الاستلام"
-
-#: apps/orders/views.py
-msgid "Point relais (stop-desk)"
-msgstr "نقطة الاستلام (المكتب)"
-
-#: apps/orders/models.py
+#: apps/orders/models.py:25 templates/dashboard/catalog/category_list.html:12
+#: templates/dashboard/catalog/category_list.html:30
 msgid "Nouvelle"
 msgstr "جديدة"
 
-#: apps/orders/models.py
+#: apps/orders/models.py:26
 msgid "Confirmée"
 msgstr "مؤكدة"
 
-#: apps/orders/models.py
+#: apps/orders/models.py:27
 msgid "Expédiée"
 msgstr "مُرسلة"
 
-#: apps/orders/models.py
+#: apps/orders/models.py:28 templates/dashboard/finance/settlement_new.html:41
+#: templates/dashboard/orders/detail.html:107
 msgid "Livrée"
 msgstr "مُسلّمة"
 
-#: apps/orders/models.py
+#: apps/orders/models.py:29 templates/dashboard/finance/settlement_new.html:41
 msgid "Retournée"
 msgstr "مُرتجعة"
 
-#: apps/orders/models.py
+#: apps/orders/models.py:30
 msgid "Annulée"
 msgstr "ملغاة"
 
-#: apps/orders/views.py
-msgid "Certains articles ne sont plus disponibles."
-msgstr "بعض المنتجات لم تعد متوفرة."
+#: apps/orders/models.py:33 apps/orders/views.py:33
+#: templates/dashboard/settings/delivery_fees.html:22
+msgid "À domicile"
+msgstr "إلى المنزل"
 
-#: apps/orders/views.py
-msgid "Un article vient d'être épuisé. Vérifiez votre panier avant de commander."
-msgstr "نفد أحد المنتجات للتو. راجع سلتك قبل الطلب."
+#: apps/orders/models.py:34 templates/dashboard/settings/delivery_fees.html:23
+msgid "Point relais"
+msgstr "نقطة الاستلام"
 
-#: apps/orders/services.py
+#: apps/orders/services.py:56
 msgid ""
 "Trop de commandes envoyées depuis cette connexion. Réessayez plus tard ou "
 "appelez-nous."
 msgstr "تم إرسال طلبات كثيرة من هذا الاتصال. أعد المحاولة لاحقًا أو اتصل بنا."
 
-#: apps/orders/services.py
+#: apps/orders/services.py:63
 msgid ""
 "Vous avez déjà des commandes en cours. Nous vous appellerons pour les "
 "confirmer."
 msgstr "لديك طلبات قيد المعالجة. سنتصل بك لتأكيدها."
 
-#: apps/orders/services.py
+#: apps/orders/services.py:82 templates/cart/cart.html:61
+msgid "Votre panier est vide."
+msgstr "سلتك فارغة."
+
+#: apps/orders/services.py:99
 msgid "Ce mode de livraison n'est pas disponible pour cette wilaya."
 msgstr "طريقة التوصيل هذه غير متاحة لهذه الولاية."
 
-#: templates/orders/checkout.html
-msgid "Finaliser la commande"
-msgstr "إتمام الطلب"
+#: apps/orders/views.py:34
+msgid "Point relais (stop-desk)"
+msgstr "نقطة الاستلام (المكتب)"
 
-#: templates/orders/checkout.html
-msgid "Vos coordonnées"
-msgstr "معلوماتك"
+#: apps/orders/views.py:62
+msgid "Certains articles ne sont plus disponibles."
+msgstr "بعض المنتجات لم تعد متوفرة."
 
-#: templates/orders/checkout.html
-msgid "Ex. Amina Benali"
-msgstr "مثال: أمينة بن علي"
+#: apps/orders/views.py:82
+msgid ""
+"Un article vient d'être épuisé. Vérifiez votre panier avant de commander."
+msgstr "نفد أحد المنتجات للتو. راجع سلتك قبل الطلب."
 
-#: templates/orders/checkout.html
-msgid "Nous vous appelons sur ce numéro pour confirmer la commande."
-msgstr "سنتصل بك على هذا الرقم لتأكيد الطلب."
+#: config/settings/base.py:151
+msgid "Français"
+msgstr "Français"
 
-#: templates/orders/checkout.html
-msgid "Choisissez votre wilaya"
-msgstr "اختر ولايتك"
+#: config/settings/base.py:152
+msgid "العربية"
+msgstr "العربية"
 
-#: templates/orders/checkout.html
-msgid "La livraison n'est pas encore ouverte. Revenez bientôt."
-msgstr "التوصيل غير متاح بعد. عد قريبًا."
+#: templates/403.html:3 templates/403.html:6
+msgid "Accès refusé"
+msgstr "الدخول مرفوض"
 
-#: templates/orders/checkout.html
-msgid "Rue, cité, bâtiment, repère…"
-msgstr "الشارع، الحي، العمارة، علامة مميزة…"
+#: templates/403.html:7
+msgid "Vous n'avez pas l'autorisation d'ouvrir cette page."
+msgstr "ليس لديك إذن بفتح هذه الصفحة."
 
-#: templates/orders/checkout.html
+#: templates/403.html:8 templates/404.html:10
+msgid "Retour à l'accueil"
+msgstr "العودة إلى الصفحة الرئيسية"
+
+#: templates/404.html:4 templates/404.html:8
+msgid "Page introuvable"
+msgstr "الصفحة غير موجودة"
+
+#: templates/404.html:9
+msgid "Cette page n'existe pas ou n'est plus disponible."
+msgstr "هذه الصفحة غير موجودة أو لم تعد متاحة."
+
+#: templates/base.html:7
+msgid "Commandez en ligne, payez à la livraison."
+msgstr "اطلب عبر الإنترنت وادفع عند الاستلام."
+
+#: templates/base.html:16
+msgid "Aller au contenu"
+msgstr "انتقل إلى المحتوى"
+
+#: templates/base.html:21 templates/cart/cart.html:56
+#: templates/catalog/product_detail.html:108
+msgid "Paiement à la livraison"
+msgstr "الدفع عند الاستلام"
+
+#: templates/base.html:25 templates/catalog/product_detail.html:109
+msgid "À domicile ou en point relais"
+msgstr "التوصيل إلى المنزل أو إلى نقطة الاستلام"
+
+#: templates/base.html:29
+msgid "Commande sans création de compte"
+msgstr "اطلب دون إنشاء حساب"
+
+#: templates/base.html:39
+msgid "Rechercher un produit, une marque…"
+msgstr "ابحث عن منتج أو علامة تجارية…"
+
+#: templates/base.html:45 templates/cart/cart.html:4
+msgid "Panier"
+msgstr "السلة"
+
+#: templates/base.html:51 templates/dashboard/catalog/category_list.html:11
+msgid "Catégories"
+msgstr "الفئات"
+
+#: templates/base.html:52 templates/dashboard/stock/list.html:26
+msgid "Tout"
+msgstr "الكل"
+
+#: templates/base.html:56
+msgid "Promotions"
+msgstr "التخفيضات"
+
+#: templates/base.html:79
+msgid "Comment ça marche"
+msgstr "كيف يتم الطلب"
+
+#: templates/base.html:80
+msgid "1. Vous passez commande sans compte."
+msgstr "1. تطلب دون إنشاء حساب."
+
+#: templates/base.html:81
+msgid "2. Nous vous appelons pour confirmer."
+msgstr "2. نتصل بك لتأكيد الطلب."
+
+#: templates/base.html:82
+msgid "3. Vous payez le livreur à la réception."
+msgstr "3. تدفع لعامل التوصيل عند الاستلام."
+
+#: templates/base.html:84 templates/base.html:85
+#: templates/dashboard/catalog/product_form.html:19
+msgid "Informations"
+msgstr "معلومات"
+
+#: templates/base.html:86
+msgid "Livraison et retours"
+msgstr "التوصيل والإرجاع"
+
+#: templates/base.html:87 templates/orders/checkout.html:65
+msgid "Conditions de vente"
+msgstr "شروط البيع"
+
+#: templates/base.html:88 templates/orders/checkout.html:65
+msgid "Politique de confidentialité"
+msgstr "سياسة الخصوصية"
+
+#: templates/base.html:89
+msgid "Mentions légales"
+msgstr "البيانات القانونية"
+
+#: templates/cart/_added.html:7
+msgid "Voir le panier"
+msgstr "عرض السلة"
+
+#: templates/cart/cart.html:8 templates/orders/checkout.html:69
+msgid "Votre panier"
+msgstr "سلتك"
+
+#: templates/cart/cart.html:23
+msgid "Indisponible dans cette quantité"
+msgstr "غير متوفر بهذه الكمية"
+
+#: templates/cart/cart.html:29 templates/catalog/product_detail.html:93
+msgid "Quantité"
+msgstr "الكمية"
+
+#: templates/cart/cart.html:33 templates/dashboard/settings/audit.html:11
+#: templates/dashboard/stock/list.html:35
+msgid "OK"
+msgstr "تأكيد"
+
+#: templates/cart/cart.html:39
+msgid "Retirer"
+msgstr "حذف"
+
+#: templates/cart/cart.html:49 templates/orders/_delivery.html:34
+msgid "Sous-total"
+msgstr "المجموع الفرعي"
+
+#: templates/cart/cart.html:50
+msgid ""
+"Les frais de livraison dépendent de votre wilaya et s'affichent à l'étape "
+"suivante."
+msgstr "تختلف رسوم التوصيل حسب ولايتك وتظهر في الخطوة التالية."
+
+#: templates/cart/cart.html:52
+msgid "Retirez ou réduisez les articles indisponibles pour continuer."
+msgstr "احذف المنتجات غير المتوفرة أو قلّل كميتها للمتابعة."
+
+#: templates/cart/cart.html:54
+msgid "Commander"
+msgstr "اطلب الآن"
+
+#: templates/cart/cart.html:62 templates/catalog/home.html:10
+msgid "Voir les produits"
+msgstr "تصفح المنتجات"
+
+#: templates/catalog/_product_card.html:29
+msgid "Stock limité"
+msgstr "كمية محدودة"
+
+#: templates/catalog/_results.html:5
+#, python-format
+msgid "Résultats pour « %(query)s »"
+msgstr "نتائج البحث عن «%(query)s»"
+
+#: templates/catalog/_results.html:5 templates/catalog/home.html:28
+#: templates/catalog/product_list.html:4
+msgid "Tous les produits"
+msgstr "جميع المنتجات"
+
+#: templates/catalog/_results.html:7
+#, python-format
+msgid "%(counter)s produit"
+msgid_plural "%(counter)s produits"
+msgstr[0] "%(counter)s منتج"
+msgstr[1] "منتج واحد"
+msgstr[2] "منتجان"
+msgstr[3] "%(counter)s منتجات"
+msgstr[4] "%(counter)s منتجًا"
+msgstr[5] "%(counter)s منتج"
+
+#: templates/catalog/_results.html:24 templates/dashboard/_pagination.html:3
+msgid "Pagination"
+msgstr "التنقل بين الصفحات"
+
+#: templates/catalog/_results.html:26 templates/dashboard/_pagination.html:4
+msgid "Précédent"
+msgstr "السابق"
+
+#: templates/catalog/_results.html:28 templates/dashboard/_pagination.html:5
+#, python-format
+msgid "Page %(n)s sur %(total)s"
+msgstr "الصفحة %(n)s من %(total)s"
+
+#: templates/catalog/_results.html:30 templates/dashboard/_pagination.html:6
+msgid "Suivant"
+msgstr "التالي"
+
+#: templates/catalog/_results.html:36
+msgid "Aucun produit ne correspond à votre recherche."
+msgstr "لا يوجد منتج يطابق بحثك."
+
+#: templates/catalog/_results.html:37
+msgid "Essayez un autre mot ou retirez des filtres."
+msgstr "جرّب كلمة أخرى أو أزل بعض عوامل التصفية."
+
+#: templates/catalog/home.html:8
+msgid "Commandez en une minute. Payez à la réception."
+msgstr "اطلب في دقيقة واحدة، وادفع عند الاستلام."
+
+#: templates/catalog/home.html:9
+msgid ""
+"Choisissez vos produits, indiquez votre wilaya et votre adresse. Nous vous "
+"appelons pour confirmer, puis le livreur vous apporte la commande."
+msgstr ""
+"اختر منتجاتك وحدّد ولايتك وعنوانك. نتصل بك للتأكيد، ثم يوصل لك عامل التوصيل "
+"طلبك."
+
+#: templates/catalog/home.html:18
+#: templates/dashboard/catalog/product_list.html:29
+msgid "À la une"
+msgstr "منتجات مميزة"
+
+#: templates/catalog/home.html:35
+msgid "Le catalogue arrive bientôt."
+msgstr "الكتالوج قادم قريبًا."
+
+#: templates/catalog/product_detail.html:11
+msgid "Aperçu gérant : ce produit n'est pas visible par les clients."
+msgstr "معاينة المسيّر: هذا المنتج غير ظاهر للزبائن."
+
+#: templates/catalog/product_detail.html:15
+msgid "Fil d’Ariane"
+msgstr "مسار التنقل"
+
+#: templates/catalog/product_detail.html:17 templates/dashboard/base.html:20
+msgid "Accueil"
+msgstr "الرئيسية"
+
+#: templates/catalog/product_detail.html:28
+msgid "Photos du produit"
+msgstr "صور المنتج"
+
+#: templates/catalog/product_detail.html:49
+#, python-format
+msgid "Photo %(n)s"
+msgstr "الصورة %(n)s"
+
+#: templates/catalog/product_detail.html:79
+msgid "Choisissez"
+msgstr "اختر"
+
+#: templates/catalog/product_detail.html:99
+msgid "Ajouter au panier"
+msgstr "أضف إلى السلة"
+
+#: templates/catalog/product_detail.html:108
+msgid "vous payez en espèces au livreur."
+msgstr "تدفع نقدًا لعامل التوصيل."
+
+#: templates/catalog/product_detail.html:109
+msgid "frais selon votre wilaya, affichés avant de valider."
+msgstr "تختلف الرسوم حسب ولايتك وتظهر قبل التأكيد."
+
+#: templates/catalog/product_detail.html:110
+msgid "Confirmation par téléphone"
+msgstr "تأكيد عبر الهاتف"
+
+#: templates/catalog/product_detail.html:110
+msgid "avant l'envoi de votre colis."
+msgstr "قبل إرسال طردك."
+
+#: templates/catalog/product_detail.html:115
+msgid "Description"
+msgstr "الوصف"
+
+#: templates/catalog/product_detail.html:123
+#: templates/dashboard/catalog/product_form.html:44
+msgid "Caractéristiques"
+msgstr "المواصفات"
+
+#: templates/catalog/product_detail.html:140
+msgid "Dans la même catégorie"
+msgstr "من نفس الفئة"
+
+#: templates/catalog/product_list.html:4
+#, python-format
+msgid "Recherche « %(query)s »"
+msgstr "بحث «%(query)s»"
+
+#: templates/catalog/product_list.html:13
+#: templates/catalog/product_list.html:17
+msgid "Filtres"
+msgstr "التصفية"
+
+#: templates/catalog/product_list.html:18
+msgid "Réinitialiser"
+msgstr "إعادة الضبط"
+
+#: templates/catalog/product_list.html:29
+msgid "Prix (DA)"
+msgstr "السعر (د.ج)"
+
+#: templates/catalog/product_list.html:40
+msgid "Disponibilité"
+msgstr "التوفر"
+
+#: templates/catalog/product_list.html:44
+msgid "Appliquer"
+msgstr "تطبيق"
+
+#: templates/dashboard/_field.html:5 templates/orders/checkout.html:55
 msgid "facultatif"
 msgstr "اختياري"
 
-#: templates/orders/checkout.html
-msgid "Ex. appeler après 17 h"
-msgstr "مثال: الاتصال بعد الساعة 17"
+#: templates/dashboard/analytics/_bars.html:9
+#: templates/dashboard/analytics/overview.html:101
+msgid "Pas encore de données."
+msgstr "لا توجد بيانات بعد."
 
-#: templates/orders/checkout.html
-msgid "Confirmer la commande"
-msgstr "تأكيد الطلب"
+#: templates/dashboard/analytics/overview.html:3
+#: templates/dashboard/analytics/overview.html:8
+#: templates/dashboard/base.html:30
+msgid "Analyse"
+msgstr "التحليل"
 
-#: templates/orders/checkout.html
-msgid "Vos coordonnées servent uniquement à traiter et livrer votre commande."
-msgstr "تُستخدم معلوماتك فقط لمعالجة طلبك وتوصيله."
+#: templates/dashboard/analytics/overview.html:13
+#: templates/dashboard/finance/_period.html:3
+msgid "Période"
+msgstr "الفترة"
 
-#: templates/orders/checkout.html
-msgid "Modifier le panier"
-msgstr "تعديل السلة"
+#: templates/dashboard/analytics/overview.html:14
+#, python-format
+msgid "%(n)s jour"
+msgid_plural "%(n)s jours"
+msgstr[0] "%(n)s يوم"
+msgstr[1] "يوم واحد"
+msgstr[2] "يومان"
+msgstr[3] "%(n)s أيام"
+msgstr[4] "%(n)s يومًا"
+msgstr[5] "%(n)s يوم"
 
-#: templates/orders/_delivery.html
-msgid "Choisissez votre commune"
-msgstr "اختر بلديتك"
+#: templates/dashboard/analytics/overview.html:17
+#: templates/dashboard/finance/_period.html:9
+#: templates/dashboard/orders/list.html:25
+#: templates/dashboard/stock/movements.html:14
+msgid "Du"
+msgstr "من"
 
-#: templates/orders/_delivery.html templates/orders/confirmation.html
+#: templates/dashboard/analytics/overview.html:18
+#: templates/dashboard/finance/_period.html:10
+#: templates/dashboard/orders/list.html:26
+#: templates/dashboard/stock/movements.html:15
+msgid "Au"
+msgstr "إلى"
+
+#: templates/dashboard/analytics/overview.html:19
+#: templates/dashboard/finance/_period.html:11
+msgid "Afficher"
+msgstr "عرض"
+
+#: templates/dashboard/analytics/overview.html:24
+msgid "Visiteurs (estimés)"
+msgstr "الزوار (تقديري)"
+
+#: templates/dashboard/analytics/overview.html:26
+msgid "Pages vues"
+msgstr "الصفحات المعروضة"
+
+#: templates/dashboard/analytics/overview.html:26
+#, python-format
+msgid "dont %(n)s sans suivi"
+msgstr "منها %(n)s دون تتبع"
+
+#: templates/dashboard/analytics/overview.html:27
+msgid "Fiches produit vues"
+msgstr "صفحات المنتجات المعروضة"
+
+#: templates/dashboard/analytics/overview.html:28
+#: templates/dashboard/analytics/overview.html:35
+#: templates/dashboard/analytics/overview.html:128
+#: templates/dashboard/analytics/overview.html:150
+#: templates/dashboard/base.html:21 templates/dashboard/orders/detail.html:6
+#: templates/dashboard/orders/list.html:3
+#: templates/dashboard/orders/list.html:7
+msgid "Commandes"
+msgstr "الطلبات"
+
+#: templates/dashboard/analytics/overview.html:29
+msgid "Taux de conversion"
+msgstr "معدل التحويل"
+
+#: templates/dashboard/analytics/overview.html:29
+msgid "commandes / visites"
+msgstr "الطلبات / الزيارات"
+
+#: templates/dashboard/analytics/overview.html:34
+msgid "Visites et commandes par jour"
+msgstr "الزيارات والطلبات يوميًا"
+
+#: templates/dashboard/analytics/overview.html:39
+msgid "Visites et commandes par jour sur la période"
+msgstr "الزيارات والطلبات يوميًا خلال الفترة"
+
+#: templates/dashboard/analytics/overview.html:41
+#, python-format
+msgid "%(v)s visites, %(o)s commandes"
+msgstr "%(v)s زيارة، %(o)s طلب"
+
+#: templates/dashboard/analytics/overview.html:51
+msgid "D'où viennent les visites"
+msgstr "من أين تأتي الزيارات"
+
+#: templates/dashboard/analytics/overview.html:52
+msgid "Visites par source (balise utm_source, sinon site d'origine)"
+msgstr "الزيارات حسب المصدر (وسم utm_source، وإلا الموقع المصدر)"
+
+#: templates/dashboard/analytics/overview.html:56
+msgid "Tunnel de commande"
+msgstr "مسار الطلب"
+
+#: templates/dashboard/analytics/overview.html:57
+msgid "Visites ayant atteint chaque étape"
+msgstr "الزيارات التي بلغت كل مرحلة"
+
+#: templates/dashboard/analytics/overview.html:70
+msgid "Appareils"
+msgstr "الأجهزة"
+
+#: templates/dashboard/analytics/overview.html:74
+msgid "Navigateurs"
+msgstr "المتصفحات"
+
+#: templates/dashboard/analytics/overview.html:79
+msgid "Pays"
+msgstr "البلدان"
+
+#: templates/dashboard/analytics/overview.html:86
+#: templates/dashboard/base.html:23
+#: templates/dashboard/catalog/product_form.html:6
+#: templates/dashboard/catalog/product_list.html:3
+#: templates/dashboard/catalog/product_list.html:7
+msgid "Produits"
+msgstr "المنتجات"
+
+#: templates/dashboard/analytics/overview.html:87
+msgid ""
+"Vues et ajouts au panier mesurés sur le site ; quantités commandées issues "
+"des commandes."
+msgstr ""
+"المشاهدات والإضافات إلى السلة مقاسة على الموقع؛ الكميات المطلوبة مأخوذة من "
+"الطلبات."
+
+#: templates/dashboard/analytics/overview.html:90
+#: templates/dashboard/catalog/product_list.html:24
+msgid "Produit"
+msgstr "المنتج"
+
+#: templates/dashboard/analytics/overview.html:90
+msgid "Vues"
+msgstr "المشاهدات"
+
+#: templates/dashboard/analytics/overview.html:90
+msgid "Ajouts panier"
+msgstr "الإضافات إلى السلة"
+
+#: templates/dashboard/analytics/overview.html:90
+msgid "Commandés"
+msgstr "المطلوبة"
+
+#: templates/dashboard/analytics/overview.html:90
+#: templates/dashboard/finance/expenses.html:18
+msgid "Montant"
+msgstr "المبلغ"
+
+#: templates/dashboard/analytics/overview.html:90
+msgid "Conversion"
+msgstr "التحويل"
+
+#: templates/dashboard/analytics/overview.html:94
+msgid "en rupture"
+msgstr "نفد"
+
+#: templates/dashboard/analytics/overview.html:109
+msgid "Recherches les plus fréquentes"
+msgstr "عمليات البحث الأكثر تكرارًا"
+
+#: templates/dashboard/analytics/overview.html:111
+msgid "Aucune recherche."
+msgstr "لا توجد عمليات بحث."
+
+#: templates/dashboard/analytics/overview.html:115
+msgid "Recherches sans résultat"
+msgstr "عمليات بحث دون نتيجة"
+
+#: templates/dashboard/analytics/overview.html:116
+msgid "Ce que les visiteurs cherchent et que vous ne vendez pas (encore)."
+msgstr "ما يبحث عنه الزوار ولا تبيعه (بعد)."
+
+#: templates/dashboard/analytics/overview.html:118
+msgid "Aucune."
+msgstr "لا شيء."
+
+#: templates/dashboard/analytics/overview.html:124
+msgid "Commandes et livraisons par wilaya"
+msgstr "الطلبات والتسليمات حسب الولاية"
+
+#: templates/dashboard/analytics/overview.html:125
+msgid ""
+"D'après l'adresse de livraison des commandes de la période (données "
+"exactes)."
+msgstr "حسب عنوان توصيل طلبات الفترة (بيانات دقيقة)."
+
+#: templates/dashboard/analytics/overview.html:128
+msgid "CA livré"
+msgstr "رقم الأعمال المسلَّم"
+
+#: templates/dashboard/analytics/overview.html:128
+msgid "Livraisons réussies"
+msgstr "التسليمات الناجحة"
+
+#: templates/dashboard/analytics/overview.html:128
+msgid "Refus"
+msgstr "الرفض"
+
+#: templates/dashboard/analytics/overview.html:138
+msgid "Aucune commande sur la période."
+msgstr "لا توجد طلبات خلال الفترة."
+
+#: templates/dashboard/analytics/overview.html:146
+msgid "Historique mensuel"
+msgstr "السجل الشهري"
+
+#: templates/dashboard/analytics/overview.html:147
+msgid ""
+"Totaux journaliers conservés après la suppression des données de visite "
+"détaillées."
+msgstr "مجاميع يومية محفوظة بعد حذف بيانات الزيارات المفصلة."
+
+#: templates/dashboard/analytics/overview.html:150
+msgid "Mois"
+msgstr "الشهر"
+
+#: templates/dashboard/analytics/overview.html:150
+msgid "Montant commandé"
+msgstr "المبلغ المطلوب"
+
+#: templates/dashboard/analytics/overview.html:158
+msgid "À savoir."
+msgstr "للعلم."
+
+#: templates/dashboard/analytics/overview.html:158
+#, python-format
+msgid ""
+"Les visiteurs et visites sont des estimations : cookies effacés, navigation "
+"privée, plusieurs appareils par personne et bloqueurs faussent les chiffres."
+" Les navigateurs qui demandent à ne pas être suivis sont comptés en pages "
+"vues seulement. Aucune adresse IP n'est enregistrée : le pays n'est connu "
+"que si le site passe par un service qui le fournit (Cloudflare), et la "
+"répartition par wilaya vient uniquement des commandes. Les données de visite"
+" détaillées sont supprimées après %(days)s jours ; seuls les totaux "
+"journaliers sont conservés."
+msgstr ""
+"أعداد الزوار والزيارات تقديرية: حذف ملفات تعريف الارتباط والتصفح الخاص وتعدد"
+" الأجهزة لدى الشخص الواحد وأدوات الحظر تؤثر في الأرقام. المتصفحات التي تطلب "
+"عدم التتبع تُحسب كصفحات معروضة فقط. لا يُسجَّل أي عنوان IP: لا يُعرف البلد "
+"إلا إذا مرّ الموقع عبر خدمة توفره (Cloudflare)، والتوزيع حسب الولاية مأخوذ "
+"من الطلبات فقط. تُحذف بيانات الزيارات المفصلة بعد %(days)s يومًا؛ ولا تُحفظ "
+"إلا المجاميع اليومية."
+
+#: templates/dashboard/auth/backup_codes.html:3
+#: templates/dashboard/settings/account.html:15
+msgid "Codes de secours"
+msgstr "الرموز الاحتياطية"
+
+#: templates/dashboard/auth/backup_codes.html:6
+msgid "Vos codes de secours"
+msgstr "رموزك الاحتياطية"
+
+#: templates/dashboard/auth/backup_codes.html:7
+msgid ""
+"Si vous perdez votre téléphone, chaque code permet <strong>une</strong> "
+"connexion. Notez-les sur papier et gardez-les en lieu sûr. Ils ne seront "
+"plus affichés."
+msgstr ""
+"إذا أضعت هاتفك، يسمح كل رمز بتسجيل دخول <strong>واحد</strong>. دوّنها على "
+"ورقة واحفظها في مكان آمن. لن تُعرض مرة أخرى."
+
+#: templates/dashboard/auth/backup_codes.html:11
+msgid "J'ai noté mes codes"
+msgstr "دوّنت رموزي"
+
+#: templates/dashboard/auth/base_auth.html:7
+#: templates/dashboard/auth/login.html:5
+msgid "Connexion"
+msgstr "تسجيل الدخول"
+
+#: templates/dashboard/auth/base_auth.html:7 templates/dashboard/base.html:7
+#: templates/dashboard/base.html:18
+msgid "Gestion"
+msgstr "التسيير"
+
+#: templates/dashboard/auth/base_auth.html:14 templates/dashboard/base.html:19
+msgid "gestion"
+msgstr "التسيير"
+
+#: templates/dashboard/auth/enroll.html:3
+#: templates/dashboard/auth/enroll.html:6
+msgid "Activer la double authentification"
+msgstr "تفعيل المصادقة الثنائية"
+
+#: templates/dashboard/auth/enroll.html:7
+msgid "Obligatoire pour tous les gérants. Une seule fois sur ce compte."
+msgstr "إلزامية لكل المسيّرين. مرة واحدة فقط لهذا الحساب."
+
+#: templates/dashboard/auth/enroll.html:9
+msgid ""
+"Installez une application d'authentification sur votre téléphone (Google "
+"Authenticator, Microsoft Authenticator, Aegis…)."
+msgstr ""
+"ثبّت تطبيق مصادقة على هاتفك (Google Authenticator أو Microsoft Authenticator"
+" أو Aegis…)."
+
+#: templates/dashboard/auth/enroll.html:10
+msgid "Scannez ce code QR avec l'application."
+msgstr "امسح رمز QR هذا بالتطبيق."
+
+#: templates/dashboard/auth/enroll.html:11
+msgid "Entrez le code à 6 chiffres qu'elle affiche."
+msgstr "أدخل الرمز المكوّن من 6 أرقام الذي يعرضه."
+
+#: templates/dashboard/auth/enroll.html:13
+msgid "Code QR à scanner"
+msgstr "رمز QR للمسح"
+
+#: templates/dashboard/auth/enroll.html:15
+msgid "Impossible de scanner ? Saisir la clé à la main"
+msgstr "تعذّر المسح؟ أدخل المفتاح يدويًا"
+
+#: templates/dashboard/auth/enroll.html:20
+msgid "Code affiché par l'application"
+msgstr "الرمز الذي يعرضه التطبيق"
+
+#: templates/dashboard/auth/enroll.html:24
+msgid "Activer"
+msgstr "تفعيل"
+
+#: templates/dashboard/auth/locked.html:3
+msgid "Accès bloqué"
+msgstr "الدخول محظور"
+
+#: templates/dashboard/auth/locked.html:6
+msgid "Accès temporairement bloqué"
+msgstr "الدخول محظور مؤقتًا"
+
+#: templates/dashboard/auth/locked.html:7
+msgid ""
+"Trop de tentatives de connexion incorrectes. Réessayez dans une heure. Si ce"
+" n'était pas vous, prévenez le propriétaire de la boutique."
+msgstr ""
+"محاولات دخول خاطئة كثيرة. أعد المحاولة بعد ساعة. إن لم تكن أنت، فأبلغ مالك "
+"المتجر."
+
+#: templates/dashboard/auth/login.html:6
+msgid "Réservé aux gérants de la boutique."
+msgstr "مخصص لمسيّري المتجر."
+
+#: templates/dashboard/auth/login.html:13
+msgid "Nom d'utilisateur"
+msgstr "اسم المستخدم"
+
+#: templates/dashboard/auth/login.html:16
+msgid "Mot de passe"
+msgstr "كلمة السر"
+
+#: templates/dashboard/auth/login.html:19
+msgid "Continuer"
+msgstr "متابعة"
+
+#: templates/dashboard/auth/login.html:21
+msgid ""
+"Après le mot de passe, un code de votre application d'authentification vous "
+"sera demandé. Après 5 essais incorrects, l'accès est bloqué pendant une "
+"heure."
+msgstr ""
+"بعد كلمة السر، سيُطلب منك رمز من تطبيق المصادقة. بعد 5 محاولات خاطئة يُحظر "
+"الدخول لمدة ساعة."
+
+#: templates/dashboard/auth/verify.html:3
+msgid "Vérification"
+msgstr "التحقق"
+
+#: templates/dashboard/auth/verify.html:6
+msgid "Code de vérification"
+msgstr "رمز التحقق"
+
+#: templates/dashboard/auth/verify.html:7
+msgid ""
+"Entrez le code à 6 chiffres affiché dans votre application "
+"d'authentification, ou un code de secours."
+msgstr ""
+"أدخل الرمز المكوّن من 6 أرقام الظاهر في تطبيق المصادقة، أو رمزًا احتياطيًا."
+
+#: templates/dashboard/auth/verify.html:11
+msgid "Code"
+msgstr "الرمز"
+
+#: templates/dashboard/auth/verify.html:15
+msgid "Vérifier"
+msgstr "تحقق"
+
+#: templates/dashboard/auth/verify.html:19
+msgid "Annuler et se déconnecter"
+msgstr "إلغاء وتسجيل الخروج"
+
+#: templates/dashboard/base.html:7
+msgid "Tableau de bord"
+msgstr "لوحة التحكم"
+
+#: templates/dashboard/base.html:24
+#: templates/dashboard/catalog/category_list.html:3
+#: templates/dashboard/catalog/category_list.html:6
+msgid "Catégories et marques"
+msgstr "الفئات والعلامات التجارية"
+
+#: templates/dashboard/base.html:27 templates/dashboard/home.html:92
+#: templates/dashboard/stock/adjust.html:6
+#: templates/dashboard/stock/list.html:3 templates/dashboard/stock/list.html:7
+#: templates/dashboard/stock/movements.html:6
+msgid "Stock"
+msgstr "المخزون"
+
+#: templates/dashboard/base.html:33
+#: templates/dashboard/finance/couriers.html:6
+#: templates/dashboard/finance/expenses.html:6
+#: templates/dashboard/finance/settlements.html:6
+#: templates/dashboard/finance/summary.html:3
+#: templates/dashboard/finance/summary.html:8
+msgid "Finances"
+msgstr "المالية"
+
+#: templates/dashboard/base.html:36 templates/dashboard/orders/detail.html:24
+#: templates/dashboard/orders/detail.html:51
+#: templates/dashboard/orders/detail.html:104
+#: templates/dashboard/orders/slip.html:38
+#: templates/dashboard/orders/slip.html:51
+#: templates/dashboard/settings/delivery_fees.html:3
+#: templates/orders/_delivery.html:35 templates/orders/confirmation.html:36
 msgid "Livraison"
 msgstr "التوصيل"
 
-#: templates/orders/_delivery.html templates/orders/confirmation.html
+#: templates/dashboard/base.html:39 templates/dashboard/settings/team.html:3
+#: templates/dashboard/settings/team.html:7
+#: templates/dashboard/settings/team_form.html:6
+msgid "Équipe"
+msgstr "الفريق"
+
+#: templates/dashboard/base.html:42 templates/dashboard/settings/audit.html:3
+msgid "Journal"
+msgstr "السجل"
+
+#: templates/dashboard/base.html:47
+#: templates/dashboard/settings/account.html:3
+#: templates/dashboard/settings/account.html:6
+msgid "Mon compte"
+msgstr "حسابي"
+
+#: templates/dashboard/base.html:48
+msgid "Voir la boutique"
+msgstr "عرض المتجر"
+
+#: templates/dashboard/base.html:52
+msgid "Se déconnecter"
+msgstr "تسجيل الخروج"
+
+#: templates/dashboard/catalog/_variant_row.html:3
+#, python-format
+msgid "en stock %(on_hand)s, réservé %(reserved)s"
+msgstr "في المخزون %(on_hand)s، محجوز %(reserved)s"
+
+#: templates/dashboard/catalog/_variant_row.html:3
+msgid "Nouvelle variante"
+msgstr "نوع جديد"
+
+#: templates/dashboard/catalog/category_list.html:7
+msgid ""
+"Une catégorie ou une marque utilisée par des produits ne se supprime pas : "
+"désactivez-la pour la masquer de la boutique (ses produits disparaissent "
+"aussi)."
+msgstr ""
+"لا تُحذف فئة أو علامة تجارية مستعملة في منتجات: عطّلها لإخفائها من المتجر "
+"(وتختفي منتجاتها أيضًا)."
+
+#: templates/dashboard/catalog/category_list.html:17
+#: templates/dashboard/catalog/category_list.html:20
+#: templates/dashboard/catalog/category_list.html:34
+msgid "inactive"
+msgstr "معطّلة"
+
+#: templates/dashboard/catalog/category_list.html:24
+msgid "Aucune catégorie."
+msgstr "لا توجد فئات."
+
+#: templates/dashboard/catalog/category_list.html:29
+msgid "Marques"
+msgstr "العلامات التجارية"
+
+#: templates/dashboard/catalog/category_list.html:35
+msgid "Aucune marque."
+msgstr "لا توجد علامات تجارية."
+
+#: templates/dashboard/catalog/product_form.html:3
+#: templates/dashboard/catalog/product_form.html:8
+#: templates/dashboard/catalog/product_list.html:8
+#: templates/dashboard/home.html:10
+msgid "Nouveau produit"
+msgstr "منتج جديد"
+
+#: templates/dashboard/catalog/product_form.html:9
+msgid "Voir sur la boutique"
+msgstr "عرض في المتجر"
+
+#: templates/dashboard/catalog/product_form.html:32
+msgid "Variantes, prix et stock"
+msgstr "الأنواع والأسعار والمخزون"
+
+#: templates/dashboard/catalog/product_form.html:33
+msgid ""
+"Le stock se modifie ensuite depuis la page Stock. Une variante vendue ne se "
+"supprime pas : désactivez-la."
+msgstr "يُعدَّل المخزون لاحقًا من صفحة المخزون. لا يُحذف نوع سبق بيعه: عطّله."
+
+#: templates/dashboard/catalog/product_form.html:40
+msgid "Ajouter une variante"
+msgstr "إضافة نوع"
+
+#: templates/dashboard/catalog/product_form.html:50
+msgid "Ajouter une ligne"
+msgstr "إضافة سطر"
+
+#: templates/dashboard/catalog/product_form.html:53
+#: templates/dashboard/catalog/product_form.html:76
+#: templates/dashboard/catalog/simple_form.html:12
+#: templates/dashboard/settings/team_form.html:13
+msgid "Enregistrer"
+msgstr "حفظ"
+
+#: templates/dashboard/catalog/product_form.html:57
+msgid "Photos"
+msgstr "الصور"
+
+#: templates/dashboard/catalog/product_form.html:61
+msgid "Ajouter des photos (JPEG, PNG ou WebP, 8 Mo max, 10 à la fois)"
+msgstr "إضافة صور (JPEG أو PNG أو WebP، 8 ميغابايت كحد أقصى، 10 في كل مرة)"
+
+#: templates/dashboard/catalog/product_form.html:64
+msgid "Envoyer"
+msgstr "إرسال"
+
+#: templates/dashboard/catalog/product_form.html:66
+msgid ""
+"Les photos sont redimensionnées et leurs métadonnées (dont la localisation "
+"GPS) sont supprimées. La première photo (plus petit ordre) est l'image "
+"principale."
+msgstr ""
+"يُعاد تحجيم الصور وتُحذف بياناتها الوصفية (ومنها موقع GPS). الصورة الأولى "
+"(أصغر ترتيب) هي الصورة الرئيسية."
+
+#: templates/dashboard/catalog/product_form.html:73
+msgid "Texte alternatif"
+msgstr "النص البديل"
+
+#: templates/dashboard/catalog/product_form.html:74
+msgid "Ordre"
+msgstr "الترتيب"
+
+#: templates/dashboard/catalog/product_form.html:77
+#: templates/dashboard/finance/expenses.html:27
+msgid "Supprimer"
+msgstr "حذف"
+
+#: templates/dashboard/catalog/product_form.html:82
+msgid "Aucune photo."
+msgstr "لا توجد صور."
+
+#: templates/dashboard/catalog/product_form.html:86
+msgid "Enregistrez d'abord le produit pour ajouter des photos."
+msgstr "احفظ المنتج أولًا لإضافة الصور."
+
+#: templates/dashboard/catalog/product_list.html:12
+#: templates/dashboard/orders/list.html:19
+#: templates/dashboard/settings/audit.html:9
+#: templates/dashboard/stock/list.html:33
+#: templates/dashboard/stock/movements.html:10
+msgid "Recherche"
+msgstr "بحث"
+
+#: templates/dashboard/catalog/product_list.html:12
+msgid "Nom ou SKU"
+msgstr "الاسم أو SKU"
+
+#: templates/dashboard/catalog/product_list.html:13
+#: templates/dashboard/catalog/product_list.html:24
+#: templates/dashboard/orders/list.html:31
+#: templates/dashboard/orders/list.html:40
+#: templates/orders/confirmation.html:25
+msgid "Statut"
+msgstr "الحالة"
+
+#: templates/dashboard/catalog/product_list.html:14
+#: templates/dashboard/finance/summary.html:79
+#: templates/dashboard/stock/movements.html:12
+msgid "Tous"
+msgstr "الكل"
+
+#: templates/dashboard/catalog/product_list.html:17
+#: templates/dashboard/orders/list.html:21
+#: templates/dashboard/orders/list.html:32
+msgid "Toutes"
+msgstr "الكل"
+
+#: templates/dashboard/catalog/product_list.html:19
+#: templates/dashboard/orders/list.html:28
+#: templates/dashboard/stock/movements.html:16
+msgid "Filtrer"
+msgstr "تصفية"
+
+#: templates/dashboard/catalog/product_list.html:24
+msgid "Photo"
+msgstr "صورة"
+
+#: templates/dashboard/catalog/product_list.html:24
+msgid "Prix"
+msgstr "السعر"
+
+#: templates/dashboard/catalog/product_list.html:24
+#: templates/dashboard/stock/list.html:41
+msgid "Disponible"
+msgstr "المتوفر"
+
+#: templates/dashboard/catalog/product_list.html:24
+msgid "Modifié"
+msgstr "آخر تعديل"
+
+#: templates/dashboard/catalog/product_list.html:37
+msgid "Aucun produit."
+msgstr "لا توجد منتجات."
+
+#: templates/dashboard/catalog/simple_form.html:6
+#: templates/dashboard/orders/slip.html:15
+msgid "Retour"
+msgstr "رجوع"
+
+#: templates/dashboard/finance/couriers.html:3
+#: templates/dashboard/finance/couriers.html:8
+#: templates/dashboard/finance/summary.html:12
+msgid "Livreurs"
+msgstr "شركات التوصيل"
+
+#: templates/dashboard/finance/couriers.html:13
+#: templates/dashboard/settings/team.html:12
+msgid "Nom"
+msgstr "الاسم"
+
+#: templates/dashboard/finance/couriers.html:13
+msgid "Frais de retour habituels"
+msgstr "رسوم الإرجاع المعتادة"
+
+#: templates/dashboard/finance/couriers.html:13
+msgid "Notes"
+msgstr "ملاحظات"
+
+#: templates/dashboard/finance/couriers.html:13
+#: templates/dashboard/finance/settlement_detail.html:17
+#: templates/dashboard/finance/settlement_new.html:34
+#: templates/dashboard/settings/team.html:12
+#: templates/dashboard/stock/list.html:41
+msgid "État"
+msgstr "الحالة"
+
+#: templates/dashboard/finance/couriers.html:20
+#: templates/dashboard/settings/team.html:21
+msgid "Actif"
+msgstr "نشط"
+
+#: templates/dashboard/finance/couriers.html:20
+msgid "Inactif"
+msgstr "معطّل"
+
+#: templates/dashboard/finance/couriers.html:23
+msgid ""
+"Ajoutez les sociétés de livraison avec lesquelles vous travaillez. Vous les "
+"choisirez au moment d'expédier une commande."
+msgstr "أضف شركات التوصيل التي تتعامل معها. ستختارها عند إرسال الطلب."
+
+#: templates/dashboard/finance/expenses.html:3
+#: templates/dashboard/finance/expenses.html:9
+#: templates/dashboard/finance/summary.html:13
+msgid "Dépenses"
+msgstr "المصاريف"
+
+#: templates/dashboard/finance/expenses.html:10
+msgid "total"
+msgstr "المجموع"
+
+#: templates/dashboard/finance/expenses.html:15
+msgid ""
+"Les frais retenus par les livreurs sont saisis avec les versements : ne les "
+"ajoutez pas ici. Notez ici la publicité, l'emballage, le loyer, les "
+"salaires, etc."
+msgstr ""
+"تُسجَّل الرسوم التي تخصمها شركات التوصيل مع الدفعات: لا تضفها هنا. سجّل هنا "
+"الإشهار والتغليف والإيجار والأجور وغيرها."
+
+#: templates/dashboard/finance/expenses.html:18
+#: templates/dashboard/settings/audit.html:15
+#: templates/dashboard/stock/movements.html:21
+msgid "Date"
+msgstr "التاريخ"
+
+#: templates/dashboard/finance/expenses.html:18
+msgid "Libellé"
+msgstr "البيان"
+
+#: templates/dashboard/finance/expenses.html:18
+#: templates/dashboard/stock/movements.html:21
+msgid "Par"
+msgstr "بواسطة"
+
+#: templates/dashboard/finance/expenses.html:30
+msgid "Aucune dépense sur la période."
+msgstr "لا توجد مصاريف خلال الفترة."
+
+#: templates/dashboard/finance/settlement_detail.html:3
+#: templates/dashboard/orders/detail.html:30
+msgid "Versement"
+msgstr "الدفعة"
+
+#: templates/dashboard/finance/settlement_detail.html:6
+#: templates/dashboard/finance/settlement_new.html:6
+#: templates/dashboard/finance/settlements.html:3
+msgid "Versements"
+msgstr "الدفعات"
+
+#: templates/dashboard/finance/settlement_detail.html:9
+#: templates/dashboard/finance/settlement_new.html:63
+msgid "Encaissé par le livreur"
+msgstr "ما حصّلته شركة التوصيل"
+
+#: templates/dashboard/finance/settlement_detail.html:10
+#: templates/dashboard/finance/settlement_new.html:64
+msgid "Frais retenus"
+msgstr "الرسوم المخصومة"
+
+#: templates/dashboard/finance/settlement_detail.html:11
+#: templates/dashboard/finance/settlements.html:13
+msgid "Net reçu"
+msgstr "الصافي المستلم"
+
+#: templates/dashboard/finance/settlement_detail.html:12
+#: templates/dashboard/finance/settlements.html:13
+msgid "Écart"
+msgstr "الفرق"
+
+#: templates/dashboard/finance/settlement_detail.html:12
+#: templates/dashboard/finance/summary.html:63
+msgid "Aucun"
+msgstr "لا شيء"
+
+#: templates/dashboard/finance/settlement_detail.html:14
+#, python-format
+msgid "Enregistré par %(who)s le %(when)s"
+msgstr "سجّله %(who)s في %(when)s"
+
+#: templates/dashboard/finance/settlement_detail.html:17
+#: templates/dashboard/finance/settlement_new.html:34
+#: templates/dashboard/orders/detail.html:3
+#: templates/dashboard/orders/slip.html:24
+#: templates/dashboard/stock/movements.html:21
+msgid "Commande"
+msgstr "الطلب"
+
+#: templates/dashboard/finance/settlement_detail.html:17
+#: templates/dashboard/finance/settlement_new.html:34
+#: templates/dashboard/finance/settlement_new.html:43
+#: templates/dashboard/finance/settlements.html:13
+msgid "Encaissé"
+msgstr "المحصَّل"
+
+#: templates/dashboard/finance/settlement_detail.html:17
+#: templates/dashboard/finance/settlement_new.html:34
+#: templates/dashboard/finance/settlement_new.html:44
+msgid "Frais livraison"
+msgstr "رسوم التوصيل"
+
+#: templates/dashboard/finance/settlement_detail.html:17
+#: templates/dashboard/finance/settlement_new.html:34
+#: templates/dashboard/finance/settlement_new.html:45
+msgid "Frais retour"
+msgstr "رسوم الإرجاع"
+
+#: templates/dashboard/finance/settlement_new.html:3
+msgid "Nouveau versement"
+msgstr "دفعة جديدة"
+
+#: templates/dashboard/finance/settlement_new.html:7
+#: templates/dashboard/finance/settlements.html:9
+#: templates/dashboard/finance/summary.html:14
+msgid "Enregistrer un versement"
+msgstr "تسجيل دفعة"
+
+#: templates/dashboard/finance/settlement_new.html:8
+msgid ""
+"Quand un livreur vous remet l'argent des colis livrés (en retenant ses "
+"frais), cochez les colis concernés et indiquez le montant réellement reçu. "
+"Les colis refusés y figurent aussi pour leurs frais de retour."
+msgstr ""
+"عندما تسلّمك شركة التوصيل أموال الطرود المسلَّمة (بعد خصم رسومها)، حدّد "
+"الطرود المعنية وأدخل المبلغ المستلم فعلًا. تظهر الطرود المرفوضة أيضًا لرسوم "
+"إرجاعها."
+
+#: templates/dashboard/finance/settlement_new.html:11
+#: templates/dashboard/finance/settlements.html:13
+#: templates/dashboard/finance/summary.html:56
+#: templates/dashboard/orders/detail.html:27
+#: templates/dashboard/orders/detail.html:88
+msgid "Livreur"
+msgstr "شركة التوصيل"
+
+#: templates/dashboard/finance/settlement_new.html:13
+#: templates/dashboard/orders/detail.html:90
+msgid "Choisir…"
+msgstr "اختر…"
+
+#: templates/dashboard/finance/settlement_new.html:17
+msgid "Afficher ses colis"
+msgstr "عرض طرودها"
+
+#: templates/dashboard/finance/settlement_new.html:18
+#, python-format
+msgid "Ajoutez d'abord un livreur dans <a href=\"%(couriers_url)s\">Livreurs</a>."
+msgstr "أضف أولًا شركة توصيل في <a href=\"%(couriers_url)s\">شركات التوصيل</a>."
+
+#: templates/dashboard/finance/settlement_new.html:34
+#: templates/dashboard/finance/settlement_new.html:39
+msgid "Inclure"
+msgstr "تضمين"
+
+#: templates/dashboard/finance/settlement_new.html:34
+msgid "Total client"
+msgstr "مجموع الزبون"
+
+#: templates/dashboard/finance/settlement_new.html:49
+#, python-format
+msgid "Aucun colis livré ou retourné en attente de versement pour %(name)s."
+msgstr "لا توجد طرود مسلَّمة أو مرتجعة في انتظار الدفع لدى %(name)s."
+
+#: templates/dashboard/finance/settlement_new.html:59
+msgid "Enregistrer le versement"
+msgstr "حفظ الدفعة"
+
+#: templates/dashboard/finance/settlement_new.html:62
+msgid "Calcul"
+msgstr "الحساب"
+
+#: templates/dashboard/finance/settlement_new.html:65
+msgid "Net attendu"
+msgstr "الصافي المنتظر"
+
+#: templates/dashboard/finance/settlement_new.html:66
+msgid "Comparez avec le montant reçu : un écart sera signalé."
+msgstr "قارن بالمبلغ المستلم: سيُشار إلى أي فرق."
+
+#: templates/dashboard/finance/settlements.html:8
+msgid "Versements des livreurs"
+msgstr "دفعات شركات التوصيل"
+
+#: templates/dashboard/finance/settlements.html:13
+msgid "Reçu le"
+msgstr "تاريخ الاستلام"
+
+#: templates/dashboard/finance/settlements.html:13
+msgid "Référence"
+msgstr "المرجع"
+
+#: templates/dashboard/finance/settlements.html:13
+msgid "Frais"
+msgstr "الرسوم"
+
+#: templates/dashboard/finance/settlements.html:26
+msgid "Aucun versement."
+msgstr "لا توجد دفعات."
+
+#: templates/dashboard/finance/summary.html:9
+msgid "visible uniquement par le propriétaire"
+msgstr "يراه المالك فقط"
+
+#: templates/dashboard/finance/summary.html:24
+#, python-format
+msgid "%(n)s versement"
+msgid_plural "%(n)s versements"
+msgstr[0] "%(n)s دفعة"
+msgstr[1] "دفعة واحدة"
+msgstr[2] "دفعتان"
+msgstr[3] "%(n)s دفعات"
+msgstr[4] "%(n)s دفعة"
+msgstr[5] "%(n)s دفعة"
+
+#: templates/dashboard/finance/summary.html:24
+#, python-format
+msgid "%(n)s commande"
+msgid_plural "%(n)s commandes"
+msgstr[0] "%(n)s طلب"
+msgstr[1] "طلب واحد"
+msgstr[2] "طلبان"
+msgstr[3] "%(n)s طلبات"
+msgstr[4] "%(n)s طلبًا"
+msgstr[5] "%(n)s طلب"
+
+#: templates/dashboard/finance/summary.html:24
+msgid "chiffre d'affaires réalisé"
+msgstr "رقم الأعمال المحقق"
+
+#: templates/dashboard/finance/summary.html:28
+msgid ""
+"Soumises et confirmées ne sont pas du chiffre d'affaires. « Livrées » est "
+"l'argent gagné ; seul « Encaissé » est de l'argent effectivement reçu des "
+"livreurs."
+msgstr ""
+"الطلبات المرسلة والمؤكدة ليست رقم أعمال. «المسلَّمة» هي المال المكتسب؛ "
+"و«المحصَّل» وحده هو المال المستلم فعلًا من شركات التوصيل."
+
+#: templates/dashboard/finance/summary.html:32
+#: templates/dashboard/finance/summary.html:39
+msgid "Bénéfice estimé"
+msgstr "الربح التقديري"
+
+#: templates/dashboard/finance/summary.html:34
+msgid "Chiffre d'affaires livré"
+msgstr "رقم الأعمال المسلَّم"
+
+#: templates/dashboard/finance/summary.html:35
+msgid "Coût des produits vendus"
+msgstr "تكلفة المنتجات المبيعة"
+
+#: templates/dashboard/finance/summary.html:36
+msgid "Frais des livreurs"
+msgstr "رسوم شركات التوصيل"
+
+#: templates/dashboard/finance/summary.html:37
+msgid "Frais des colis retournés"
+msgstr "رسوم الطرود المرتجعة"
+
+#: templates/dashboard/finance/summary.html:38
+msgid "Autres dépenses"
+msgstr "مصاريف أخرى"
+
+#: templates/dashboard/finance/summary.html:43
+msgid "Estimation incomplète :"
+msgstr "تقدير غير مكتمل:"
+
+#: templates/dashboard/finance/summary.html:44
+#, python-format
+msgid "%(n)s article livré sans coût d'achat renseigné."
+msgid_plural "%(n)s articles livrés sans coût d'achat renseigné."
+msgstr[0] "%(n)s منتج مسلَّم دون سعر شراء."
+msgstr[1] "منتج واحد مسلَّم دون سعر شراء."
+msgstr[2] "منتجان مسلَّمان دون سعر شراء."
+msgstr[3] "%(n)s منتجات مسلَّمة دون سعر شراء."
+msgstr[4] "%(n)s منتجًا مسلَّمًا دون سعر شراء."
+msgstr[5] "%(n)s منتج مسلَّم دون سعر شراء."
+
+#: templates/dashboard/finance/summary.html:44
+msgid "Compléter les coûts"
+msgstr "إكمال التكاليف"
+
+#: templates/dashboard/finance/summary.html:45
+#, python-format
+msgid ""
+"%(n)s commande livrée pas encore réglée : les frais du livreur ne sont pas "
+"encore connus."
+msgid_plural ""
+"%(n)s commandes livrées pas encore réglées : les frais du livreur ne sont "
+"pas encore connus."
+msgstr[0] "%(n)s طلب مسلَّم لم يُسوَّ بعد: رسوم شركة التوصيل غير معروفة بعد."
+msgstr[1] "طلب واحد مسلَّم لم يُسوَّ بعد: رسوم شركة التوصيل غير معروفة بعد."
+msgstr[2] "طلبان مسلَّمان لم يُسوَّيا بعد: رسوم شركة التوصيل غير معروفة بعد."
+msgstr[3] ""
+"%(n)s طلبات مسلَّمة لم تُسوَّ بعد: رسوم شركة التوصيل غير معروفة بعد."
+msgstr[4] ""
+"%(n)s طلبًا مسلَّمًا لم يُسوَّ بعد: رسوم شركة التوصيل غير معروفة بعد."
+msgstr[5] "%(n)s طلب مسلَّم لم يُسوَّ بعد: رسوم شركة التوصيل غير معروفة بعد."
+
+#: templates/dashboard/finance/summary.html:48
+msgid "Remises accordées (déjà déduites du chiffre d'affaires) :"
+msgstr "التخفيضات الممنوحة (مخصومة من رقم الأعمال):"
+
+#: templates/dashboard/finance/summary.html:52
+msgid "Argent encore chez les livreurs"
+msgstr "أموال لا تزال لدى شركات التوصيل"
+
+#: templates/dashboard/finance/summary.html:53
+msgid ""
+"Colis livrés dont l'argent n'a pas encore été versé (à ce jour, toutes "
+"périodes)."
+msgstr "طرود مسلَّمة لم تُدفع أموالها بعد (إلى اليوم، كل الفترات)."
+
+#: templates/dashboard/finance/summary.html:56
+msgid "Colis"
+msgstr "الطرود"
+
+#: templates/dashboard/finance/summary.html:56
+msgid "Montant à recevoir"
+msgstr "المبلغ المنتظر"
+
+#: templates/dashboard/finance/summary.html:56
+msgid "Dernier versement"
+msgstr "آخر دفعة"
+
+#: templates/dashboard/finance/summary.html:60
+msgid "Sans livreur indiqué"
+msgstr "دون شركة توصيل محددة"
+
+#: templates/dashboard/finance/summary.html:64
+msgid "Régler"
+msgstr "تسوية"
+
+#: templates/dashboard/finance/summary.html:67
+msgid "Rien en attente."
+msgstr "لا شيء في الانتظار."
+
+#: templates/dashboard/finance/summary.html:78
+msgid "Derniers versements"
+msgstr "آخر الدفعات"
+
+#: templates/dashboard/finance/summary.html:84
+msgid "Aucun versement enregistré."
+msgstr "لم تُسجَّل أي دفعة."
+
+#: templates/dashboard/finance/summary.html:89
+msgid "Dépenses de la période"
+msgstr "مصاريف الفترة"
+
+#: templates/dashboard/finance/summary.html:90
+msgid "Détail"
+msgstr "التفاصيل"
+
+#: templates/dashboard/finance/summary.html:95
+msgid "Aucune dépense."
+msgstr "لا توجد مصاريف."
+
+#: templates/dashboard/home.html:8
+msgid "Aujourd'hui"
+msgstr "اليوم"
+
+#: templates/dashboard/home.html:15 templates/dashboard/home.html:62
+msgid "À confirmer par téléphone"
+msgstr "للتأكيد عبر الهاتف"
+
+#: templates/dashboard/home.html:17
+#, python-format
+msgid "Plus ancienne : il y a %(age)s"
+msgstr "الأقدم: منذ %(age)s"
+
+#: templates/dashboard/home.html:20
+msgid "Confirmées, à expédier"
+msgstr "مؤكدة، للإرسال"
+
+#: templates/dashboard/home.html:25
+msgid "Stock bas / ruptures"
+msgstr "مخزون منخفض / نفاد"
+
+#: templates/dashboard/home.html:26
+#, python-format
+msgid "bas · %(n)s rupture"
+msgid_plural "bas · %(n)s ruptures"
+msgstr[0] "منخفض · %(n)s نفاد"
+msgstr[1] "منخفض · نفاد واحد"
+msgstr[2] "منخفض · نفادان"
+msgstr[3] "منخفض · %(n)s حالات نفاد"
+msgstr[4] "منخفض · %(n)s حالة نفاد"
+msgstr[5] "منخفض · %(n)s حالة نفاد"
+
+#: templates/dashboard/home.html:31
+msgid "Argent chez les livreurs"
+msgstr "أموال لدى شركات التوصيل"
+
+#: templates/dashboard/home.html:33
+msgid "Livré, pas encore versé"
+msgstr "مسلَّم، لم يُدفع بعد"
+
+#: templates/dashboard/home.html:37
+msgid "Livraisons réussies · 30 j"
+msgstr "التسليمات الناجحة · 30 يومًا"
+
+#: templates/dashboard/home.html:39
+msgid "Confirmation"
+msgstr "التأكيد"
+
+#: templates/dashboard/home.html:45
+msgid "Commandes des 7 derniers jours"
+msgstr "طلبات آخر 7 أيام"
+
+#: templates/dashboard/home.html:46
+msgid "Encaissements et bénéfice → Finances"
+msgstr "التحصيل والربح ← المالية"
+
+#: templates/dashboard/home.html:63
+msgid "Toutes les commandes"
+msgstr "كل الطلبات"
+
+#: templates/dashboard/home.html:68 templates/dashboard/orders/list.html:40
+#: templates/dashboard/orders/slip.html:46
+msgid "Réf."
+msgstr "المرجع"
+
+#: templates/dashboard/home.html:68 templates/dashboard/orders/detail.html:22
+#: templates/dashboard/orders/list.html:40
+msgid "Client"
+msgstr "الزبون"
+
+#: templates/dashboard/home.html:68 templates/dashboard/orders/list.html:40
+#: templates/dashboard/orders/slip.html:46
+#: templates/dashboard/orders/slip.html:52
+msgid "Total"
+msgstr "المجموع"
+
+#: templates/dashboard/home.html:68 templates/dashboard/orders/list.html:40
+msgid "Reçue"
+msgstr "تاريخ الاستلام"
+
+#: templates/dashboard/home.html:68 templates/dashboard/orders/detail.html:35
+#: templates/dashboard/orders/list.html:40
+msgid "Appels"
+msgstr "المكالمات"
+
+#: templates/dashboard/home.html:72 templates/dashboard/orders/list.html:44
+msgid "à vérifier"
+msgstr "للتحقق"
+
+#: templates/dashboard/home.html:76
+#, python-format
+msgid "il y a %(age)s"
+msgstr "منذ %(age)s"
+
+#: templates/dashboard/home.html:84
+msgid "Aucune commande en attente."
+msgstr "لا توجد طلبات في الانتظار."
+
+#: templates/dashboard/home.html:91
+msgid "Alertes de stock"
+msgstr "تنبيهات المخزون"
+
+#: templates/dashboard/home.html:97
+msgid "seuil"
+msgstr "الحد"
+
+#: templates/dashboard/home.html:98 templates/dashboard/stock/list.html:51
+msgid "Rupture"
+msgstr "نفاد"
+
+#: templates/dashboard/home.html:99
+#, python-format
+msgid "%(n)s dispo."
+msgstr "%(n)s متوفر"
+
+#: templates/dashboard/home.html:102
+msgid "Aucune alerte."
+msgstr "لا توجد تنبيهات."
+
+#: templates/dashboard/orders/detail.html:11
+#: templates/dashboard/orders/list.html:27
+msgid "À vérifier"
+msgstr "للتحقق"
+
+#: templates/dashboard/orders/detail.html:12
+#, python-format
+msgid "Coordonnées effacées le %(day)s"
+msgstr "حُذفت المعلومات في %(day)s"
+
+#: templates/dashboard/orders/detail.html:14
+msgid "Imprimer le bon"
+msgstr "طباعة الوصل"
+
+#: templates/dashboard/orders/detail.html:20
+msgid "Client et livraison"
+msgstr "الزبون والتوصيل"
+
+#: templates/dashboard/orders/detail.html:23
+#: templates/dashboard/orders/list.html:40
+msgid "Téléphone"
+msgstr "الهاتف"
+
+#: templates/dashboard/orders/detail.html:25
+msgid "Adresse"
+msgstr "العنوان"
+
+#: templates/dashboard/orders/detail.html:28
+msgid "N° de suivi"
+msgstr "رقم التتبع"
+
+#: templates/dashboard/orders/detail.html:31
+msgid "Réglé"
+msgstr "مسوّى"
+
+#: templates/dashboard/orders/detail.html:31
+msgid "Pas encore réglé par le livreur"
+msgstr "لم تسوّه شركة التوصيل بعد"
+
+#: templates/dashboard/orders/detail.html:33
+msgid "Reçue le"
+msgstr "تاريخ الاستلام"
+
+#: templates/dashboard/orders/detail.html:34
+msgid "Source"
+msgstr "المصدر"
+
+#: templates/dashboard/orders/detail.html:34
+msgid "Directe"
+msgstr "مباشرة"
+
+#: templates/dashboard/orders/detail.html:35
+#, python-format
+msgid "%(n)s sans réponse"
+msgid_plural "%(n)s sans réponse"
+msgstr[0] "%(n)s دون رد"
+msgstr[1] "مكالمة واحدة دون رد"
+msgstr[2] "مكالمتان دون رد"
+msgstr[3] "%(n)s مكالمات دون رد"
+msgstr[4] "%(n)s مكالمة دون رد"
+msgstr[5] "%(n)s مكالمة دون رد"
+
+#: templates/dashboard/orders/detail.html:40
+msgid "Articles"
+msgstr "المنتجات"
+
+#: templates/dashboard/orders/detail.html:50
+msgid "Remises incluses"
+msgstr "التخفيضات المشمولة"
+
+#: templates/dashboard/orders/detail.html:52
+#: templates/dashboard/orders/slip.html:41
+msgid "À encaisser"
+msgstr "المبلغ المستحق"
+
+#: templates/dashboard/orders/detail.html:57
+msgid "Historique"
+msgstr "السجل"
+
+#: templates/dashboard/orders/detail.html:63
+#: templates/dashboard/stock/movements.html:32
+msgid "Site"
+msgstr "الموقع"
+
+#: templates/dashboard/orders/detail.html:74
+#: templates/orders/confirmation.html:42
+msgid "Appel de confirmation"
+msgstr "مكالمة التأكيد"
+
+#: templates/dashboard/orders/detail.html:77
+msgid "Note (facultatif)"
+msgstr "ملاحظة (اختياري)"
+
+#: templates/dashboard/orders/detail.html:79
+msgid "Pas de réponse"
+msgstr "لا رد"
+
+#: templates/dashboard/orders/detail.html:96
+#, python-format
+msgid ""
+"Astuce : ajoutez vos livreurs dans <a href=\"%(couriers_url)s\">Finances › "
+"Livreurs</a> pour suivre l'argent qu'ils vous doivent."
+msgstr ""
+"نصيحة: أضف شركات التوصيل في <a href=\"%(couriers_url)s\">المالية › شركات "
+"التوصيل</a> لمتابعة الأموال المستحقة لك."
+
+#: templates/dashboard/orders/detail.html:98
+msgid "N° de suivi du livreur"
+msgstr "رقم التتبع لدى شركة التوصيل"
+
+#: templates/dashboard/orders/detail.html:99
+msgid "Remise au livreur"
+msgstr "سُلّم لشركة التوصيل"
+
+#: templates/dashboard/orders/detail.html:112
+msgid "Colis retourné ou refusé"
+msgstr "طرد مرتجع أو مرفوض"
+
+#: templates/dashboard/orders/detail.html:113
+msgid "Produits intacts : remettre en stock"
+msgstr "منتجات سليمة: إعادتها إلى المخزون"
+
+#: templates/dashboard/orders/detail.html:114
+msgid "Produits abîmés : ne pas remettre en stock"
+msgstr "منتجات تالفة: عدم إعادتها إلى المخزون"
+
+#: templates/dashboard/orders/detail.html:116
+#: templates/dashboard/stock/movements.html:21
+msgid "Note"
+msgstr "ملاحظة"
+
+#: templates/dashboard/orders/detail.html:117
+msgid "Marquer retournée"
+msgstr "تعليمها كمرتجعة"
+
+#: templates/dashboard/orders/detail.html:124
+msgid "Annuler"
+msgstr "إلغاء"
+
+#: templates/dashboard/orders/detail.html:127
+msgid "Motif (obligatoire)"
+msgstr "السبب (إلزامي)"
+
+#: templates/dashboard/orders/detail.html:128
+msgid "Annuler et libérer le stock"
+msgstr "إلغاء وتحرير المخزون"
+
+#: templates/dashboard/orders/detail.html:134
+#: templates/dashboard/orders/detail.html:137
+msgid "Note interne"
+msgstr "ملاحظة داخلية"
+
+#: templates/dashboard/orders/detail.html:139
+msgid "Enregistrer la note"
+msgstr "حفظ الملاحظة"
+
+#: templates/dashboard/orders/list.html:11
+msgid "Inclure nom, téléphone, adresse"
+msgstr "تضمين الاسم والهاتف والعنوان"
+
+#: templates/dashboard/orders/list.html:12
+msgid "Exporter (CSV)"
+msgstr "تصدير (CSV)"
+
+#: templates/dashboard/orders/list.html:19
+msgid "Réf., nom ou téléphone"
+msgstr "المرجع أو الاسم أو الهاتف"
+
+#: templates/dashboard/orders/list.html:54
+msgid "Aucune commande."
+msgstr "لا توجد طلبات."
+
+#: templates/dashboard/orders/slip.html:7
+msgid "Bon"
+msgstr "وصل"
+
+#: templates/dashboard/orders/slip.html:16
+msgid "Imprimer"
+msgstr "طباعة"
+
+#: templates/dashboard/orders/slip.html:31
+msgid "Destinataire"
+msgstr "المرسَل إليه"
+
+#: templates/dashboard/orders/slip.html:40
+msgid "Suivi"
+msgstr "التتبع"
+
+#: templates/dashboard/orders/slip.html:46
+msgid "Article"
+msgstr "المنتج"
+
+#: templates/dashboard/orders/slip.html:46
+msgid "Qté"
+msgstr "الكمية"
+
+#: templates/dashboard/settings/account.html:10
+msgid "Changer le mot de passe"
+msgstr "تغيير كلمة السر"
+
+#: templates/dashboard/settings/account.html:12
+msgid "Changer"
+msgstr "تغيير"
+
+#: templates/dashboard/settings/account.html:16
+#, python-format
+msgid "Il vous reste <strong>%(n)s</strong> code de secours."
+msgid_plural "Il vous reste <strong>%(n)s</strong> codes de secours."
+msgstr[0] "لم يبق لديك أي رمز احتياطي."
+msgstr[1] "بقي لديك رمز احتياطي <strong>واحد</strong>."
+msgstr[2] "بقي لديك <strong>رمزان</strong> احتياطيان."
+msgstr[3] "بقي لديك <strong>%(n)s</strong> رموز احتياطية."
+msgstr[4] "بقي لديك <strong>%(n)s</strong> رمزًا احتياطيًا."
+msgstr[5] "بقي لديك <strong>%(n)s</strong> رمز احتياطي."
+
+#: templates/dashboard/settings/account.html:19
+msgid "Générer de nouveaux codes"
+msgstr "إنشاء رموز جديدة"
+
+#: templates/dashboard/settings/account.html:21
+msgid "Les anciens codes ne fonctionneront plus."
+msgstr "لن تعمل الرموز القديمة بعد الآن."
+
+#: templates/dashboard/settings/audit.html:6
+msgid "Journal d'audit"
+msgstr "سجل التدقيق"
+
+#: templates/dashboard/settings/audit.html:7
+msgid ""
+"Connexions, modifications et exports. Les entrées ne peuvent pas être "
+"modifiées."
+msgstr "عمليات الدخول والتعديلات والتصدير. لا يمكن تعديل المدخلات."
+
+#: templates/dashboard/settings/audit.html:10
+msgid "Action, utilisateur ou objet"
+msgstr "الإجراء أو المستخدم أو العنصر"
+
+#: templates/dashboard/settings/audit.html:15
+#: templates/dashboard/settings/team.html:12
+msgid "Utilisateur"
+msgstr "المستخدم"
+
+#: templates/dashboard/settings/audit.html:15
+#: templates/dashboard/stock/list.html:41
+msgid "Action"
+msgstr "الإجراء"
+
+#: templates/dashboard/settings/audit.html:15
+msgid "Objet"
+msgstr "العنصر"
+
+#: templates/dashboard/settings/audit.html:15
+msgid "Détails"
+msgstr "التفاصيل"
+
+#: templates/dashboard/settings/audit.html:27
+msgid "Aucune entrée."
+msgstr "لا توجد مدخلات."
+
+#: templates/dashboard/settings/delivery_fees.html:7
+msgid "Tarifs de livraison"
+msgstr "أسعار التوصيل"
+
+#: templates/dashboard/settings/delivery_fees.html:8
+msgid ""
+"Cochez « Livrable » et indiquez au moins un tarif pour qu'une wilaya "
+"apparaisse au moment de la commande. Laissez un tarif vide si ce mode n'est "
+"pas proposé."
+msgstr ""
+"فعّل «متاح للتوصيل» وحدّد سعرًا واحدًا على الأقل لتظهر الولاية عند الطلب. "
+"اترك السعر فارغًا إن لم تكن طريقة التوصيل متاحة."
+
+#: templates/dashboard/settings/delivery_fees.html:15
+#: templates/dashboard/settings/delivery_fees.html:21
+msgid "Livrable"
+msgstr "متاح للتوصيل"
+
+#: templates/dashboard/settings/delivery_fees.html:15
+msgid "À domicile (DA)"
+msgstr "إلى المنزل (د.ج)"
+
+#: templates/dashboard/settings/delivery_fees.html:15
+msgid "Point relais (DA)"
+msgstr "نقطة الاستلام (د.ج)"
+
+#: templates/dashboard/settings/delivery_fees.html:15
+msgid "Délai (jours)"
+msgstr "المدة (أيام)"
+
+#: templates/dashboard/settings/delivery_fees.html:24
+msgid "Délai"
+msgstr "المدة"
+
+#: templates/dashboard/settings/delivery_fees.html:30
+msgid "Enregistrer les tarifs"
+msgstr "حفظ الأسعار"
+
+#: templates/dashboard/settings/team.html:8
+#: templates/dashboard/settings/team_form.html:3
+#: templates/dashboard/settings/team_form.html:7
+msgid "Nouveau gérant"
+msgstr "مسيّر جديد"
+
+#: templates/dashboard/settings/team.html:12
+msgid "Rôle"
+msgstr "الدور"
+
+#: templates/dashboard/settings/team.html:12
+msgid "Dernière connexion"
+msgstr "آخر دخول"
+
+#: templates/dashboard/settings/team.html:18
+msgid "Aucun accès"
+msgstr "دون صلاحية"
+
+#: templates/dashboard/settings/team.html:19
+msgid "Activée"
+msgstr "مفعّلة"
+
+#: templates/dashboard/settings/team.html:19
+msgid "À configurer"
+msgstr "للإعداد"
+
+#: templates/dashboard/settings/team.html:20
+msgid "Jamais"
+msgstr "أبدًا"
+
+#: templates/dashboard/settings/team.html:21
+msgid "Désactivé"
+msgstr "معطّل"
+
+#: templates/dashboard/settings/team.html:28
+msgid "Rôles"
+msgstr "الأدوار"
+
+#: templates/dashboard/settings/team_form.html:14
+msgid ""
+"Communiquez le mot de passe de vive voix. À sa première connexion, la "
+"personne devra activer la double authentification sur son téléphone."
+msgstr ""
+"أبلغ كلمة السر شفهيًا. عند أول تسجيل دخول، سيتعين على الشخص تفعيل المصادقة "
+"الثنائية على هاتفه."
+
+#: templates/dashboard/settings/team_form.html:18
+msgid "Double authentification"
+msgstr "المصادقة الثنائية"
+
+#: templates/dashboard/settings/team_form.html:19
+msgid "Activée."
+msgstr "مفعّلة."
+
+#: templates/dashboard/settings/team_form.html:19
+msgid "Pas encore configurée."
+msgstr "لم تُعدّ بعد."
+
+#: templates/dashboard/settings/team_form.html:22
+msgid "Réinitialiser (téléphone perdu)"
+msgstr "إعادة الضبط (هاتف ضائع)"
+
+#: templates/dashboard/settings/team_form.html:24
+msgid "La personne devra scanner un nouveau code QR à sa prochaine connexion."
+msgstr "سيتعين على الشخص مسح رمز QR جديد عند تسجيل الدخول القادم."
+
+#: templates/dashboard/stock/adjust.html:3
+msgid "Ajuster le stock"
+msgstr "تعديل المخزون"
+
+#: templates/dashboard/stock/adjust.html:7
+msgid "Réception ou ajustement"
+msgstr "استلام أو تعديل"
+
+#: templates/dashboard/stock/adjust.html:12
+msgid "Enregistrer le mouvement"
+msgstr "حفظ الحركة"
+
+#: templates/dashboard/stock/adjust.html:13
+msgid ""
+"Chaque mouvement est conservé dans l'historique avec votre nom et ne peut "
+"pas être modifié. Le stock réservé par des commandes en cours ne peut pas "
+"être retiré."
+msgstr ""
+"تُحفظ كل حركة في السجل باسمك ولا يمكن تعديلها. لا يمكن سحب المخزون المحجوز "
+"لطلبات قيد المعالجة."
+
+#: templates/dashboard/stock/list.html:9
+msgid "Mouvements"
+msgstr "الحركات"
+
+#: templates/dashboard/stock/list.html:10
+msgid "Réception / ajustement"
+msgstr "استلام / تعديل"
+
+#: templates/dashboard/stock/list.html:15
+msgid "Références actives"
+msgstr "المراجع النشطة"
+
+#: templates/dashboard/stock/list.html:16
+#: templates/dashboard/stock/list.html:51
+msgid "Stock bas"
+msgstr "مخزون منخفض"
+
+#: templates/dashboard/stock/list.html:17
+#: templates/dashboard/stock/list.html:28
+msgid "Ruptures"
+msgstr "حالات النفاد"
+
+#: templates/dashboard/stock/list.html:19
+msgid "Valeur du stock (coût)"
+msgstr "قيمة المخزون (التكلفة)"
+
+#: templates/dashboard/stock/list.html:19
+#, python-format
+msgid "%(n)s référence sans coût"
+msgid_plural "%(n)s références sans coût"
+msgstr[0] "%(n)s مرجع دون تكلفة"
+msgstr[1] "مرجع واحد دون تكلفة"
+msgstr[2] "مرجعان دون تكلفة"
+msgstr[3] "%(n)s مراجع دون تكلفة"
+msgstr[4] "%(n)s مرجعًا دون تكلفة"
+msgstr[5] "%(n)s مرجع دون تكلفة"
+
+#: templates/dashboard/stock/list.html:21
+msgid "Valeur au prix de vente"
+msgstr "القيمة بسعر البيع"
+
+#: templates/dashboard/stock/list.html:25
+msgid "Filtre"
+msgstr "التصفية"
+
+#: templates/dashboard/stock/list.html:27
+msgid "Stock bas et ruptures"
+msgstr "مخزون منخفض ونفاد"
+
+#: templates/dashboard/stock/list.html:29
+msgid "Variantes désactivées"
+msgstr "الأنواع المعطلة"
+
+#: templates/dashboard/stock/list.html:34
+msgid "SKU ou produit"
+msgstr "SKU أو منتج"
+
+#: templates/dashboard/stock/list.html:41
+msgid "Produit / variante"
+msgstr "المنتج / النوع"
+
+#: templates/dashboard/stock/list.html:41
+msgid "Réservé"
+msgstr "محجوز"
+
+#: templates/dashboard/stock/list.html:41
+msgid "Seuil"
+msgstr "الحد"
+
+#: templates/dashboard/stock/list.html:41
+msgid "Coût unit."
+msgstr "تكلفة الوحدة"
+
+#: templates/dashboard/stock/list.html:53
+msgid "Ajuster"
+msgstr "تعديل"
+
+#: templates/dashboard/stock/list.html:56
+msgid "Rien à afficher."
+msgstr "لا شيء للعرض."
+
+#: templates/dashboard/stock/movements.html:3
+#: templates/dashboard/stock/movements.html:7
+msgid "Mouvements de stock"
+msgstr "حركات المخزون"
+
+#: templates/dashboard/stock/movements.html:10
+msgid "SKU, produit ou réf. commande"
+msgstr "SKU أو منتج أو مرجع طلب"
+
+#: templates/dashboard/stock/movements.html:11
+#: templates/dashboard/stock/movements.html:21
+msgid "Motif"
+msgstr "السبب"
+
+#: templates/dashboard/stock/movements.html:21
+msgid "Δ stock"
+msgstr "Δ المخزون"
+
+#: templates/dashboard/stock/movements.html:21
+msgid "Après"
+msgstr "بعد"
+
+#: templates/dashboard/stock/movements.html:36
+msgid "Aucun mouvement."
+msgstr "لا توجد حركات."
+
+#: templates/orders/_delivery.html:8
+msgid "Choisissez votre commune"
+msgstr "اختر بلديتك"
+
+#: templates/orders/_delivery.html:36 templates/orders/confirmation.html:37
 msgid "À payer à la livraison"
 msgstr "المبلغ المستحق عند الاستلام"
 
-#: templates/orders/_delivery.html
+#: templates/orders/_delivery.html:40
 msgid "Choisissez votre wilaya pour voir les frais de livraison."
 msgstr "اختر ولايتك لعرض رسوم التوصيل."
 
-#: templates/orders/confirmation.html
-msgid "Commande reçue"
-msgstr "تم استلام الطلب"
+#: templates/orders/checkout.html:4 templates/orders/checkout.html:9
+msgid "Finaliser la commande"
+msgstr "إتمام الطلب"
 
-#: templates/orders/confirmation.html
+#: templates/orders/checkout.html:23
+msgid "Vos coordonnées"
+msgstr "معلوماتك"
+
+#: templates/orders/checkout.html:24
+msgid "Ex. Amina Benali"
+msgstr "مثال: أمينة بن علي"
+
+#: templates/orders/checkout.html:25
+msgid "Nous vous appelons sur ce numéro pour confirmer la commande."
+msgstr "سنتصل بك على هذا الرقم لتأكيد الطلب."
+
+#: templates/orders/checkout.html:34
+msgid "Choisissez votre wilaya"
+msgstr "اختر ولايتك"
+
+#: templates/orders/checkout.html:40
+msgid "La livraison n'est pas encore ouverte. Revenez bientôt."
+msgstr "التوصيل غير متاح بعد. عد قريبًا."
+
+#: templates/orders/checkout.html:51
+msgid "Rue, cité, bâtiment, repère…"
+msgstr "الشارع، الحي، العمارة، علامة مميزة…"
+
+#: templates/orders/checkout.html:56
+msgid "Ex. appeler après 17 h"
+msgstr "مثال: الاتصال بعد الساعة 17"
+
+#: templates/orders/checkout.html:64
+msgid "Confirmer la commande"
+msgstr "تأكيد الطلب"
+
+#: templates/orders/checkout.html:65
+msgid "Vos coordonnées servent uniquement à traiter et livrer votre commande."
+msgstr "تُستخدم معلوماتك فقط لمعالجة طلبك وتوصيله."
+
+#: templates/orders/checkout.html:78
+msgid "Modifier le panier"
+msgstr "تعديل السلة"
+
+#: templates/orders/confirmation.html:14
 msgid "Commande annulée"
 msgstr "الطلب ملغى"
 
-#: templates/orders/confirmation.html
+#: templates/orders/confirmation.html:16
 msgid "Commande reçue, merci !"
 msgstr "تم استلام طلبك، شكرًا!"
 
-#: templates/orders/confirmation.html
+#: templates/orders/confirmation.html:18
 #, python-format
 msgid ""
 "Nous vous appellerons au <strong dir=\"ltr\">%(phone)s</strong> pour "
@@ -564,46 +3228,30 @@ msgstr ""
 "سنتصل بك على الرقم <strong dir=\"ltr\">%(phone)s</strong> لتأكيد طلبك قبل "
 "الإرسال."
 
-#: templates/orders/confirmation.html
+#: templates/orders/confirmation.html:22
 msgid "Numéro de commande"
 msgstr "رقم الطلب"
 
-#: templates/orders/confirmation.html
-msgid "Statut"
-msgstr "الحالة"
-
-#: templates/orders/confirmation.html
+#: templates/orders/confirmation.html:29
 msgid "Récapitulatif"
 msgstr "ملخص الطلب"
 
-#: templates/orders/confirmation.html
-msgid "Appel de confirmation"
-msgstr "مكالمة التأكيد"
-
-#: templates/orders/confirmation.html
+#: templates/orders/confirmation.html:42
 msgid "gardez votre téléphone à portée."
 msgstr "أبقِ هاتفك قريبًا منك."
 
-#: templates/orders/confirmation.html
-msgid "Expédition"
-msgstr "الإرسال"
-
-#: templates/orders/confirmation.html
+#: templates/orders/confirmation.html:43
 msgid "le colis est remis au livreur."
 msgstr "يُسلَّم الطرد لعامل التوصيل."
 
-#: templates/orders/confirmation.html
-msgid "Réception"
-msgstr "الاستلام"
-
-#: templates/orders/confirmation.html
+#: templates/orders/confirmation.html:44
 msgid "vous payez le livreur en espèces."
 msgstr "تدفع لعامل التوصيل نقدًا."
 
-#: templates/orders/confirmation.html
+#: templates/orders/confirmation.html:47
 msgid "Cette page reste accessible pendant 7 jours via son lien."
 msgstr "تبقى هذه الصفحة متاحة لمدة 7 أيام عبر رابطها."
 
-#: templates/orders/confirmation.html
+#: templates/orders/confirmation.html:48
 msgid "Continuer mes achats"
 msgstr "مواصلة التسوق"

@@ -1,0 +1,55 @@
+{% extends "pages/_layout.html" %}
+{% block title %}Politique de confidentialité — {{ shop.name }}{% endblock %}
+{% block page %}
+<h1>Politique de confidentialité</h1>
+<p>Cette page explique quelles données nous utilisons quand vous visitez la boutique et quand vous passez commande, pourquoi, combien de temps nous les gardons et comment exercer vos droits, conformément à la loi n° 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel.</p>
+
+<h2>Responsable du traitement</h2>
+<p>{{ shop.legal_name }}, {{ shop.address }}. Contact : <a href="mailto:{{ shop.email }}">{{ shop.email }}</a> · <span dir="ltr">{{ shop.phone }}</span>.</p>
+
+<h2>Données collectées lors d'une commande</h2>
+<ul>
+  <li>Nom et prénom, numéro de téléphone ;</li>
+  <li>wilaya, commune et adresse de livraison, mode de livraison, éventuelle remarque ;</li>
+  <li>contenu et montant de la commande.</li>
+</ul>
+<p>Vous n'avez pas besoin de créer de compte. Nous ne demandons ni e-mail, ni date de naissance, ni coordonnées bancaires : le paiement se fait en espèces à la livraison.</p>
+
+<h2>Pourquoi nous les utilisons</h2>
+<ul>
+  <li>Vous appeler pour confirmer la commande, préparer le colis et le faire livrer ;</li>
+  <li>répondre à vos questions et traiter un éventuel retour ;</li>
+  <li>tenir notre comptabilité et respecter nos obligations légales ;</li>
+  <li>protéger le site contre les fausses commandes (voir plus bas).</li>
+</ul>
+<p>Nous n'utilisons pas vos coordonnées pour de la publicité et nous ne les vendons à personne.</p>
+
+<h2>Qui y a accès</h2>
+<ul>
+  <li>Les personnes de la boutique qui traitent les commandes, avec un accès protégé par mot de passe et double authentification ;</li>
+  <li>la société de livraison qui transporte votre colis : elle reçoit uniquement votre nom, votre téléphone, votre adresse et le montant à encaisser.</li>
+</ul>
+
+<h2>Navigation sur le site</h2>
+<p>Le site utilise des cookies nécessaires à son fonctionnement (votre panier, la langue choisie et la protection des formulaires) et deux cookies de mesure d'audience, déposés par le site lui-même :</p>
+<ul>
+  <li><code>_v</code> : un identifiant aléatoire de navigateur, conservé 6 mois, pour estimer le nombre de visiteurs ;</li>
+  <li><code>_s</code> : un identifiant aléatoire de visite, valable 30 minutes, avec la source de la visite (par exemple « facebook » ou « direct »).</li>
+</ul>
+<p>Ils servent uniquement à des statistiques anonymes : pages et produits consultés, recherches, ajouts au panier, type d'appareil et de navigateur, et nombre de commandes. Ils ne sont jamais reliés à votre nom, à votre téléphone ni à votre commande, aucune adresse IP n'est enregistrée et aucune donnée n'est transmise à un tiers. Les données détaillées sont supprimées après {{ retention.analytics }} jours ; seuls des totaux journaliers sont conservés.</p>
+<p>Si votre navigateur envoie le signal « Global Privacy Control » ou « Do Not Track », ces deux cookies ne sont pas déposés. Nous n'utilisons ni cookie publicitaire, ni service de mesure d'audience tiers.</p>
+<p>Pour limiter les commandes frauduleuses, nous conservons une empreinte chiffrée de l'adresse IP utilisée pour commander (pas l'adresse elle-même) pendant {{ retention.ip }} jours. Si vous arrivez depuis une campagne (par exemple une publicité Facebook), nous retenons le nom de la campagne avec votre commande, sans aucune autre information sur vous.</p>
+
+<h2>Durée de conservation</h2>
+<ul>
+  <li>Commande annulée ou non confirmée : vos coordonnées sont effacées après {{ retention.cancelled }} jours ;</li>
+  <li>commande livrée ou retournée : vos coordonnées sont effacées après {{ retention.completed_months }} mois ; seuls les montants et les articles sont gardés pour la comptabilité ;</li>
+  <li>la page de confirmation de votre commande n'est accessible que pendant {{ link_days }} jours.</li>
+</ul>
+
+<h2>Sécurité</h2>
+<p>Le site est accessible uniquement en connexion chiffrée (HTTPS). L'accès à l'espace de gestion est limité et journalisé. Les sauvegardes sont chiffrées.</p>
+
+<h2>Vos droits</h2>
+<p>Vous pouvez demander à consulter, corriger ou effacer vos données, ou vous opposer à leur utilisation, en nous contactant à <a href="mailto:{{ shop.email }}">{{ shop.email }}</a> ou au <span dir="ltr">{{ shop.phone }}</span>. Nous pourrons vous demander de confirmer votre identité, par exemple en vous rappelant au numéro utilisé pour la commande. Vous pouvez aussi vous adresser à l'Autorité nationale de protection des données à caractère personnel (ANPDP).</p>
+{% endblock %}

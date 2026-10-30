@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{% translate "Boutique" %}{% endblock %}</title>
+  <title>{% block title %}{{ shop.name }}{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}{% translate "Commandez en ligne, payez à la livraison." %}{% endblock %}">
   <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "allowScriptTags": false}'>
   <link rel="stylesheet" href="{% static 'dist/app.css' %}">
@@ -32,7 +32,7 @@
 
   <header class="border-b border-line bg-white">
     <div class="container-page flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
-      <a href="{% url 'home' %}" class="text-[28px] font-extrabold tracking-tight text-ink no-underline">souk<span class="text-brand">.</span></a>
+      <a href="{% url 'home' %}" class="text-[28px] font-extrabold tracking-tight text-ink no-underline">{{ shop.name }}</a>
       <form role="search" action="{% url 'catalog:list' %}" method="get" class="order-last flex min-w-0 basis-full items-center rounded-[10px] border border-line bg-[#f1f4f2] ps-3.5 focus-within:border-brand sm:order-none sm:basis-auto sm:flex-1">
         <label for="recherche" class="sr-only">{% translate "Rechercher" %}</label>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56615b" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -72,8 +72,8 @@
   <footer class="mt-16 bg-ink text-[#d5ddd8]">
     <div class="container-page flex flex-wrap justify-between gap-10 py-11">
       <div class="flex min-w-[260px] flex-1 flex-col gap-2.5">
-        <span class="text-2xl font-extrabold text-white">souk.</span>
-        <p class="m-0 max-w-xs text-sm leading-relaxed">[ADRESSE DU MAGASIN] · [TÉLÉPHONE] · [HORAIRES]</p>
+        <span class="text-2xl font-extrabold text-white">{{ shop.name }}</span>
+        <p class="m-0 max-w-xs text-sm leading-relaxed">{{ shop.address }}<br><a href="tel:{{ shop.phone }}" dir="ltr" class="text-[#d5ddd8]">{{ shop.phone }}</a> · {{ shop.hours }}</p>
       </div>
       <div class="flex min-w-[240px] flex-1 flex-col gap-2.5 text-sm leading-relaxed">
         <span class="font-bold text-white">{% translate "Comment ça marche" %}</span>
@@ -81,6 +81,13 @@
         <span>{% translate "2. Nous vous appelons pour confirmer." %}</span>
         <span>{% translate "3. Vous payez le livreur à la réception." %}</span>
       </div>
+      <nav aria-label="{% translate 'Informations' %}" class="flex min-w-[200px] flex-1 flex-col gap-2.5 text-sm">
+        <span class="font-bold text-white">{% translate "Informations" %}</span>
+        <a href="{% url 'page' 'livraison-et-retours' %}" class="text-[#d5ddd8] no-underline hover:text-white">{% translate "Livraison et retours" %}</a>
+        <a href="{% url 'page' 'conditions-de-vente' %}" class="text-[#d5ddd8] no-underline hover:text-white">{% translate "Conditions de vente" %}</a>
+        <a href="{% url 'page' 'confidentialite' %}" class="text-[#d5ddd8] no-underline hover:text-white">{% translate "Politique de confidentialité" %}</a>
+        <a href="{% url 'page' 'mentions-legales' %}" class="text-[#d5ddd8] no-underline hover:text-white">{% translate "Mentions légales" %}</a>
+      </nav>
     </div>
   </footer>
 </body>

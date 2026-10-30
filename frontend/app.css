@@ -129,3 +129,15 @@
 @utility container-page {
   @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6;
 }
+
+/* Long-form text pages (legal, delivery). */
+@layer components {
+  .prose-page h1 { @apply mb-2 text-[28px] font-extrabold tracking-tight; }
+  .prose-page h2 { @apply mt-8 mb-2 text-lg font-bold; }
+  .prose-page p, .prose-page li { @apply text-[15px] leading-relaxed text-ink-soft; }
+  .prose-page p + p { @apply mt-3; }
+  .prose-page ul { @apply mt-2 flex list-disc flex-col gap-1.5 ps-6; }
+  .prose-page dl { @apply mt-2 grid grid-cols-[180px_1fr] gap-x-4 gap-y-1.5 text-[15px]; }
+  .prose-page dt { @apply text-muted; }
+  .prose-page dd { @apply font-semibold; }
+}

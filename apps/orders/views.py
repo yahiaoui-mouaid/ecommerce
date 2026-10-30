@@ -9,6 +9,8 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods
 
+from apps.analytics import tracking
+from apps.analytics.models import AnalyticsEvent
 from apps.cart.cart import Cart
 from apps.core.request_info import SESSION_ATTRIBUTION, ip_hash
 from apps.inventory.services import InsufficientStock
@@ -82,6 +84,13 @@ def checkout(request):
                 return redirect("cart:detail")
             else:
                 url = order.confirmation_url(token)
+                # Anonymous: the event carries the amount, never the order or the customer.
+                tracking.record(
+                    request,
+                    AnalyticsEvent.Type.ORDER_SUBMITTED,
+                    value=order.total,
+                    quantity=sum(qty for _, qty in cart.as_order_lines()),
+                )
                 cart.clear()
                 request.session[LAST_ORDER_KEY] = {"url": url, "at": timezone.now().timestamp()}
                 return redirect(url)
@@ -90,6 +99,7 @@ def checkout(request):
         form.data["started"] = new_started_token()
     else:
         form = CheckoutForm(initial={"started": new_started_token()})
+        tracking.record(request, AnalyticsEvent.Type.CHECKOUT_START, value=subtotal)
 
     return render(
         request,

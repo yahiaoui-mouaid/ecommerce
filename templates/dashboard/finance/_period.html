@@ -1,0 +1,13 @@
+{% load i18n %}
+<div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+  <nav aria-label="{% translate 'Période' %}" class="flex flex-wrap gap-1.5">
+    {% for key, preset in presets.items %}
+      <a href="?periode={{ key }}" class="chip{% if period_key == key %} chip-active{% endif %}">{{ preset.0 }}</a>
+    {% endfor %}
+  </nav>
+  <form method="get" class="flex flex-wrap items-end gap-2">
+    <label class="label-sm">{% translate "Du" %}<input type="date" name="du" required class="field h-10" value="{{ request.GET.du }}"></label>
+    <label class="label-sm">{% translate "Au" %}<input type="date" name="au" required class="field h-10" value="{{ request.GET.au }}"></label>
+    <button class="btn-dark min-h-10">{% translate "Afficher" %}</button>
+  </form>
+</div>

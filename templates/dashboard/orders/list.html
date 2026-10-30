@@ -1,35 +1,35 @@
 {% extends "dashboard/base.html" %}
-{% load money dashboard %}
-{% block title %}Commandes{% endblock %}
+{% load money dashboard i18n %}
+{% block title %}{% translate "Commandes" %}{% endblock %}
 
 {% block content %}
 <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
-  <h1 class="text-[28px] font-extrabold tracking-tight">Commandes</h1>
+  <h1 class="text-[28px] font-extrabold tracking-tight">{% translate "Commandes" %}</h1>
   {% if perms.orders.export_order %}
   <form method="get" action="{% url 'dashboard:order_export' %}" class="flex flex-wrap items-center gap-3">
     {% for key, value in request.GET.items %}{% if key != "page" and key != "contact" %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}{% endfor %}
-    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="contact" value="oui" class="size-4 accent-brand"> Inclure nom, téléphone, adresse</label>
-    <button type="submit" class="btn-outline">Exporter (CSV)</button>
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="contact" value="oui" class="size-4 accent-brand"> {% translate "Inclure nom, téléphone, adresse" %}</label>
+    <button type="submit" class="btn-outline">{% translate "Exporter (CSV)" %}</button>
   </form>
   {% endif %}
 </div>
 
 <form method="get" class="card mb-4 flex flex-wrap items-end gap-3 p-3.5">
   {% if status %}<input type="hidden" name="statut" value="{{ status }}">{% endif %}
-  <label class="label-sm flex-[2_1_220px]">Recherche<input type="search" name="q" value="{{ form.q.value|default:'' }}" placeholder="Réf., nom ou téléphone" class="field h-10"></label>
-  <label class="label-sm flex-[1_1_160px]">Wilaya
-    <select name="wilaya" class="field h-10"><option value="">Toutes</option>
+  <label class="label-sm flex-[2_1_220px]">{% translate "Recherche" %}<input type="search" name="q" value="{{ form.q.value|default:'' }}" placeholder="{% translate 'Réf., nom ou téléphone' %}" class="field h-10"></label>
+  <label class="label-sm flex-[1_1_160px]">{% translate "Wilaya" %}
+    <select name="wilaya" class="field h-10"><option value="">{% translate "Toutes" %}</option>
       {% for w in wilayas %}<option value="{{ w.pk }}" {% if form.wilaya.value|stringformat:"s" == w.pk|stringformat:"s" %}selected{% endif %}>{{ w }}</option>{% endfor %}
     </select>
   </label>
-  <label class="label-sm flex-[1_1_140px]">Du<input type="date" name="du" value="{{ form.du.value|default:'' }}" class="field h-10"></label>
-  <label class="label-sm flex-[1_1_140px]">Au<input type="date" name="au" value="{{ form.au.value|default:'' }}" class="field h-10"></label>
-  <label class="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" name="a_verifier" value="on" {% if form.a_verifier.value %}checked{% endif %} class="size-4 accent-brand"> À vérifier</label>
-  <button type="submit" class="btn-dark min-h-10">Filtrer</button>
+  <label class="label-sm flex-[1_1_140px]">{% translate "Du" %}<input type="date" name="du" value="{{ form.du.value|default:'' }}" class="field h-10"></label>
+  <label class="label-sm flex-[1_1_140px]">{% translate "Au" %}<input type="date" name="au" value="{{ form.au.value|default:'' }}" class="field h-10"></label>
+  <label class="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" name="a_verifier" value="on" {% if form.a_verifier.value %}checked{% endif %} class="size-4 accent-brand"> {% translate "À vérifier" %}</label>
+  <button type="submit" class="btn-dark min-h-10">{% translate "Filtrer" %}</button>
 </form>
 
-<nav aria-label="Statut" class="mb-4 flex flex-wrap gap-1.5">
-  <a href="?{% for key, value in request.GET.items %}{% if key != 'statut' and key != 'page' %}{{ key }}={{ value|urlencode }}&amp;{% endif %}{% endfor %}" class="chip{% if not status %} chip-active{% endif %}">Toutes <span class="ms-1.5 opacity-75">{{ all_count }}</span></a>
+<nav aria-label="{% translate 'Statut' %}" class="mb-4 flex flex-wrap gap-1.5">
+  <a href="?{% for key, value in request.GET.items %}{% if key != 'statut' and key != 'page' %}{{ key }}={{ value|urlencode }}&amp;{% endif %}{% endfor %}" class="chip{% if not status %} chip-active{% endif %}">{% translate "Toutes" %} <span class="ms-1.5 opacity-75">{{ all_count }}</span></a>
   {% for tab in tabs %}
     <a href="?{% for key, value in request.GET.items %}{% if key != 'statut' and key != 'page' %}{{ key }}={{ value|urlencode }}&amp;{% endif %}{% endfor %}statut={{ tab.value }}" class="chip{% if status == tab.value %} chip-active{% endif %}">{{ tab.label }} <span class="ms-1.5 opacity-75">{{ tab.count }}</span></a>
   {% endfor %}
@@ -37,13 +37,13 @@
 
 <section class="card overflow-x-auto">
   <table class="w-full text-sm tabular-nums">
-    <thead><tr><th class="cell-head">Réf.</th><th class="cell-head">Reçue</th><th class="cell-head">Client</th><th class="cell-head">Téléphone</th><th class="cell-head">Wilaya</th><th class="cell-head text-end">Total</th><th class="cell-head">Statut</th><th class="cell-head">Appels</th></tr></thead>
+    <thead><tr><th class="cell-head">{% translate "Réf." %}</th><th class="cell-head">{% translate "Reçue" %}</th><th class="cell-head">{% translate "Client" %}</th><th class="cell-head">{% translate "Téléphone" %}</th><th class="cell-head">{% translate "Wilaya" %}</th><th class="cell-head text-end">{% translate "Total" %}</th><th class="cell-head">{% translate "Statut" %}</th><th class="cell-head">{% translate "Appels" %}</th></tr></thead>
     <tbody>
       {% for o in page_obj.object_list %}
         <tr class="hover:bg-[#f1f6f3]">
-          <td class="cell font-bold"><a href="{% url 'dashboard:order_detail' o.public_ref %}">{{ o.public_ref }}</a>{% if o.is_flagged %} <span class="badge bg-warn-soft text-warn" title="{{ o.flag_reason }}">à vérifier</span>{% endif %}</td>
+          <td class="cell font-bold"><a href="{% url 'dashboard:order_detail' o.public_ref %}" dir="ltr">{{ o.public_ref }}</a>{% if o.is_flagged %} <span class="badge bg-warn-soft text-warn" title="{{ o.flag_reason|role_label }}">{% translate "à vérifier" %}</span>{% endif %}</td>
           <td class="cell text-muted">{{ o.created_at|date:"d/m H:i" }}</td>
-          <td class="cell">{{ o.customer_name }}</td>
+          <td class="cell">{{ o.customer_name|role_label }}</td>
           <td class="cell text-muted" dir="ltr">{{ o.masked_phone }}</td>
           <td class="cell">{{ o.wilaya }}</td>
           <td class="cell text-end font-semibold">{{ o.total|dzd }}</td>
@@ -51,17 +51,11 @@
           <td class="cell">{{ o.call_attempts }}</td>
         </tr>
       {% empty %}
-        <tr><td colspan="8" class="px-3 py-10 text-center text-muted">Aucune commande.</td></tr>
+        <tr><td colspan="8" class="px-3 py-10 text-center text-muted">{% translate "Aucune commande." %}</td></tr>
       {% endfor %}
     </tbody>
   </table>
 </section>
 
-{% if page_obj.has_other_pages %}
-<nav aria-label="Pagination" class="mt-5 flex justify-center gap-2">
-  {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}" class="btn-outline">Précédent</a>{% endif %}
-  <span class="btn pointer-events-none text-muted">Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
-  {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}" class="btn-outline">Suivant</a>{% endif %}
-</nav>
-{% endif %}
+{% include "dashboard/_pagination.html" %}
 {% endblock %}

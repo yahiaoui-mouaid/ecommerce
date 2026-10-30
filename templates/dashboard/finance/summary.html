@@ -1,0 +1,99 @@
+{% extends "dashboard/base.html" %}
+{% load money i18n %}
+{% block title %}{% translate "Finances" %}{% endblock %}
+
+{% block content %}
+<div class="mb-4 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-[28px] font-extrabold tracking-tight">{% translate "Finances" %}</h1>
+    <p class="mt-1 text-sm text-muted">{{ period_label }} · {% translate "visible uniquement par le propriétaire" %}</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <a href="{% url 'dashboard:couriers' %}" class="btn-outline">{% translate "Livreurs" %}</a>
+    <a href="{% url 'dashboard:expenses' %}" class="btn-outline">{% translate "Dépenses" %}</a>
+    {% if perms.finance.add_couriersettlement %}<a href="{% url 'dashboard:settlement_new' %}" class="btn-primary">{% translate "Enregistrer un versement" %}</a>{% endif %}
+  </div>
+</div>
+{% include "dashboard/finance/_period.html" %}
+
+<section class="mb-2 grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-3">
+  {% for stage in s.stages %}
+    <div class="card flex flex-col gap-1 p-4 {% if stage.key == 'collected' %}border-2 border-brand{% elif stage.key == 'delivered' %}border-2 border-ink{% endif %}">
+      <span class="text-[13px] font-semibold {% if stage.key == 'collected' %}text-brand{% else %}text-muted{% endif %}">{{ stage.label }}</span>
+      <span class="text-2xl font-extrabold tabular-nums">{{ stage.total|dzd }}</span>
+      <span class="text-xs text-muted">{% if stage.key == "collected" %}{% blocktranslate count n=stage.count %}{{ n }} versement{% plural %}{{ n }} versements{% endblocktranslate %}{% else %}{% blocktranslate count n=stage.count %}{{ n }} commande{% plural %}{{ n }} commandes{% endblocktranslate %}{% endif %}{% if stage.key == "delivered" %} · {% translate "chiffre d'affaires réalisé" %}{% endif %}</span>
+    </div>
+  {% endfor %}
+</section>
+<p class="mb-6 text-[13px] text-muted">{% translate "Soumises et confirmées ne sont pas du chiffre d'affaires. « Livrées » est l'argent gagné ; seul « Encaissé » est de l'argent effectivement reçu des livreurs." %}</p>
+
+<div class="mb-6 flex flex-wrap items-start gap-5">
+  <section class="card min-w-0 flex-[1_1_380px] p-5">
+    <h2 class="mb-2 text-[17px] font-bold">{% translate "Bénéfice estimé" %}</h2>
+    <dl class="text-[15px] tabular-nums">
+      <div class="flex justify-between border-b border-placeholder py-2.5"><dt>{% translate "Chiffre d'affaires livré" %}</dt><dd class="font-bold">{{ s.revenue|dzd }}</dd></div>
+      <div class="flex justify-between border-b border-placeholder py-2.5"><dt class="text-muted">− {% translate "Coût des produits vendus" %}</dt><dd>{{ s.cogs|dzd }}</dd></div>
+      <div class="flex justify-between border-b border-placeholder py-2.5"><dt class="text-muted">− {% translate "Frais des livreurs" %}</dt><dd>{{ s.courier_fees|dzd }}</dd></div>
+      <div class="flex justify-between border-b border-placeholder py-2.5"><dt class="text-muted">− {% translate "Frais des colis retournés" %}</dt><dd>{{ s.return_fees|dzd }}</dd></div>
+      <div class="flex justify-between border-b border-placeholder py-2.5"><dt class="text-muted">− {% translate "Autres dépenses" %}</dt><dd>{{ s.expenses|dzd }}</dd></div>
+      <div class="flex justify-between pt-3.5 text-lg font-extrabold"><dt>= {% translate "Bénéfice estimé" %}</dt><dd class="{% if s.profit < 0 %}text-sale{% else %}text-brand{% endif %}">{{ s.profit|dzd }}</dd></div>
+    </dl>
+    {% if not s.is_complete %}
+      <div class="mt-3 flex flex-col gap-1 rounded-lg bg-warn-soft p-3 text-[13px] leading-relaxed text-warn">
+        <strong>{% translate "Estimation incomplète :" %}</strong>
+        {% if s.items_without_cost %}{% url 'dashboard:products' as products_url %}<span>{% blocktranslate trimmed count n=s.items_without_cost %}{{ n }} article livré sans coût d'achat renseigné.{% plural %}{{ n }} articles livrés sans coût d'achat renseigné.{% endblocktranslate %} <a href="{{ products_url }}" class="font-bold text-warn">{% translate "Compléter les coûts" %}</a></span>{% endif %}
+        {% if s.unsettled_delivered %}<span>{% blocktranslate trimmed count n=s.unsettled_delivered %}{{ n }} commande livrée pas encore réglée : les frais du livreur ne sont pas encore connus.{% plural %}{{ n }} commandes livrées pas encore réglées : les frais du livreur ne sont pas encore connus.{% endblocktranslate %}</span>{% endif %}
+      </div>
+    {% endif %}
+    <p class="mt-3 text-sm text-muted">{% translate "Remises accordées (déjà déduites du chiffre d'affaires) :" %} {{ s.discounts|dzd }}</p>
+  </section>
+
+  <section class="card min-w-0 flex-[2_1_480px] p-5">
+    <h2 class="text-[17px] font-bold">{% translate "Argent encore chez les livreurs" %}</h2>
+    <p class="mb-3 text-[13px] text-muted">{% translate "Colis livrés dont l'argent n'a pas encore été versé (à ce jour, toutes périodes)." %}</p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm tabular-nums">
+        <thead><tr><th class="cell-head">{% translate "Livreur" %}</th><th class="cell-head text-end">{% translate "Colis" %}</th><th class="cell-head text-end">{% translate "Montant à recevoir" %}</th><th class="cell-head">{% translate "Dernier versement" %}</th><th class="cell-head"></th></tr></thead>
+        <tbody>
+          {% for row in with_couriers %}
+            <tr>
+              <td class="cell font-semibold">{% if row.courier_id %}{{ row.name }}{% else %}{% translate "Sans livreur indiqué" %}{% endif %}</td>
+              <td class="cell text-end">{{ row.parcels }}</td>
+              <td class="cell text-end font-bold">{{ row.total|dzd }}</td>
+              <td class="cell text-muted">{% if row.last_settlement %}{{ row.last_settlement|date:"d/m/Y" }}{% else %}{% translate "Aucun" %}{% endif %}</td>
+              <td class="cell text-end">{% if row.courier_id and perms.finance.add_couriersettlement %}<a href="{% url 'dashboard:settlement_new' %}?livreur={{ row.courier_id }}" class="text-sm font-semibold">{% translate "Régler" %}</a>{% endif %}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="px-3 py-8 text-center text-muted">{% translate "Rien en attente." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="flex flex-wrap items-start gap-5">
+  <section class="card min-w-0 flex-[2_1_480px] p-5">
+    <div class="mb-2 flex items-center justify-between">
+      <h2 class="text-[17px] font-bold">{% translate "Derniers versements" %}</h2>
+      <a href="{% url 'dashboard:settlements' %}" class="text-sm font-semibold">{% translate "Tous" %}</a>
+    </div>
+    <ul class="divide-y divide-placeholder text-sm">
+      {% for st in recent %}
+        <li class="flex justify-between gap-3 py-2.5"><a href="{% url 'dashboard:settlement_detail' st.pk %}">{{ st }}</a><span class="font-bold tabular-nums">{{ st.net_received|dzd }}</span></li>
+      {% empty %}<li class="py-6 text-center text-muted">{% translate "Aucun versement enregistré." %}</li>{% endfor %}
+    </ul>
+  </section>
+  <section class="card min-w-0 flex-[1_1_300px] p-5">
+    <div class="mb-2 flex items-center justify-between">
+      <h2 class="text-[17px] font-bold">{% translate "Dépenses de la période" %}</h2>
+      <a href="{% url 'dashboard:expenses' %}?{{ request.GET.urlencode }}" class="text-sm font-semibold">{% translate "Détail" %}</a>
+    </div>
+    <ul class="divide-y divide-placeholder text-sm">
+      {% for row in s.expenses_by_category %}
+        <li class="flex justify-between gap-3 py-2.5"><span>{{ row.label }}</span><span class="font-semibold tabular-nums">{{ row.total|dzd }}</span></li>
+      {% empty %}<li class="py-6 text-center text-muted">{% translate "Aucune dépense." %}</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

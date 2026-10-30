@@ -1,0 +1,37 @@
+{% extends "pages/_layout.html" %}
+{% load money %}
+{% block title %}التوصيل والإرجاع — {{ shop.name }}{% endblock %}
+{% block page %}
+<h1>التوصيل والإرجاع</h1>
+
+<h2>كيف يتم الأمر</h2>
+<ul>
+  <li>تقدّم طلبك ونتصل بك لتأكيده؛</li>
+  <li>نحضّر الطرد ونسلّمه لعامل التوصيل؛</li>
+  <li>تدفع لعامل التوصيل نقدًا عند الاستلام.</li>
+</ul>
+
+<h2>طرق التوصيل والأسعار</h2>
+<p><strong>إلى المنزل</strong>: يأتي عامل التوصيل إلى عنوانك. <strong>نقطة الاستلام (المكتب)</strong>: تستلم الطرد من مكتب شركة التوصيل، وغالبًا ما يكون أرخص.</p>
+{% if wilayas %}
+<div class="mt-3 overflow-x-auto rounded-xl border border-line bg-white">
+  <table class="w-full text-sm">
+    <thead><tr class="border-b border-line text-xs text-muted"><th class="px-3 py-2.5 text-start">الولاية</th><th class="px-3 py-2.5 text-end">إلى المنزل</th><th class="px-3 py-2.5 text-end">نقطة الاستلام</th><th class="px-3 py-2.5 text-end">المدة التقديرية</th></tr></thead>
+    <tbody>
+      {% for w in wilayas %}
+        <tr class="border-b border-placeholder"><td class="px-3 py-2">{{ w.code|stringformat:"02d" }} — {{ w.name_ar }}</td><td class="px-3 py-2 text-end">{{ w.home_fee|dzd|default:"—" }}</td><td class="px-3 py-2 text-end">{{ w.stopdesk_fee|dzd|default:"—" }}</td><td class="px-3 py-2 text-end">{% if w.estimated_days %}{{ w.estimated_days }} أيام{% else %}—{% endif %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>ستُنشر الأسعار حسب الولاية عند فتح التوصيل.</p>
+{% endif %}
+
+<h2>رفض الطرد أو الغياب</h2>
+<p>إذا تعذّر الاتصال بك أو رفضت الطرد، يُعاد إلينا. [وضّح هنا إن كانت هناك رسوم عند تقديم طلب جديد.]</p>
+
+<h2>الإرجاع والاستبدال والشكاوى</h2>
+<p>[صِف سياستك: مهلة الإبلاغ عن منتج تالف أو غير مطابق، شروط الاستبدال أو الاسترجاع، ومن يتحمّل رسوم الإرجاع.]</p>
+<p>لأي سؤال: <span dir="ltr">{{ shop.phone }}</span> · <a href="mailto:{{ shop.email }}" dir="ltr">{{ shop.email }}</a>.</p>
+{% endblock %}

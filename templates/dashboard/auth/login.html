@@ -1,21 +1,22 @@
 {% extends "dashboard/auth/base_auth.html" %}
+{% load i18n %}
 
 {% block content %}
-<h1 class="mb-1 text-xl font-bold">Connexion</h1>
-<p class="mb-5 text-sm text-muted">Réservé aux gérants de la boutique.</p>
+<h1 class="mb-1 text-xl font-bold">{% translate "Connexion" %}</h1>
+<p class="mb-5 text-sm text-muted">{% translate "Réservé aux gérants de la boutique." %}</p>
 <form method="post" class="flex flex-col gap-4">
   {% csrf_token %}
   {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
   {% if form.non_field_errors %}
     <div role="alert" class="rounded-lg bg-sale-soft p-3 text-sm font-semibold text-sale">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>
   {% endif %}
-  <label class="flex flex-col gap-1.5 text-sm font-semibold">Nom d'utilisateur
-    <input type="text" name="username" value="{{ form.username.value|default:'' }}" autocomplete="username" autocapitalize="none" required class="field">
+  <label class="flex flex-col gap-1.5 text-sm font-semibold">{% translate "Nom d'utilisateur" %}
+    <input type="text" name="username" value="{{ form.username.value|default:'' }}" autocomplete="username" autocapitalize="none" required class="field" dir="ltr">
   </label>
-  <label class="flex flex-col gap-1.5 text-sm font-semibold">Mot de passe
-    <input type="password" name="password" autocomplete="current-password" required class="field">
+  <label class="flex flex-col gap-1.5 text-sm font-semibold">{% translate "Mot de passe" %}
+    <input type="password" name="password" autocomplete="current-password" required class="field" dir="ltr">
   </label>
-  <button type="submit" class="btn-primary">Continuer</button>
+  <button type="submit" class="btn-primary">{% translate "Continuer" %}</button>
 </form>
-<p class="mt-5 text-xs leading-relaxed text-muted">Après le mot de passe, un code de votre application d'authentification vous sera demandé. Après 5 essais incorrects, l'accès est bloqué pendant une heure.</p>
+<p class="mt-5 text-xs leading-relaxed text-muted">{% translate "Après le mot de passe, un code de votre application d'authentification vous sera demandé. Après 5 essais incorrects, l'accès est bloqué pendant une heure." %}</p>
 {% endblock %}

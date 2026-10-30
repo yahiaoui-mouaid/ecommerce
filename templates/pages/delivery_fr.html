@@ -1,0 +1,37 @@
+{% extends "pages/_layout.html" %}
+{% load money %}
+{% block title %}Livraison et retours — {{ shop.name }}{% endblock %}
+{% block page %}
+<h1>Livraison et retours</h1>
+
+<h2>Comment ça se passe</h2>
+<ul>
+  <li>Vous passez commande et nous vous appelons pour la confirmer ;</li>
+  <li>nous préparons le colis et le remettons à notre livreur ;</li>
+  <li>vous payez le livreur en espèces à la réception.</li>
+</ul>
+
+<h2>Modes et tarifs de livraison</h2>
+<p><strong>À domicile</strong> : le livreur vient à votre adresse. <strong>Point relais (stop-desk)</strong> : vous récupérez le colis au bureau du livreur, souvent moins cher.</p>
+{% if wilayas %}
+<div class="mt-3 overflow-x-auto rounded-xl border border-line bg-white">
+  <table class="w-full text-sm">
+    <thead><tr class="border-b border-line text-xs text-muted uppercase"><th class="px-3 py-2.5 text-start">Wilaya</th><th class="px-3 py-2.5 text-end">À domicile</th><th class="px-3 py-2.5 text-end">Point relais</th><th class="px-3 py-2.5 text-end">Délai indicatif</th></tr></thead>
+    <tbody>
+      {% for w in wilayas %}
+        <tr class="border-b border-placeholder"><td class="px-3 py-2">{{ w }}</td><td class="px-3 py-2 text-end">{{ w.home_fee|dzd|default:"—" }}</td><td class="px-3 py-2 text-end">{{ w.stopdesk_fee|dzd|default:"—" }}</td><td class="px-3 py-2 text-end">{% if w.estimated_days %}{{ w.estimated_days }} j{% else %}—{% endif %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>Les tarifs par wilaya seront publiés à l'ouverture des livraisons.</p>
+{% endif %}
+
+<h2>Colis refusé ou absence</h2>
+<p>Si vous n'êtes pas joignable ou si vous refusez le colis, il nous est retourné. [PRÉCISEZ ICI SI DES FRAIS SONT DEMANDÉS EN CAS DE NOUVELLE COMMANDE.]</p>
+
+<h2>Retours, échanges et réclamations</h2>
+<p>[DÉCRIRE VOTRE POLITIQUE : délai pour signaler un produit abîmé ou non conforme, conditions d'échange ou de remboursement, qui paie les frais de retour.]</p>
+<p>Pour toute question : <span dir="ltr">{{ shop.phone }}</span> · <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>.</p>
+{% endblock %}

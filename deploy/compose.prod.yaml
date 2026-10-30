@@ -1,5 +1,8 @@
 # Production stack on one VPS: Caddy (HTTPS) -> Gunicorn/Django -> PostgreSQL.
 # Run from the repository root: docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod up -d
+# Fixed project name so volumes are always boutique_pgdata, boutique_media, ...
+name: boutique
+
 x-logging: &logging
   driver: json-file
   options:

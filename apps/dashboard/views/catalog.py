@@ -4,6 +4,7 @@ from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Max, Prefetch, Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
 
 from apps.audit.services import diff, record
@@ -104,7 +105,7 @@ def product_edit(request, pk=None):
                 product.status = Product.Status.DRAFT
                 product.save(update_fields=["status"])
                 messages.warning(
-                    request, "Remis en brouillon : il faut une variante active pour publier."
+                    request, _("Remis en brouillon : il faut une variante active pour publier.")
                 )
 
         after = {f: str(getattr(product, f)) for f in ProductForm.Meta.fields}
@@ -120,7 +121,7 @@ def product_edit(request, pk=None):
             product,
             changes={"champs": diff(before, after), "prix": price_changes},
         )
-        messages.success(request, "Produit enregistré.")
+        messages.success(request, _("Produit enregistré."))
         return redirect("dashboard:product_edit", product.pk)
 
     photos = product.images.order_by("position", "pk") if product.pk else []
@@ -158,7 +159,7 @@ def product_photos_upload(request, pk):
         added += 1
     if added:
         record(request, "photos ajoutées", product, changes={"nombre": added})
-        messages.success(request, f"{added} photo(s) ajoutée(s).")
+        messages.success(request, _("%(n)s photo(s) ajoutée(s).") % {"n": added})
     return redirect(f"{product.get_dashboard_url()}#photos")
 
 
@@ -169,7 +170,7 @@ def product_photo_action(request, pk, photo_pk):
     if request.POST.get("action") == "delete":
         photo.delete()  # files are removed after commit (catalog.signals)
         record(request, "photo supprimée", photo.product)
-        messages.success(request, "Photo supprimée.")
+        messages.success(request, _("Photo supprimée."))
     else:
         photo.alt_text = request.POST.get("alt_text", "")[:200]
         try:
@@ -177,7 +178,7 @@ def product_photo_action(request, pk, photo_pk):
         except ValueError:
             pass
         photo.save(update_fields=["alt_text", "position"])
-        messages.success(request, "Photo mise à jour.")
+        messages.success(request, _("Photo mise à jour."))
     return redirect(f"{photo.product.get_dashboard_url()}#photos")
 
 
@@ -207,7 +208,7 @@ def _simple_edit(request, model, form_class, pk, list_url, title):
             obj,
             changes={"champs": form.changed_data},
         )
-        messages.success(request, "Enregistré.")
+        messages.success(request, _("Enregistré."))
         return redirect(list_url)
     return render(
         request,
@@ -225,7 +226,7 @@ def category_edit(request, pk=None):
         CategoryForm,
         pk,
         "dashboard:categories",
-        "Modifier la catégorie" if pk else "Nouvelle catégorie",
+        _("Modifier la catégorie") if pk else _("Nouvelle catégorie"),
     )
 
 
@@ -238,5 +239,5 @@ def brand_edit(request, pk=None):
         BrandForm,
         pk,
         "dashboard:categories",
-        "Modifier la marque" if pk else "Nouvelle marque",
+        _("Modifier la marque") if pk else _("Nouvelle marque"),
     )

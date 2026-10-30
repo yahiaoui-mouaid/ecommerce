@@ -1,0 +1,32 @@
+{% extends "dashboard/base.html" %}
+{% load money i18n %}
+{% block title %}{% translate "Versements" %}{% endblock %}
+
+{% block content %}
+<a href="{% url 'dashboard:finance' %}" class="text-sm">← {% translate "Finances" %}</a>
+<div class="mt-2 mb-5 flex flex-wrap items-end justify-between gap-4">
+  <h1 class="text-[28px] font-extrabold tracking-tight">{% translate "Versements des livreurs" %}</h1>
+  {% if perms.finance.add_couriersettlement %}<a href="{% url 'dashboard:settlement_new' %}" class="btn-primary">{% translate "Enregistrer un versement" %}</a>{% endif %}
+</div>
+<section class="card overflow-x-auto">
+  <table class="w-full text-sm tabular-nums">
+    <thead><tr><th class="cell-head">{% translate "Reçu le" %}</th><th class="cell-head">{% translate "Livreur" %}</th><th class="cell-head">{% translate "Référence" %}</th><th class="cell-head text-end">{% translate "Encaissé" %}</th><th class="cell-head text-end">{% translate "Frais" %}</th><th class="cell-head text-end">{% translate "Net reçu" %}</th><th class="cell-head text-end">{% translate "Écart" %}</th></tr></thead>
+    <tbody>
+      {% for st, t in rows %}
+        <tr class="hover:bg-[#f1f6f3]">
+          <td class="cell"><a href="{% url 'dashboard:settlement_detail' st.pk %}">{{ st.received_on|date:"d/m/Y" }}</a></td>
+          <td class="cell font-semibold">{{ st.courier }}</td>
+          <td class="cell text-muted" dir="ltr">{{ st.reference|default:"—" }}</td>
+          <td class="cell text-end">{{ t.gross|dzd }}</td>
+          <td class="cell text-end text-muted">{{ t.fees|dzd }}</td>
+          <td class="cell text-end font-bold">{{ st.net_received|dzd }}</td>
+          <td class="cell text-end {% if t.gap %}font-bold text-sale{% else %}text-muted{% endif %}">{% if t.gap %}{{ t.gap|dzd }}{% else %}—{% endif %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="px-3 py-10 text-center text-muted">{% translate "Aucun versement." %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% include "dashboard/_pagination.html" %}
+{% endblock %}

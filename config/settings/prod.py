@@ -37,3 +37,10 @@ EMAIL_USE_TLS = True
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="boutique@localhost")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 TRUSTED_PROXY_COUNT = 1
+
+# Error tracking (Sentry or self-hosted GlitchTip), only when a DSN is configured.
+SENTRY_DSN = env("SENTRY_DSN", default="")
+if SENTRY_DSN:
+    from apps.core.sentry import init as init_sentry
+
+    init_sentry(SENTRY_DSN)

@@ -1,16 +1,19 @@
-{% load static %}<!doctype html>
-<html lang="fr" dir="ltr">
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>{% block title %}Connexion{% endblock %} — Gestion</title>
+  <title>{% block title %}{% translate "Connexion" %}{% endblock %} — {% translate "Gestion" %}</title>
   <link rel="stylesheet" href="{% static 'dist/app.css' %}">
 </head>
 <body class="bg-panel">
   <main class="flex min-h-screen items-center justify-center px-4 py-10">
     <div class="w-full max-w-[420px] rounded-2xl border border-line bg-white p-7 shadow-sm">
-      <p class="mb-6 text-2xl font-extrabold tracking-tight">souk<span class="text-brand">.</span> <span class="text-sm font-semibold text-muted">gestion</span></p>
+      <div class="mb-6 flex items-center justify-between gap-3">
+        <p class="text-2xl font-extrabold tracking-tight">{{ shop.name }} <span class="text-sm font-semibold text-muted">{% translate "gestion" %}</span></p>
+        {% include "dashboard/_lang_switch.html" with button_class="cursor-pointer text-sm text-muted underline" %}
+      </div>
       {% if messages %}
         {% for message in messages %}<p role="status" class="mb-4 rounded-lg bg-brand-soft px-3 py-2 text-sm font-semibold text-brand">{{ message }}</p>{% endfor %}
       {% endif %}

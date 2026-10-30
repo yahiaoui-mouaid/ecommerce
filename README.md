@@ -110,7 +110,7 @@ To test checkout locally, enable at least one wilaya in *Gestion › Livraison*.
 
 ### Manager dashboard
 
-`/gestion/` is the shop's back office, in French.
+`/gestion/` is the shop's back office, in French or Arabic (button in the menu and on the sign-in page; each manager's choice is remembered in their browser and does not change the shop's language).
 
 - **Sign-in**: username and password (5 failures lock the account + IP for 1 h), then a
   6-digit code from an authenticator app. 2FA is mandatory: at first sign-in the manager
@@ -132,6 +132,46 @@ To test checkout locally, enable at least one wilaya in *Gestion › Livraison*.
 - **Audit log**: sign-ins (and failures, without the password), 2FA events, order actions,
   product and price changes, stock adjustments, photo changes, exports, delivery fees and team
   changes, with the manager's IP.
+
+### Visit analytics (owner and manager)
+
+`/gestion/analyse/` shows visitors, visits, page and product views, conversion, a daily chart,
+traffic sources, devices and browsers, the order funnel (visit → product → cart → checkout →
+order), product performance, searches (including searches with no result), and orders and
+delivery success per wilaya.
+
+It is first-party and privacy-friendly (`apps/analytics/tracking.py`):
+
+- A small script sends one anonymous event per page to `/e/`; searches, cart additions, checkout
+  starts and orders are recorded on the server. Nothing is sent to a third party.
+- Two first-party cookies with random values: `_v` (visitor, 6 months) and `_s` (visit,
+  30 minutes, with its source). Browsers sending Global Privacy Control or Do Not Track get no
+  cookies and are counted as anonymous page views. Both are described on the privacy page.
+- No IP addresses, no fingerprinting; device and browser are coarse categories. Country is only
+  recorded behind a proxy that provides it (`ANALYTICS_COUNTRY_HEADER`, e.g. `HTTP_CF_IPCOUNTRY`
+  with Cloudflare). Customer geography comes from the orders' wilaya.
+- Bots and signed-in managers are not counted; the endpoint is size- and rate-limited.
+- Events are never linked to an order or a customer. Raw events are deleted after
+  `RETENTION_ANALYTICS_DAYS` (180); `rollup_analytics` (nightly) keeps daily totals for the
+  long-term history.
+
+### Finances (owner only)
+
+`/gestion/finances/` follows the money through four separate stages, each counted in the
+chosen period by its own date: **submitted** (orders created), **confirmed**, **delivered**
+(revenue actually earned) and **collected** (cash actually received from couriers).
+
+- **Couriers**: add the delivery companies you use; the courier is chosen when an order is
+  shipped.
+- **Money with couriers**: delivered parcels whose cash has not been handed over yet, per
+  courier, at any time.
+- **Settlements** (*versements*): when a courier pays, tick the parcels (delivered ones bring
+  cash, returned ones only fees), adjust the courier's fees, and enter the net amount really
+  received. Any difference with the parcel detail is flagged. A parcel can be settled once.
+- **Expenses**: advertising, packaging, rent, salaries… (courier fees go with settlements).
+- **Estimated profit** = delivered revenue − cost of goods (purchase cost copied on each order
+  line) − courier fees − return fees − expenses. It is marked *incomplete* while some delivered
+  items have no purchase cost or some deliveries are not yet settled.
 
 First run: `createsuperuser`, then open `/gestion/` and set up 2FA. Create the other managers
 from *Équipe*.
@@ -157,7 +197,8 @@ uv run python manage.py send_low_stock_digest
 | `apps/dashboard` | Manager back office: 2FA sign-in, access guard, all dashboard screens |
 | `apps/audit` | Audit log |
 | `apps/accounts` roles | `roles.py`: the three roles and their permissions |
-| `apps/finance`, `analytics` | Filled in by later phases |
+| `apps/finance` | Couriers, settlements, expenses and the money figures (`services.py`) |
+| `apps/analytics` | Visit events, tracking rules, reports and daily rollups |
 | `templates/` | Base layout (FR/AR), pages, error pages |
 | `frontend/app.css` | Tailwind source with the design tokens |
 | `scripts/vendor.mjs` | Copies HTMX, Alpine and fonts into `static/vendor` (self-hosted, no CDN) |
@@ -174,11 +215,25 @@ docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod exec web 
 Caddy obtains the HTTPS certificate automatically for `SITE_DOMAIN`. The web container runs
 migrations and `collectstatic` on start. PostgreSQL is not exposed outside the Docker network.
 
-Add the scheduled jobs to the server's crontab (order expiry hourly, low-stock email daily):
+Then follow [docs/launch-checklist.md](docs/launch-checklist.md). Day-to-day operations,
+scheduled jobs (order expiry, data retention, low-stock email, backups, restore test, disk
+check), updates and disaster recovery are in [docs/runbook.md](docs/runbook.md).
 
-```text
-0 * * * * cd /srv/boutique && docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod exec -T web python manage.py expire_unconfirmed_orders
-0 8 * * * cd /srv/boutique && docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod exec -T web python manage.py send_low_stock_digest
-```
+### Backups
 
-Backups and monitoring are later roadmap phases and are required before launch.
+`deploy/backup.sh` dumps the database and the photos into an encrypted restic repository on
+off-site S3 storage every night (30 daily + 12 monthly kept). `deploy/restore_test.sh` restores the
+latest dump into a throw-away database and checks it, without touching production. Settings:
+`deploy/.env.backup.example`.
+
+### Data protection
+
+- `purge_personal_data` (daily) erases customer details of cancelled orders after 90 days and of
+  delivered/returned orders after 24 months, IP hashes after 30 days, old sign-in records and
+  audit entries; amounts and items stay for accounting. Periods: `RETENTION_*` settings.
+- `anonymize_customer <phone> [--erase]` answers a customer's access or erasure request.
+- Errors sent to Sentry/GlitchTip never include request bodies, cookies, local variables, user
+  identity or phone numbers.
+- Legal pages (FR/AR): `/pages/confidentialite/`, `/pages/conditions-de-vente/`,
+  `/pages/livraison-et-retours/`, `/pages/mentions-legales/`.
+

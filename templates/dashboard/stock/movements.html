@@ -1,47 +1,42 @@
 {% extends "dashboard/base.html" %}
-{% block title %}Mouvements de stock{% endblock %}
+{% load i18n dashboard %}
+{% block title %}{% translate "Mouvements de stock" %}{% endblock %}
 
 {% block content %}
-<a href="{% url 'dashboard:stock' %}" class="text-sm">← Stock</a>
-<h1 class="mt-2 mb-5 text-[28px] font-extrabold tracking-tight">Mouvements de stock</h1>
+<a href="{% url 'dashboard:stock' %}" class="text-sm">← {% translate "Stock" %}</a>
+<h1 class="mt-2 mb-5 text-[28px] font-extrabold tracking-tight">{% translate "Mouvements de stock" %}</h1>
 
 <form method="get" class="card mb-4 flex flex-wrap items-end gap-3 p-3.5">
-  <label class="label-sm flex-[2_1_200px]">Recherche<input type="search" name="q" value="{{ q }}" placeholder="SKU, produit ou réf. commande" class="field h-10"></label>
-  <label class="label-sm flex-[1_1_180px]">Motif
-    <select name="motif" class="field h-10"><option value="">Tous</option>{% for v, l in reasons %}<option value="{{ v }}" {% if reason == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <label class="label-sm flex-[2_1_200px]">{% translate "Recherche" %}<input type="search" name="q" value="{{ q }}" placeholder="{% translate 'SKU, produit ou réf. commande' %}" class="field h-10"></label>
+  <label class="label-sm flex-[1_1_180px]">{% translate "Motif" %}
+    <select name="motif" class="field h-10"><option value="">{% translate "Tous" %}</option>{% for v, l in reasons %}<option value="{{ v }}" {% if reason == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
   </label>
-  <label class="label-sm flex-[1_1_140px]">Du<input type="date" name="du" value="{{ du }}" class="field h-10"></label>
-  <label class="label-sm flex-[1_1_140px]">Au<input type="date" name="au" value="{{ au }}" class="field h-10"></label>
-  <button class="btn-dark min-h-10">Filtrer</button>
+  <label class="label-sm flex-[1_1_140px]">{% translate "Du" %}<input type="date" name="du" value="{{ du }}" class="field h-10"></label>
+  <label class="label-sm flex-[1_1_140px]">{% translate "Au" %}<input type="date" name="au" value="{{ au }}" class="field h-10"></label>
+  <button class="btn-dark min-h-10">{% translate "Filtrer" %}</button>
 </form>
 
 <section class="card overflow-x-auto">
   <table class="w-full text-sm tabular-nums">
-    <thead><tr><th class="cell-head">Date</th><th class="cell-head">SKU</th><th class="cell-head">Motif</th><th class="cell-head text-end">Δ stock</th><th class="cell-head text-end">Δ réservé</th><th class="cell-head text-end">Après</th><th class="cell-head">Commande</th><th class="cell-head">Par</th><th class="cell-head">Note</th></tr></thead>
+    <thead><tr><th class="cell-head">{% translate "Date" %}</th><th class="cell-head">SKU</th><th class="cell-head">{% translate "Motif" %}</th><th class="cell-head text-end">{% translate "Δ stock" %}</th><th class="cell-head text-end">{% translate "Δ réservé" %}</th><th class="cell-head text-end">{% translate "Après" %}</th><th class="cell-head">{% translate "Commande" %}</th><th class="cell-head">{% translate "Par" %}</th><th class="cell-head">{% translate "Note" %}</th></tr></thead>
     <tbody>
       {% for m in page_obj.object_list %}
         <tr>
           <td class="cell text-muted">{{ m.created_at|date:"d/m/Y H:i" }}</td>
-          <td class="cell text-[13px]" title="{{ m.variant }}">{{ m.variant.sku }}</td>
+          <td class="cell text-[13px]" title="{{ m.variant }}" dir="ltr">{{ m.variant.sku }}</td>
           <td class="cell font-semibold">{{ m.get_reason_display }}</td>
-          <td class="cell text-end font-bold">{% if m.delta_on_hand > 0 %}+{% endif %}{{ m.delta_on_hand }}</td>
-          <td class="cell text-end text-muted">{% if m.delta_reserved > 0 %}+{% endif %}{{ m.delta_reserved }}</td>
-          <td class="cell text-end">{{ m.on_hand_after }} / {{ m.reserved_after }}</td>
-          <td class="cell">{% if m.order %}<a href="{% url 'dashboard:order_detail' m.order.public_ref %}">{{ m.order.public_ref }}</a>{% else %}—{% endif %}</td>
-          <td class="cell text-muted">{{ m.created_by|default:"Site" }}</td>
-          <td class="cell min-w-48 whitespace-normal">{{ m.note }}</td>
+          <td class="cell text-end font-bold" dir="ltr">{% if m.delta_on_hand > 0 %}+{% endif %}{{ m.delta_on_hand }}</td>
+          <td class="cell text-end text-muted" dir="ltr">{% if m.delta_reserved > 0 %}+{% endif %}{{ m.delta_reserved }}</td>
+          <td class="cell text-end" dir="ltr">{{ m.on_hand_after }} / {{ m.reserved_after }}</td>
+          <td class="cell">{% if m.order %}<a href="{% url 'dashboard:order_detail' m.order.public_ref %}" dir="ltr">{{ m.order.public_ref }}</a>{% else %}—{% endif %}</td>
+          <td class="cell text-muted">{% if m.created_by %}{{ m.created_by }}{% else %}{% translate "Site" %}{% endif %}</td>
+          <td class="cell min-w-48 whitespace-normal">{{ m.note|role_label }}</td>
         </tr>
       {% empty %}
-        <tr><td colspan="9" class="px-3 py-10 text-center text-muted">Aucun mouvement.</td></tr>
+        <tr><td colspan="9" class="px-3 py-10 text-center text-muted">{% translate "Aucun mouvement." %}</td></tr>
       {% endfor %}
     </tbody>
   </table>
 </section>
-{% if page_obj.has_other_pages %}
-<nav aria-label="Pagination" class="mt-5 flex justify-center gap-2">
-  {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}" class="btn-outline">Précédent</a>{% endif %}
-  <span class="btn pointer-events-none text-muted">Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
-  {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}" class="btn-outline">Suivant</a>{% endif %}
-</nav>
-{% endif %}
+{% include "dashboard/_pagination.html" %}
 {% endblock %}

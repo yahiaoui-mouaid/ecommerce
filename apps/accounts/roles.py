@@ -1,5 +1,7 @@
 """Manager roles. Each role is a Django group kept in sync with this list after every migrate."""
 
+from django.utils.translation import gettext_lazy as _
+
 OWNER = "Propriétaire"
 MANAGER = "Gérant"
 ORDER_AGENT = "Agent commandes"
@@ -27,15 +29,29 @@ ROLES = {
         *_STOCK,
         "locations.change_wilaya",
         "audit.view_auditlog",
+        "analytics.view_analytics",
+        "finance.view_finances",
+        "finance.add_courier",
+        "finance.change_courier",
+        "finance.add_couriersettlement",
+        "finance.add_expense",
+        "finance.change_expense",
+        "finance.delete_expense",
     ],
-    MANAGER: ["accounts.access_dashboard", *_ORDERS, *_CATALOG, *_STOCK],
+    MANAGER: [
+        "accounts.access_dashboard",
+        *_ORDERS,
+        *_CATALOG,
+        *_STOCK,
+        "analytics.view_analytics",
+    ],
     ORDER_AGENT: ["accounts.access_dashboard", *_ORDERS],
 }
 
 ROLE_DESCRIPTIONS = {
-    OWNER: "Tout, y compris coûts, finances, exports, équipe et journal.",
-    MANAGER: "Commandes, produits et stock. Pas de coûts ni d'exports.",
-    ORDER_AGENT: "Commandes uniquement : confirmer, expédier, livrer.",
+    OWNER: _("Tout, y compris coûts, finances, versements, exports, équipe et journal."),
+    MANAGER: _("Commandes, produits, stock et analyse des visites. Pas de coûts ni d'exports."),
+    ORDER_AGENT: _("Commandes uniquement : confirmer, expédier, livrer."),
 }
 
 
@@ -50,7 +66,7 @@ def sync_role_groups(**kwargs):
         create_permissions(app_config, verbosity=0)
 
     for name, codes in ROLES.items():
-        group, _ = Group.objects.get_or_create(name=name)
+        group, _created = Group.objects.get_or_create(name=name)
         perms = []
         for code in codes:
             app_label, codename = code.split(".")

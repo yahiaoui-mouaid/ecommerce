@@ -1,0 +1,19 @@
+{% extends "pages/_layout.html" %}
+{% block title %}Mentions légales — {{ shop.name }}{% endblock %}
+{% block page %}
+<h1>Mentions légales</h1>
+<h2>Éditeur du site</h2>
+<dl>
+  <dt>Raison sociale</dt><dd>{{ shop.legal_name }}</dd>
+  <dt>Nom commercial</dt><dd>{{ shop.name }}</dd>
+  <dt>Adresse</dt><dd>{{ shop.address }}</dd>
+  <dt>Registre du commerce</dt><dd>{{ shop.rc }}</dd>
+  <dt>NIF</dt><dd>{{ shop.nif }}</dd>
+  <dt>Téléphone</dt><dd dir="ltr" class="text-start">{{ shop.phone }}</dd>
+  <dt>E-mail</dt><dd>{{ shop.email }}</dd>
+</dl>
+<h2>Hébergement</h2>
+<p>{{ shop.host }}</p>
+<h2>Informations</h2>
+<p>Voir aussi nos <a href="{% url 'page' 'conditions-de-vente' %}">conditions de vente</a> et notre <a href="{% url 'page' 'confidentialite' %}">politique de confidentialité</a>.</p>
+{% endblock %}

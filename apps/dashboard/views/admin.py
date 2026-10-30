@@ -9,6 +9,8 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.forms import modelformset_factory
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _l
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 from django_otp.plugins.otp_static.models import StaticDevice
 from django_otp.plugins.otp_totp.models import TOTPDevice
@@ -37,10 +39,10 @@ class WilayaFeeForm(StyledMixin, forms.ModelForm):
         if cleaned.get("is_deliverable") and (
             cleaned.get("home_fee") is None and cleaned.get("stopdesk_fee") is None
         ):
-            self.add_error("is_deliverable", "Indiquez au moins un tarif.")
+            self.add_error("is_deliverable", _("Indiquez au moins un tarif."))
         for f in ("home_fee", "stopdesk_fee"):
             if cleaned.get(f) is not None and cleaned[f] < 0:
-                self.add_error(f, "Montant négatif.")
+                self.add_error(f, _("Montant négatif."))
         return cleaned
 
 
@@ -60,7 +62,7 @@ def delivery_fees(request):
         formset.save()
         if changed:
             record(request, "tarifs de livraison modifiés", changes=changed)
-        messages.success(request, f"{len(changed)} wilaya(s) mise(s) à jour.")
+        messages.success(request, _("%(n)s wilaya(s) mise(s) à jour.") % {"n": len(changed)})
         return redirect("dashboard:delivery_fees")
     return render(request, "dashboard/settings/delivery_fees.html", {"formset": formset})
 
@@ -69,14 +71,14 @@ def delivery_fees(request):
 
 
 class ManagerForm(StyledMixin, forms.ModelForm):
-    role = forms.ChoiceField(label="Rôle", choices=[(r, r) for r in ROLES])
+    role = forms.ChoiceField(label=_l("Rôle"), choices=[(r, _l(r)) for r in ROLES])
     password1 = forms.CharField(
-        label="Mot de passe",
+        label=_l("Mot de passe"),
         widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
         required=False,
     )
     password2 = forms.CharField(
-        label="Confirmer le mot de passe",
+        label=_l("Confirmer le mot de passe"),
         widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
         required=False,
     )
@@ -84,24 +86,24 @@ class ManagerForm(StyledMixin, forms.ModelForm):
     class Meta:
         model = User
         fields = ["username", "first_name", "last_name", "email", "is_active"]
-        labels = {"is_active": "Compte actif"}
+        labels = {"is_active": _l("Compte actif")}
 
     def __init__(self, *args, acting_user, **kwargs):
         super().__init__(*args, **kwargs)
         self.acting_user = acting_user
         if self.instance.pk:
             self.initial["role"] = self.instance.role
-            self.fields["password1"].help_text = "Laisser vide pour ne pas changer."
+            self.fields["password1"].help_text = _("Laisser vide pour ne pas changer.")
         else:
             self.fields["password1"].required = self.fields["password2"].required = True
-        self.fields["email"].help_text = "Pour les alertes (stock bas, nouvelles commandes)."
+        self.fields["email"].help_text = _("Pour les alertes (stock bas, nouvelles commandes).")
 
     def clean(self):
         cleaned = super().clean()
         p1, p2 = cleaned.get("password1"), cleaned.get("password2")
         if p1 or p2:
             if p1 != p2:
-                self.add_error("password2", "Les mots de passe ne correspondent pas.")
+                self.add_error("password2", _("Les mots de passe ne correspondent pas."))
             else:
                 try:
                     password_validation.validate_password(p1, self.instance)
@@ -109,9 +111,9 @@ class ManagerForm(StyledMixin, forms.ModelForm):
                     self.add_error("password1", exc)
         if self.instance.pk == self.acting_user.pk:
             if not cleaned.get("is_active"):
-                self.add_error("is_active", "Vous ne pouvez pas désactiver votre propre compte.")
+                self.add_error("is_active", _("Vous ne pouvez pas désactiver votre propre compte."))
             if cleaned.get("role") and cleaned["role"] != self.instance.role:
-                self.add_error("role", "Demandez à un autre propriétaire de changer votre rôle.")
+                self.add_error("role", _("Demandez à un autre propriétaire de changer votre rôle."))
         return cleaned
 
     def save(self, commit=True):
@@ -146,7 +148,9 @@ def team(request):
 def team_edit(request, pk=None):
     member = get_object_or_404(User, pk=pk) if pk else User()
     if member.is_superuser and not request.user.is_superuser:
-        messages.error(request, "Ce compte ne peut être modifié que par un super-administrateur.")
+        messages.error(
+            request, _("Ce compte ne peut être modifié que par un super-administrateur.")
+        )
         return redirect("dashboard:team")
     form = ManagerForm(request.POST or None, instance=member, acting_user=request.user)
     if request.method == "POST" and form.is_valid():
@@ -158,8 +162,12 @@ def team_edit(request, pk=None):
         record(request, "gérant modifié" if pk else "gérant créé", member, changes=changes)
         messages.success(
             request,
-            "Compte enregistré."
-            + ("" if pk else " La double authentification sera demandée à sa première connexion."),
+            _("Compte enregistré.")
+            + (
+                ""
+                if pk
+                else " " + _("La double authentification sera demandée à sa première connexion.")
+            ),
         )
         return redirect("dashboard:team")
     return render(
@@ -174,15 +182,15 @@ def team_edit(request, pk=None):
 def team_reset_2fa(request, pk):
     member = get_object_or_404(User, pk=pk)
     if member.is_superuser and not request.user.is_superuser:
-        messages.error(request, "Non autorisé.")
+        messages.error(request, _("Non autorisé."))
         return redirect("dashboard:team")
     TOTPDevice.objects.filter(user=member).delete()
     StaticDevice.objects.filter(user=member).delete()
     record(request, "2FA réinitialisée", member)
     messages.success(
         request,
-        f"{member.get_username()} devra configurer une nouvelle application "
-        "à sa prochaine connexion.",
+        _("%(user)s devra configurer une nouvelle application à sa prochaine connexion.")
+        % {"user": member.get_username()},
     )
     if member.pk == request.user.pk:
         return redirect("dashboard:login")
@@ -202,7 +210,7 @@ def account(request):
         user = form.save()
         update_session_auth_hash(request, user)
         record(request, "mot de passe changé", user)
-        messages.success(request, "Mot de passe changé.")
+        messages.success(request, _("Mot de passe changé."))
         return redirect("dashboard:account")
     static = StaticDevice.objects.filter(user=request.user).first()
     return render(

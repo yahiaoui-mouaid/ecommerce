@@ -4,6 +4,7 @@ from django.contrib import admin
 from django.urls import include, path
 from django_otp.admin import OTPAdminSite
 
+from apps.analytics import views as analytics_views
 from apps.catalog import views as catalog_views
 from apps.core import views as core_views
 
@@ -14,6 +15,7 @@ admin.site.site_title = "Administration"
 
 urlpatterns = [
     path("healthz", core_views.healthz, name="healthz"),
+    path("e/", analytics_views.beacon, name="beacon"),
     path("i18n/", include("django.conf.urls.i18n")),
     path(settings.ADMIN_URL, admin.site.urls),
     path("gestion/", include("apps.dashboard.urls")),
@@ -25,6 +27,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.catalog.urls")),
     path("", include("apps.cart.urls")),
     path("", include("apps.orders.urls")),
+    path("pages/<slug:slug>/", core_views.page, name="page"),
     prefix_default_language=False,
 )
 

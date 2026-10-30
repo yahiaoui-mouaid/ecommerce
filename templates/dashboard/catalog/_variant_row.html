@@ -1,5 +1,6 @@
+{% load i18n %}
 <fieldset class="grid gap-3 rounded-lg border border-line p-4 sm:grid-cols-2 lg:grid-cols-4">
-  <legend class="px-1 text-sm font-semibold">{% if vform.instance.pk %}{{ vform.instance.sku }}{% if vform.instance.pk %} · en stock {{ vform.instance.qty_on_hand }}, réservé {{ vform.instance.qty_reserved }}{% endif %}{% else %}Nouvelle variante{% endif %}</legend>
+  <legend class="px-1 text-sm font-semibold">{% if vform.instance.pk %}<span dir="ltr">{{ vform.instance.sku }}</span> · {% blocktranslate with on_hand=vform.instance.qty_on_hand reserved=vform.instance.qty_reserved %}en stock {{ on_hand }}, réservé {{ reserved }}{% endblocktranslate %}{% else %}{% translate "Nouvelle variante" %}{% endif %}</legend>
   {% for hidden in vform.hidden_fields %}{{ hidden }}{% endfor %}
   {% for error in vform.non_field_errors %}<p class="text-xs font-semibold text-sale sm:col-span-2 lg:col-span-4">{{ error }}</p>{% endfor %}
   {% for field in vform.visible_fields %}

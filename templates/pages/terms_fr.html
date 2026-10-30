@@ -1,0 +1,39 @@
+{% extends "pages/_layout.html" %}
+{% block title %}Conditions de vente — {{ shop.name }}{% endblock %}
+{% block page %}
+<h1>Conditions générales de vente</h1>
+
+<h2>Vendeur</h2>
+<dl>
+  <dt>Raison sociale</dt><dd>{{ shop.legal_name }}</dd>
+  <dt>Adresse</dt><dd>{{ shop.address }}</dd>
+  <dt>Registre du commerce</dt><dd>{{ shop.rc }}</dd>
+  <dt>NIF</dt><dd>{{ shop.nif }}</dd>
+  <dt>Contact</dt><dd><span dir="ltr">{{ shop.phone }}</span> · {{ shop.email }}</dd>
+</dl>
+
+<h2>Produits et prix</h2>
+<p>Les prix sont indiqués en dinars algériens (DA), toutes taxes comprises. Les frais de livraison dépendent de votre wilaya et du mode de livraison ; ils sont affichés avant la validation de la commande. Les prix promotionnels s'appliquent pendant la période indiquée sur la fiche produit.</p>
+
+<h2>Commande</h2>
+<p>Vous commandez sans créer de compte, en indiquant vos coordonnées de livraison. Après l'envoi du formulaire, nous vous appelons pour confirmer la commande. La commande n'est préparée qu'après cette confirmation. Une commande que nous n'arrivons pas à confirmer est annulée après {{ expiry_hours }} heures.</p>
+<p>Nous pouvons refuser une commande manifestement erronée ou frauduleuse.</p>
+
+<h2>Paiement</h2>
+<p>Le paiement se fait en espèces, au livreur, à la réception du colis. Aucun paiement n'est demandé en ligne.</p>
+
+<h2>Livraison</h2>
+<p>Les modes, frais et délais de livraison sont détaillés sur la page <a href="{% url 'page' 'livraison-et-retours' %}">Livraison et retours</a>. Les délais sont donnés à titre indicatif.</p>
+
+<h2>Retours et réclamations</h2>
+<p>[DÉCRIRE VOTRE POLITIQUE : délai pour signaler un problème, conditions d'échange ou de remboursement, frais de retour.]</p>
+
+<h2>Garantie</h2>
+<p>[DURÉE ET CONDITIONS DE GARANTIE DES PRODUITS.]</p>
+
+<h2>Données personnelles</h2>
+<p>Voir notre <a href="{% url 'page' 'confidentialite' %}">politique de confidentialité</a>.</p>
+
+<h2>Droit applicable</h2>
+<p>Les présentes conditions sont soumises au droit algérien. En cas de différend, nous vous invitons à nous contacter d'abord pour trouver une solution à l'amiable.</p>
+{% endblock %}

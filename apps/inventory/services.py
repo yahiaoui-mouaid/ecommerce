@@ -9,6 +9,7 @@ two customers check out the last unit at the same moment.
 from collections import Counter
 
 from django.db import transaction
+from django.utils.translation import gettext as _
 
 from apps.catalog.models import ProductVariant
 
@@ -128,16 +129,17 @@ def receive_return(order, *, restock: bool, user=None, note=""):
 def adjust(variant_id: int, delta: int, reason: str, *, user, note: str):
     """Manual change by a manager: receipt (+), loss (−) or correction (±). A note is required."""
     if reason not in MANUAL_REASONS:
-        raise StockError("Motif non autorisé pour un ajustement manuel.")
+        raise StockError(_("Motif non autorisé pour un ajustement manuel."))
     if not note.strip():
-        raise StockError("Indiquez le motif de l'ajustement.")
+        raise StockError(_("Indiquez le motif de l'ajustement."))
     if delta == 0:
-        raise StockError("La quantité doit être différente de 0.")
+        raise StockError(_("La quantité doit être différente de 0."))
     if reason == Reason.RECEIPT and delta < 0 or reason == Reason.LOSS and delta > 0:
-        raise StockError("Le sens de la quantité ne correspond pas au motif.")
+        raise StockError(_("Le sens de la quantité ne correspond pas au motif."))
     variant = _lock([variant_id])[variant_id]
     if variant.qty_on_hand + delta < variant.qty_reserved:
         raise StockError(
-            f"Impossible : {variant.qty_reserved} unité(s) réservée(s) par des commandes en cours."
+            _("Impossible : %(n)s unité(s) réservée(s) par des commandes en cours.")
+            % {"n": variant.qty_reserved}
         )
     return _apply(variant, delta, 0, reason, user=user, note=note.strip())

@@ -1,0 +1,19 @@
+{% extends "pages/_layout.html" %}
+{% block title %}البيانات القانونية — {{ shop.name }}{% endblock %}
+{% block page %}
+<h1>البيانات القانونية</h1>
+<h2>ناشر الموقع</h2>
+<dl>
+  <dt>التسمية</dt><dd>{{ shop.legal_name }}</dd>
+  <dt>الاسم التجاري</dt><dd>{{ shop.name }}</dd>
+  <dt>العنوان</dt><dd>{{ shop.address }}</dd>
+  <dt>السجل التجاري</dt><dd>{{ shop.rc }}</dd>
+  <dt>رقم التعريف الجبائي</dt><dd>{{ shop.nif }}</dd>
+  <dt>الهاتف</dt><dd dir="ltr" class="text-end">{{ shop.phone }}</dd>
+  <dt>البريد الإلكتروني</dt><dd dir="ltr" class="text-end">{{ shop.email }}</dd>
+</dl>
+<h2>الاستضافة</h2>
+<p>{{ shop.host }}</p>
+<h2>معلومات</h2>
+<p>راجع أيضًا <a href="{% url 'page' 'conditions-de-vente' %}">شروط البيع</a> و<a href="{% url 'page' 'confidentialite' %}">سياسة الخصوصية</a>.</p>
+{% endblock %}

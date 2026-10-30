@@ -6,6 +6,8 @@ from django.core.paginator import Paginator
 from django.db.models import Count, DecimalField, ExpressionWrapper, F, Q, Sum
 from django.shortcuts import redirect, render
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _l
 from django.views.decorators.http import require_GET, require_http_methods
 
 from apps.audit.services import record
@@ -65,25 +67,29 @@ def stock(request):
 
 class AdjustmentForm(StyledMixin, forms.Form):
     variant = forms.ModelChoiceField(
-        label="Variante",
+        label=_l("Variante"),
         queryset=ProductVariant.objects.select_related("product").order_by(
             "product__name", "position"
         ),
     )
     reason = forms.ChoiceField(
-        label="Type de mouvement",
+        label=_l("Type de mouvement"),
         choices=[
-            (Reason.RECEIPT, "Réception de marchandise (+)"),
-            (Reason.CORRECTION, "Correction après comptage (±)"),
-            (Reason.LOSS, "Perte ou casse (−)"),
+            (Reason.RECEIPT, _l("Réception de marchandise (+)")),
+            (Reason.CORRECTION, _l("Correction après comptage (±)")),
+            (Reason.LOSS, _l("Perte ou casse (−)")),
         ],
     )
     quantity = forms.IntegerField(
-        label="Quantité",
-        help_text="Positive pour une réception, négative pour une perte, ± pour une correction.",
+        label=_l("Quantité"),
+        help_text=_l(
+            "Positive pour une réception, négative pour une perte, ± pour une correction."
+        ),
     )
     note = forms.CharField(
-        label="Motif", max_length=300, help_text="Obligatoire. Ex. « Facture F-123 »."
+        label=_l("Motif"),
+        max_length=300,
+        help_text=_l("Obligatoire. Ex. « Facture F-123 »."),
     )
 
 
@@ -119,7 +125,9 @@ def stock_adjust(request):
                 },
             )
             messages.success(
-                request, f"Stock de {data['variant'].sku} : {movement.on_hand_after} en stock."
+                request,
+                _("Stock de %(sku)s : %(n)s en stock.")
+                % {"sku": data["variant"].sku, "n": movement.on_hand_after},
             )
             return redirect("dashboard:stock")
     return render(request, "dashboard/stock/adjust.html", {"form": form})

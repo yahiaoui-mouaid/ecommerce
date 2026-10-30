@@ -7,11 +7,20 @@ from django.contrib.auth import logout
 from django.shortcuts import redirect
 from django.urls import Resolver404, resolve, reverse
 from django.utils import translation
+from django.utils.translation import gettext as _
 
 from .access import ACCESS
 
 SESSION_STARTED = "dashboard_started"
 SESSION_LAST_SEEN = "dashboard_last_seen"
+# The dashboard has its own language, chosen by each manager, independent of the shop's URL.
+LANGUAGE_COOKIE = "dashboard_lang"
+LANGUAGES = ("fr", "ar")
+
+
+def dashboard_language(request):
+    lang = request.COOKIES.get(LANGUAGE_COOKIE, "")
+    return lang if lang in LANGUAGES else "fr"
 
 
 class DashboardGuardMiddleware:
@@ -28,9 +37,9 @@ class DashboardGuardMiddleware:
         if not request.path_info.startswith(settings.DASHBOARD_PREFIX):
             return self.get_response(request)
 
-        # The dashboard is in French whatever the visitor's storefront language.
-        translation.activate("fr")
-        request.LANGUAGE_CODE = "fr"
+        lang = dashboard_language(request)
+        translation.activate(lang)
+        request.LANGUAGE_CODE = lang
 
         try:
             match = resolve(request.path_info)
@@ -67,7 +76,7 @@ class DashboardGuardMiddleware:
             or now - started > settings.DASHBOARD_MAX_SESSION
         ):
             logout(request)
-            messages.info(request, "Session expirée. Reconnectez-vous.")
+            messages.info(request, _("Session expirée. Reconnectez-vous."))
             return redirect(login_url)
         request.session[SESSION_LAST_SEEN] = now
         return None

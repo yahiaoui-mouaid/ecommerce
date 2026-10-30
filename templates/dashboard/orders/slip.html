@@ -1,10 +1,10 @@
-{% load static money %}<!doctype html>
-<html lang="fr" dir="ltr">
+{% load static money i18n %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Bon {{ order.public_ref }}</title>
+  <title>{% translate "Bon" %} {{ order.public_ref }}</title>
   <link rel="stylesheet" href="{% static 'dist/app.css' %}">
   <script src="{% static 'js/app.js' %}" defer></script>
   <script src="{% static 'vendor/js/alpine-csp.min.js' %}" defer></script>
@@ -12,44 +12,44 @@
 <body class="bg-white">
   <div class="mx-auto max-w-[720px] p-6 text-[15px]">
     <div class="mb-6 flex gap-3 print:hidden" x-data="printPage">
-      <a href="{% url 'dashboard:order_detail' order.public_ref %}" class="btn-outline">← Retour</a>
-      <button type="button" class="btn-primary" @click="print">Imprimer</button>
+      <a href="{% url 'dashboard:order_detail' order.public_ref %}" class="btn-outline">← {% translate "Retour" %}</a>
+      <button type="button" class="btn-primary" @click="print">{% translate "Imprimer" %}</button>
     </div>
     <header class="flex items-start justify-between border-b-2 border-ink pb-4">
       <div>
-        <p class="text-2xl font-extrabold">souk.</p>
-        <p class="text-sm">[ADRESSE DU MAGASIN] · [TÉLÉPHONE]</p>
+        <p class="text-2xl font-extrabold">{{ shop.name }}</p>
+        <p class="text-sm">{{ shop.address }} · <span dir="ltr">{{ shop.phone }}</span></p>
       </div>
       <div class="text-end">
-        <p class="text-sm">Commande</p>
-        <p class="text-2xl font-extrabold tracking-wider">{{ order.public_ref }}</p>
+        <p class="text-sm">{% translate "Commande" %}</p>
+        <p class="text-2xl font-extrabold tracking-wider" dir="ltr">{{ order.public_ref }}</p>
         <p class="text-sm">{{ order.created_at|date:"d/m/Y" }}</p>
       </div>
     </header>
     <section class="grid grid-cols-2 gap-6 border-b border-line py-4">
       <div>
-        <p class="text-xs font-bold text-muted uppercase">Destinataire</p>
+        <p class="text-xs font-bold text-muted uppercase">{% translate "Destinataire" %}</p>
         <p class="text-lg font-bold">{{ order.customer_name }}</p>
-        <p class="text-lg font-bold">{{ order.phone }}</p>
+        <p class="text-lg font-bold" dir="ltr">{{ order.phone }}</p>
         <p>{{ order.address }}</p>
         <p>{{ order.commune_name }} — {{ order.wilaya }}</p>
       </div>
       <div>
-        <p class="text-xs font-bold text-muted uppercase">Livraison</p>
+        <p class="text-xs font-bold text-muted uppercase">{% translate "Livraison" %}</p>
         <p class="font-bold">{{ order.get_delivery_type_display }}</p>
-        {% if order.tracking_number %}<p>Suivi : {{ order.tracking_number }}</p>{% endif %}
-        <p class="mt-3 text-xs font-bold text-muted uppercase">À encaisser</p>
+        {% if order.tracking_number %}<p>{% translate "Suivi" %} : <span dir="ltr">{{ order.tracking_number }}</span></p>{% endif %}
+        <p class="mt-3 text-xs font-bold text-muted uppercase">{% translate "À encaisser" %}</p>
         <p class="text-[28px] font-extrabold">{{ order.total|dzd }}</p>
       </div>
     </section>
     <table class="mt-4 w-full text-sm">
-      <thead><tr class="border-b border-ink"><th class="py-2 text-start">Article</th><th class="py-2 text-start">Réf.</th><th class="py-2 text-end">Qté</th><th class="py-2 text-end">Total</th></tr></thead>
+      <thead><tr class="border-b border-ink"><th class="py-2 text-start">{% translate "Article" %}</th><th class="py-2 text-start">{% translate "Réf." %}</th><th class="py-2 text-end">{% translate "Qté" %}</th><th class="py-2 text-end">{% translate "Total" %}</th></tr></thead>
       <tbody>
         {% for item in order.items.all %}
-          <tr class="border-b border-line"><td class="py-2">{{ item.product_name }}{% if item.variant_label %} · {{ item.variant_label }}{% endif %}</td><td class="py-2">{{ item.sku }}</td><td class="py-2 text-end">{{ item.quantity }}</td><td class="py-2 text-end">{{ item.line_total|dzd }}</td></tr>
+          <tr class="border-b border-line"><td class="py-2">{{ item.product_name }}{% if item.variant_label %} · {{ item.variant_label }}{% endif %}</td><td class="py-2" dir="ltr">{{ item.sku }}</td><td class="py-2 text-end">{{ item.quantity }}</td><td class="py-2 text-end">{{ item.line_total|dzd }}</td></tr>
         {% endfor %}
-        <tr><td colspan="3" class="py-2 text-end">Livraison</td><td class="py-2 text-end">{{ order.delivery_fee|dzd }}</td></tr>
-        <tr class="font-extrabold"><td colspan="3" class="py-2 text-end">Total</td><td class="py-2 text-end">{{ order.total|dzd }}</td></tr>
+        <tr><td colspan="3" class="py-2 text-end">{% translate "Livraison" %}</td><td class="py-2 text-end">{{ order.delivery_fee|dzd }}</td></tr>
+        <tr class="font-extrabold"><td colspan="3" class="py-2 text-end">{% translate "Total" %}</td><td class="py-2 text-end">{{ order.total|dzd }}</td></tr>
       </tbody>
     </table>
   </div>

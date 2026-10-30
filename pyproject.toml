@@ -15,6 +15,7 @@ dependencies = [
     "pillow>=13.0.0",
     "psycopg[binary]>=3.2",
     "qrcode>=8",
+    "sentry-sdk[django]>=2",
 ]
 
 [tool.uv]
@@ -42,5 +43,5 @@ select = ["E", "F", "W", "I", "B", "UP", "DJ", "S"]
 ignore = ["S101"]  # assert is how pytest checks things
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S105", "S106"]  # test passwords
+"tests/**" = ["S105", "S106", "E501"]  # test passwords, long user-agent strings
 "config/settings/*.py" = ["F405"]

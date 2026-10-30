@@ -60,6 +60,14 @@ class Order(models.Model):
     delivery_fee = models.DecimalField("frais de livraison", max_digits=10, decimal_places=2)
     total = models.DecimalField("total à encaisser", max_digits=12, decimal_places=2)
 
+    courier = models.ForeignKey(
+        "finance.Courier",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="orders",
+        verbose_name="livreur",
+    )
     tracking_number = models.CharField("n° de suivi", max_length=60, blank=True)
     call_attempts = models.PositiveSmallIntegerField("appels sans réponse", default=0)
     cancel_reason = models.CharField("motif d'annulation", max_length=300, blank=True)
@@ -80,6 +88,8 @@ class Order(models.Model):
     delivered_at = models.DateTimeField(null=True, blank=True)
     returned_at = models.DateTimeField(null=True, blank=True)
     cancelled_at = models.DateTimeField(null=True, blank=True)
+    # Set when the customer's personal details were erased (retention rules or on request).
+    anonymized_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["-created_at"]

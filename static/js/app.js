@@ -30,6 +30,30 @@ document.addEventListener("alpine:init", () => {
     },
   }));
 
+  // Courier settlement: live totals of the ticked parcels.
+  Alpine.data("settlementCalc", () => ({
+    gross: "—",
+    fees: "—",
+    net: "—",
+    init() {
+      this.recalc();
+    },
+    recalc() {
+      const num = (input) => parseFloat((input?.value || "0").replace(/\s/g, "").replace(",", ".")) || 0;
+      const fmt = (n) => `${Math.round(n).toLocaleString("fr-FR")} DA`;
+      let gross = 0;
+      let fees = 0;
+      this.$root.querySelectorAll("tr[data-row]").forEach((row) => {
+        if (!row.querySelector("[data-include]").checked) return;
+        gross += num(row.querySelector("[data-amount]"));
+        fees += num(row.querySelector("[data-fee]")) + num(row.querySelector("[data-return]"));
+      });
+      this.gross = fmt(gross);
+      this.fees = fmt(fees);
+      this.net = fmt(gross - fees);
+    },
+  }));
+
   Alpine.data("printPage", () => ({
     print() {
       window.print();
@@ -71,3 +95,19 @@ document.addEventListener("alpine:init", () => {
     },
   }));
 });
+
+// Anonymous, first-party visit measurement (see apps/analytics/tracking.py). Not on the
+// dashboard. Sends the page, the referring site and campaign tags; never personal data.
+(function sendVisit() {
+  if (location.pathname.startsWith("/gestion/") || !navigator.sendBeacon) return;
+  const params = new URLSearchParams(location.search);
+  const product = document.querySelector('meta[name="analytics-product"]');
+  const payload = {
+    p: location.pathname,
+    r: document.referrer,
+    us: params.get("utm_source") || "",
+    uc: params.get("utm_campaign") || "",
+    pid: product ? product.content : "",
+  };
+  navigator.sendBeacon("/e/", new Blob([JSON.stringify(payload)], { type: "application/json" }));
+})();

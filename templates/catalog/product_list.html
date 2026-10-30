@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n %}
 
-{% block title %}{% if category %}{{ category.name }}{% elif brand %}{{ brand.name }}{% elif query %}{% blocktranslate %}Recherche « {{ query }} »{% endblocktranslate %}{% else %}{% translate "Tous les produits" %}{% endif %} — {% translate "Boutique" %}{% endblock %}
+{% block title %}{% if category %}{{ category.name }}{% elif brand %}{{ brand.name }}{% elif query %}{% blocktranslate %}Recherche « {{ query }} »{% endblocktranslate %}{% else %}{% translate "Tous les produits" %}{% endif %} — {{ shop.name }}{% endblock %}
 
 {% block content %}
 <div class="container-page flex flex-wrap items-start gap-7 pt-8 pb-4">

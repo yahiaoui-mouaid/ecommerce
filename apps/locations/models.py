@@ -1,27 +1,30 @@
 from django.db import models
 from django.db.models import Q
 from django.utils.translation import get_language
+from django.utils.translation import gettext_lazy as _
 
 
 class Wilaya(models.Model):
     """A delivery region. Stored as editable data: the official list has changed before."""
 
-    code = models.PositiveSmallIntegerField("code", unique=True)
-    name_fr = models.CharField("nom (français)", max_length=80)
-    name_ar = models.CharField("nom (arabe)", max_length=80)
+    code = models.PositiveSmallIntegerField(_("code"), unique=True)
+    name_fr = models.CharField(_("nom (français)"), max_length=80)
+    name_ar = models.CharField(_("nom (arabe)"), max_length=80)
     home_fee = models.DecimalField(
-        "frais à domicile (DA)", max_digits=10, decimal_places=2, null=True, blank=True
+        _("frais à domicile (DA)"), max_digits=10, decimal_places=2, null=True, blank=True
     )
     stopdesk_fee = models.DecimalField(
-        "frais point relais (DA)", max_digits=10, decimal_places=2, null=True, blank=True
+        _("frais point relais (DA)"), max_digits=10, decimal_places=2, null=True, blank=True
     )
-    is_deliverable = models.BooleanField("livrable", default=False)
-    estimated_days = models.PositiveSmallIntegerField("délai estimé (jours)", null=True, blank=True)
+    is_deliverable = models.BooleanField(_("livrable"), default=False)
+    estimated_days = models.PositiveSmallIntegerField(
+        _("délai estimé (jours)"), null=True, blank=True
+    )
 
     class Meta:
         ordering = ["code"]
-        verbose_name = "wilaya"
-        verbose_name_plural = "wilayas"
+        verbose_name = _("wilaya")
+        verbose_name_plural = _("wilayas")
         constraints = [
             models.CheckConstraint(
                 condition=Q(home_fee__isnull=True) | Q(home_fee__gte=0),
@@ -48,14 +51,14 @@ class Wilaya(models.Model):
 
 class Commune(models.Model):
     wilaya = models.ForeignKey(Wilaya, on_delete=models.PROTECT, related_name="communes")
-    name_fr = models.CharField("nom (français)", max_length=100)
-    name_ar = models.CharField("nom (arabe)", max_length=100, blank=True)
-    is_active = models.BooleanField("active", default=True)
+    name_fr = models.CharField(_("nom (français)"), max_length=100)
+    name_ar = models.CharField(_("nom (arabe)"), max_length=100, blank=True)
+    is_active = models.BooleanField(_("active"), default=True)
 
     class Meta:
         ordering = ["wilaya__code", "name_fr"]
-        verbose_name = "commune"
-        verbose_name_plural = "communes"
+        verbose_name = _("commune")
+        verbose_name_plural = _("communes")
         constraints = [
             models.UniqueConstraint(fields=["wilaya", "name_fr"], name="commune_unique_per_wilaya"),
         ]

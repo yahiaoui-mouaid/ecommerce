@@ -1,14 +1,15 @@
 {% extends "dashboard/base.html" %}
-{% block title %}Ajuster le stock{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Ajuster le stock" %}{% endblock %}
 
 {% block content %}
-<a href="{% url 'dashboard:stock' %}" class="text-sm">← Stock</a>
-<h1 class="mt-2 mb-5 text-[28px] font-extrabold tracking-tight">Réception ou ajustement</h1>
+<a href="{% url 'dashboard:stock' %}" class="text-sm">← {% translate "Stock" %}</a>
+<h1 class="mt-2 mb-5 text-[28px] font-extrabold tracking-tight">{% translate "Réception ou ajustement" %}</h1>
 <form method="post" class="card flex max-w-xl flex-col gap-4 p-5">
   {% csrf_token %}
   {% for error in form.non_field_errors %}<p role="alert" class="rounded-lg bg-sale-soft p-3 text-sm font-semibold text-sale">{{ error }}</p>{% endfor %}
   {% for field in form.visible_fields %}<div class="flex flex-col gap-1">{% include "dashboard/_field.html" %}</div>{% endfor %}
-  <button type="submit" class="btn-primary self-start">Enregistrer le mouvement</button>
-  <p class="text-xs leading-relaxed text-muted">Chaque mouvement est conservé dans l'historique avec votre nom et ne peut pas être modifié. Le stock réservé par des commandes en cours ne peut pas être retiré.</p>
+  <button type="submit" class="btn-primary self-start">{% translate "Enregistrer le mouvement" %}</button>
+  <p class="text-xs leading-relaxed text-muted">{% translate "Chaque mouvement est conservé dans l'historique avec votre nom et ne peut pas être modifié. Le stock réservé par des commandes en cours ne peut pas être retiré." %}</p>
 </form>
 {% endblock %}

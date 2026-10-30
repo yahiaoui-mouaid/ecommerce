@@ -1,9 +1,19 @@
+{
+	# Only warnings and errors. No site has an access log, so visitor IPs are not recorded.
+	log default {
+		output stderr
+		level WARN
+	}
+}
+
 {$SITE_DOMAIN} {
 	encode zstd gzip
 
 	header {
 		-Server
 		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 	}
 
 	handle_path /static/* {
@@ -19,7 +29,24 @@
 		file_server
 	}
 
-	handle {
+	# Product photo uploads (up to 10 × 8 MB) are the only large requests.
+	@photo_upload path_regexp ^/gestion/produits/[0-9]+/photos/$
+	handle @photo_upload {
+		request_body {
+			max_size 100MB
+		}
 		reverse_proxy web:8000
 	}
+
+	handle {
+		request_body {
+			max_size 2MB
+		}
+		reverse_proxy web:8000
+	}
+}
+
+# Redirect www to the main domain (remove if you do not use www).
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
 }

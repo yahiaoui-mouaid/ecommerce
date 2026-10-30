@@ -1,60 +1,66 @@
 {% extends "dashboard/base.html" %}
-{% load money dashboard %}
-{% block title %}Commande {{ order.public_ref }}{% endblock %}
+{% load money dashboard i18n %}
+{% block title %}{% translate "Commande" %} {{ order.public_ref }}{% endblock %}
 
 {% block content %}
-<a href="{% url 'dashboard:orders' %}" class="text-sm">← Commandes</a>
+<a href="{% url 'dashboard:orders' %}" class="text-sm">← {% translate "Commandes" %}</a>
 <div class="mt-2 mb-5 flex flex-wrap items-center justify-between gap-3">
   <div class="flex flex-wrap items-center gap-3">
-    <h1 class="text-[28px] font-extrabold tracking-wider">{{ order.public_ref }}</h1>
+    <h1 class="text-[28px] font-extrabold tracking-wider" dir="ltr">{{ order.public_ref }}</h1>
     <span class="badge {{ order.status|status_badge }} text-sm">{{ order.get_status_display }}</span>
-    {% if order.is_flagged %}<span class="badge bg-warn-soft text-warn">À vérifier : {{ order.flag_reason }}</span>{% endif %}
+    {% if order.is_flagged %}<span class="badge bg-warn-soft text-warn">{% translate "À vérifier" %} : {{ order.flag_reason|role_label }}</span>{% endif %}
+    {% if order.anonymized_at %}<span class="badge bg-placeholder text-muted">{% blocktranslate with day=order.anonymized_at|date:"d/m/Y" %}Coordonnées effacées le {{ day }}{% endblocktranslate %}</span>{% endif %}
   </div>
-  <a href="{% url 'dashboard:order_slip' order.public_ref %}" class="btn-outline">Imprimer le bon</a>
+  <a href="{% url 'dashboard:order_slip' order.public_ref %}" class="btn-outline">{% translate "Imprimer le bon" %}</a>
 </div>
 
 <div class="flex flex-wrap items-start gap-5">
   <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-5">
     <section class="card p-5">
-      <h2 class="mb-3 text-[17px] font-bold">Client et livraison</h2>
+      <h2 class="mb-3 text-[17px] font-bold">{% translate "Client et livraison" %}</h2>
       <dl class="grid grid-cols-[120px_1fr] gap-x-3 gap-y-2 text-sm">
-        <dt class="text-muted">Client</dt><dd class="font-semibold">{{ order.customer_name }}</dd>
-        <dt class="text-muted">Téléphone</dt><dd class="font-semibold"><a href="tel:{{ order.phone }}" dir="ltr">{{ order.phone }}</a></dd>
-        <dt class="text-muted">Livraison</dt><dd class="font-semibold">{{ order.get_delivery_type_display }} · {{ order.wilaya }}, {{ order.commune_name }}</dd>
-        <dt class="text-muted">Adresse</dt><dd class="font-semibold">{{ order.address }}</dd>
-        {% if order.customer_note %}<dt class="text-muted">Remarque</dt><dd>{{ order.customer_note }}</dd>{% endif %}
-        {% if order.tracking_number %}<dt class="text-muted">N° de suivi</dt><dd class="font-semibold">{{ order.tracking_number }}</dd>{% endif %}
-        <dt class="text-muted">Reçue le</dt><dd>{{ order.created_at|date:"d/m/Y H:i" }}</dd>
-        <dt class="text-muted">Source</dt><dd>{{ order.utm_source|default:order.referrer_domain|default:"Directe" }}{% if order.utm_campaign %} · {{ order.utm_campaign }}{% endif %}</dd>
-        <dt class="text-muted">Appels</dt><dd>{{ order.call_attempts }} sans réponse</dd>
+        <dt class="text-muted">{% translate "Client" %}</dt><dd class="font-semibold">{{ order.customer_name|role_label }}</dd>
+        <dt class="text-muted">{% translate "Téléphone" %}</dt><dd class="font-semibold"><a href="tel:{{ order.phone }}" dir="ltr">{{ order.phone }}</a></dd>
+        <dt class="text-muted">{% translate "Livraison" %}</dt><dd class="font-semibold">{{ order.get_delivery_type_display }} · {{ order.wilaya }}, {{ order.commune_name }}</dd>
+        <dt class="text-muted">{% translate "Adresse" %}</dt><dd class="font-semibold">{{ order.address }}</dd>
+        {% if order.customer_note %}<dt class="text-muted">{% translate "Remarque" %}</dt><dd>{{ order.customer_note }}</dd>{% endif %}
+        {% if order.courier %}<dt class="text-muted">{% translate "Livreur" %}</dt><dd class="font-semibold">{{ order.courier }}</dd>{% endif %}
+        {% if order.tracking_number %}<dt class="text-muted">{% translate "N° de suivi" %}</dt><dd class="font-semibold"><span dir="ltr">{{ order.tracking_number }}</span></dd>{% endif %}
+        {% if order.status == "delivered" or order.status == "returned" %}
+          <dt class="text-muted">{% translate "Versement" %}</dt>
+          <dd>{% if order.settlement_line %}{% if perms.finance.view_finances %}<a href="{% url 'dashboard:settlement_detail' order.settlement_line.settlement.pk %}">{{ order.settlement_line.settlement }}</a>{% else %}{% translate "Réglé" %}{% endif %}{% else %}<span class="badge bg-warn-soft text-warn">{% translate "Pas encore réglé par le livreur" %}</span>{% endif %}</dd>
+        {% endif %}
+        <dt class="text-muted">{% translate "Reçue le" %}</dt><dd>{{ order.created_at|date:"d/m/Y H:i" }}</dd>
+        <dt class="text-muted">{% translate "Source" %}</dt><dd>{% if order.utm_source or order.referrer_domain %}{{ order.utm_source|default:order.referrer_domain }}{% else %}{% translate "Directe" %}{% endif %}{% if order.utm_campaign %} · {{ order.utm_campaign }}{% endif %}</dd>
+        <dt class="text-muted">{% translate "Appels" %}</dt><dd>{% blocktranslate count n=order.call_attempts %}{{ n }} sans réponse{% plural %}{{ n }} sans réponse{% endblocktranslate %}</dd>
       </dl>
     </section>
 
     <section class="card p-5">
-      <h2 class="mb-3 text-[17px] font-bold">Articles</h2>
+      <h2 class="mb-3 text-[17px] font-bold">{% translate "Articles" %}</h2>
       <ul class="flex flex-col gap-2 text-sm">
         {% for item in order.items.all %}
           <li class="flex justify-between gap-3">
-            <span>{{ item.quantity }} × {{ item.product_name }}{% if item.variant_label %} · {{ item.variant_label }}{% endif %} <span class="text-xs text-muted">{{ item.sku }}</span></span>
+            <span>{{ item.quantity }} × {{ item.product_name }}{% if item.variant_label %} · {{ item.variant_label }}{% endif %} <span class="text-xs text-muted" dir="ltr">{{ item.sku }}</span></span>
             <span class="font-semibold whitespace-nowrap">{{ item.line_total|dzd }}</span>
           </li>
         {% endfor %}
       </ul>
       <div class="mt-3 flex flex-col gap-1 border-t border-line pt-3 text-sm">
-        {% if order.discount_total %}<div class="flex justify-between text-muted"><span>Remises incluses</span><span>{{ order.discount_total|dzd }}</span></div>{% endif %}
-        <div class="flex justify-between text-muted"><span>Livraison</span><span>{{ order.delivery_fee|dzd }}</span></div>
-        <div class="flex justify-between text-base font-extrabold"><span>À encaisser</span><span>{{ order.total|dzd }}</span></div>
+        {% if order.discount_total %}<div class="flex justify-between text-muted"><span>{% translate "Remises incluses" %}</span><span>{{ order.discount_total|dzd }}</span></div>{% endif %}
+        <div class="flex justify-between text-muted"><span>{% translate "Livraison" %}</span><span>{{ order.delivery_fee|dzd }}</span></div>
+        <div class="flex justify-between text-base font-extrabold"><span>{% translate "À encaisser" %}</span><span>{{ order.total|dzd }}</span></div>
       </div>
     </section>
 
     <section class="card p-5">
-      <h2 class="mb-3 text-[17px] font-bold">Historique</h2>
+      <h2 class="mb-3 text-[17px] font-bold">{% translate "Historique" %}</h2>
       <ol class="flex flex-col gap-2.5">
         {% for h in order.history.all %}
           <li class="flex gap-2.5 text-sm">
             <span aria-hidden="true" class="mt-1.5 size-2 shrink-0 rounded-full bg-brand"></span>
-            <span class="flex flex-col"><span class="font-semibold">{% if h.to_status %}{{ h.get_to_status_display }}{% if h.note %} — {% endif %}{% endif %}{{ h.note }}</span>
-            <span class="text-muted">{{ h.created_at|date:"d/m/Y H:i" }} · {{ h.changed_by|default:"Site" }}</span></span>
+            <span class="flex flex-col"><span class="font-semibold">{% if h.to_status %}{{ h.get_to_status_display }}{% if h.note %} — {% endif %}{% endif %}{{ h.note|role_label }}</span>
+            <span class="text-muted">{{ h.created_at|date:"d/m/Y H:i" }} · {% if h.changed_by %}{{ h.changed_by }}{% else %}{% translate "Site" %}{% endif %}</span></span>
           </li>
         {% endfor %}
       </ol>
@@ -65,61 +71,72 @@
   <aside class="flex min-w-0 flex-[1_1_320px] flex-col gap-4">
     {% if order.status == "new" %}
       <section class="card flex flex-col gap-3 p-5">
-        <h2 class="text-[17px] font-bold">Appel de confirmation</h2>
+        <h2 class="text-[17px] font-bold">{% translate "Appel de confirmation" %}</h2>
         <form method="post" action="{% url 'dashboard:order_action' order.public_ref %}" class="flex flex-col gap-2">
           {% csrf_token %}
-          <label class="label-sm">Note (facultatif)<input type="text" name="note" maxlength="300" class="field h-10"></label>
-          <button name="action" value="confirm" class="btn-primary">Confirmée par téléphone</button>
-          <button name="action" value="failed_call" class="btn-outline">Pas de réponse</button>
+          <label class="label-sm">{% translate "Note (facultatif)" %}<input type="text" name="note" maxlength="300" class="field h-10"></label>
+          <button name="action" value="confirm" class="btn-primary">{% translate "Confirmée par téléphone" %}</button>
+          <button name="action" value="failed_call" class="btn-outline">{% translate "Pas de réponse" %}</button>
         </form>
       </section>
     {% elif order.status == "confirmed" %}
       <section class="card flex flex-col gap-3 p-5">
-        <h2 class="text-[17px] font-bold">Expédition</h2>
+        <h2 class="text-[17px] font-bold">{% translate "Expédition" %}</h2>
         <form method="post" action="{% url 'dashboard:order_action' order.public_ref %}" class="flex flex-col gap-2">
           {% csrf_token %}
-          <label class="label-sm">N° de suivi du livreur<input type="text" name="tracking_number" maxlength="60" class="field h-10"></label>
-          <button name="action" value="ship" class="btn-primary">Remise au livreur</button>
+          {% if couriers %}
+            <label class="label-sm">{% translate "Livreur" %}
+              <select name="courier" required class="field h-10">
+                <option value="">{% translate "Choisir…" %}</option>
+                {% for c in couriers %}<option value="{{ c.pk }}">{{ c.name }}</option>{% endfor %}
+              </select>
+            </label>
+          {% elif perms.finance.add_courier %}
+            {% url 'dashboard:couriers' as couriers_url %}
+            <p class="text-xs text-muted">{% blocktranslate trimmed %}Astuce : ajoutez vos livreurs dans <a href="{{ couriers_url }}">Finances › Livreurs</a> pour suivre l'argent qu'ils vous doivent.{% endblocktranslate %}</p>
+          {% endif %}
+          <label class="label-sm">{% translate "N° de suivi du livreur" %}<input type="text" name="tracking_number" maxlength="60" dir="ltr" class="field h-10"></label>
+          <button name="action" value="ship" class="btn-primary">{% translate "Remise au livreur" %}</button>
         </form>
       </section>
     {% elif order.status == "shipped" %}
       <section class="card flex flex-col gap-3 p-5">
-        <h2 class="text-[17px] font-bold">Livraison</h2>
+        <h2 class="text-[17px] font-bold">{% translate "Livraison" %}</h2>
         <form method="post" action="{% url 'dashboard:order_action' order.public_ref %}">
           {% csrf_token %}
-          <button name="action" value="deliver" class="btn-primary w-full">Livrée</button>
+          <button name="action" value="deliver" class="btn-primary w-full">{% translate "Livrée" %}</button>
         </form>
         <form method="post" action="{% url 'dashboard:order_action' order.public_ref %}" class="flex flex-col gap-2 border-t border-line pt-3">
           {% csrf_token %}
           <fieldset class="flex flex-col gap-1.5 text-sm">
-            <legend class="mb-1 font-semibold">Colis retourné ou refusé</legend>
-            <label class="flex items-center gap-2"><input type="radio" name="restock" value="oui" checked class="accent-brand"> Produits intacts : remettre en stock</label>
-            <label class="flex items-center gap-2"><input type="radio" name="restock" value="non" class="accent-brand"> Produits abîmés : ne pas remettre en stock</label>
+            <legend class="mb-1 font-semibold">{% translate "Colis retourné ou refusé" %}</legend>
+            <label class="flex items-center gap-2"><input type="radio" name="restock" value="oui" checked class="accent-brand"> {% translate "Produits intacts : remettre en stock" %}</label>
+            <label class="flex items-center gap-2"><input type="radio" name="restock" value="non" class="accent-brand"> {% translate "Produits abîmés : ne pas remettre en stock" %}</label>
           </fieldset>
-          <label class="label-sm">Note<input type="text" name="note" maxlength="300" class="field h-10"></label>
-          <button name="action" value="return" class="btn-outline text-sale">Marquer retournée</button>
+          <label class="label-sm">{% translate "Note" %}<input type="text" name="note" maxlength="300" class="field h-10"></label>
+          <button name="action" value="return" class="btn-outline text-sale">{% translate "Marquer retournée" %}</button>
         </form>
       </section>
     {% endif %}
 
     {% if order.is_open %}
       <section class="card flex flex-col gap-2 p-5">
-        <h2 class="text-[17px] font-bold">Annuler</h2>
+        <h2 class="text-[17px] font-bold">{% translate "Annuler" %}</h2>
         <form method="post" action="{% url 'dashboard:order_action' order.public_ref %}" class="flex flex-col gap-2">
           {% csrf_token %}
-          <label class="label-sm">Motif (obligatoire)<input type="text" name="note" maxlength="300" required class="field h-10"></label>
-          <button name="action" value="cancel" class="btn-outline text-sale">Annuler et libérer le stock</button>
+          <label class="label-sm">{% translate "Motif (obligatoire)" %}<input type="text" name="note" maxlength="300" required class="field h-10"></label>
+          <button name="action" value="cancel" class="btn-outline text-sale">{% translate "Annuler et libérer le stock" %}</button>
         </form>
       </section>
     {% endif %}
 
     <section class="card flex flex-col gap-2 p-5">
-      <h2 class="text-[17px] font-bold">Note interne</h2>
+      <h2 class="text-[17px] font-bold">{% translate "Note interne" %}</h2>
       <form method="post" action="{% url 'dashboard:order_action' order.public_ref %}" class="flex flex-col gap-2">
         {% csrf_token %}
-        <label class="sr-only" for="note-interne">Note interne</label>
+        <label class="sr-only" for="note-interne">{% translate "Note interne" %}</label>
         <textarea id="note-interne" name="internal_note" rows="3" maxlength="2000" class="field h-auto py-2">{{ order.internal_note }}</textarea>
-        <button name="action" value="note" class="btn-outline">Enregistrer la note</button>
+        <button name="action" value="note" class="btn-outline">{% translate "Enregistrer la note" %}</button>
       </form>
     </section>
   </aside>

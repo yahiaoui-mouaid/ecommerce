@@ -1,6 +1,8 @@
 from django import forms
 from django.forms import inlineformset_factory
 from django.utils.text import slugify
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _l
 
 from apps.catalog.models import (
     Brand,
@@ -45,7 +47,7 @@ class SlugMixin:
         source = slug or self.cleaned_data.get("name") or self.data.get(self.add_prefix("name"), "")
         model = self._meta.model
         if slug and model.objects.filter(slug=slug).exclude(pk=self.instance.pk).exists():
-            raise forms.ValidationError("Cette adresse est déjà utilisée.")
+            raise forms.ValidationError(_("Cette adresse est déjà utilisée."))
         return slug or unique_slug(model, source, self.instance.pk)
 
 
@@ -62,7 +64,7 @@ class ProductForm(SlugMixin, StyledMixin, forms.ModelForm):
             "short_description",
             "description",
         ]
-        labels = {"slug": "Adresse (laisser vide pour la générer)"}
+        labels = {"slug": _l("Adresse (laisser vide pour la générer)")}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -73,7 +75,10 @@ class ProductForm(SlugMixin, StyledMixin, forms.ModelForm):
 
 class VariantForm(StyledMixin, forms.ModelForm):
     initial_stock = forms.IntegerField(
-        label="Stock initial", min_value=0, required=False, help_text="Enregistré comme réception."
+        label=_l("Stock initial"),
+        min_value=0,
+        required=False,
+        help_text=_l("Enregistré comme réception."),
     )
 
     class Meta:
@@ -101,12 +106,12 @@ class VariantForm(StyledMixin, forms.ModelForm):
         cleaned = super().clean()
         price, sale = cleaned.get("price"), cleaned.get("sale_price")
         if price is not None and price <= 0:
-            self.add_error("price", "Le prix doit être positif.")
+            self.add_error("price", _("Le prix doit être positif."))
         if sale is not None and price is not None and not 0 < sale < price:
-            self.add_error("sale_price", "Le prix promo doit être inférieur au prix.")
+            self.add_error("sale_price", _("Le prix promo doit être inférieur au prix."))
         start, end = cleaned.get("sale_starts_at"), cleaned.get("sale_ends_at")
         if start and end and end <= start:
-            self.add_error("sale_ends_at", "La fin doit être après le début.")
+            self.add_error("sale_ends_at", _("La fin doit être après le début."))
         return cleaned
 
 
@@ -139,7 +144,7 @@ class CategoryForm(SlugMixin, StyledMixin, forms.ModelForm):
     class Meta:
         model = Category
         fields = ["name", "slug", "parent", "description", "sort_order", "is_active"]
-        labels = {"slug": "Adresse (laisser vide pour la générer)"}
+        labels = {"slug": _l("Adresse (laisser vide pour la générer)")}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -157,7 +162,7 @@ class BrandForm(SlugMixin, StyledMixin, forms.ModelForm):
     class Meta:
         model = Brand
         fields = ["name", "slug", "is_active"]
-        labels = {"slug": "Adresse (laisser vide pour la générer)"}
+        labels = {"slug": _l("Adresse (laisser vide pour la générer)")}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

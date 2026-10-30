@@ -3,7 +3,9 @@ from datetime import timedelta
 from django.db.models import Count, Q, Sum
 from django.shortcuts import render
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
+from apps.finance.services import money_with_couriers
 from apps.orders.models import Order
 
 from ..access import dashboard_view
@@ -17,13 +19,13 @@ def home(request):
     now = timezone.now()
     week = Order.objects.filter(created_at__gte=now - timedelta(days=7))
     stages = [
-        ("Soumises", week),
+        (_("Soumises"), week),
         (
-            "Confirmées",
+            _("Confirmées"),
             week.filter(status__in=[Status.CONFIRMED, Status.SHIPPED, Status.DELIVERED]),
         ),
-        ("Expédiées", week.filter(status__in=[Status.SHIPPED, Status.DELIVERED])),
-        ("Livrées", week.filter(status=Status.DELIVERED)),
+        (_("Expédiées"), week.filter(status__in=[Status.SHIPPED, Status.DELIVERED])),
+        (_("Livrées"), week.filter(status=Status.DELIVERED)),
     ]
     funnel = []
     for label, qs in stages:
@@ -58,6 +60,11 @@ def home(request):
             "low_count": low_qs.count() - out_count,
             "out_count": out_count,
             "funnel": funnel,
+            "with_couriers": (
+                sum(r["total"] for r in money_with_couriers())
+                if request.user.has_perm("finance.view_finances")
+                else None
+            ),
             "delivery_rate": pct(outcome["delivered"], outcome["decided"]),
             "confirmation_rate": pct(outcome["confirmed"], outcome["all"]),
         },

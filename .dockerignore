@@ -4,6 +4,7 @@
 .env.*
 !.env.example
 deploy/.env.prod
+deploy/.env.backup
 node_modules
 media
 staticfiles

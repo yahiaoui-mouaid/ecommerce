@@ -11,6 +11,7 @@ import uuid
 from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
+from django.utils.translation import gettext as _
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 WIDTHS = (320, 640, 1024, 1600)
@@ -36,14 +37,16 @@ def srcset_for(key) -> str:
 def validate_upload(upload) -> None:
     """Reject files that are too big or are not a real JPEG/PNG/WebP image."""
     if upload.size > MAX_UPLOAD_BYTES:
-        raise ValidationError("Image trop lourde (8 Mo maximum).")
+        raise ValidationError(_("Image trop lourde (8 Mo maximum)."))
     with _open(upload) as img:
         if img.format not in ALLOWED_FORMATS:
-            raise ValidationError("Format non accepté. Utilisez JPEG, PNG ou WebP.")
+            raise ValidationError(_("Format non accepté. Utilisez JPEG, PNG ou WebP."))
         if img.width * img.height > MAX_PIXELS:
-            raise ValidationError("Image trop grande (40 mégapixels maximum).")
+            raise ValidationError(_("Image trop grande (40 mégapixels maximum)."))
         if min(img.size) < MIN_SIDE:
-            raise ValidationError(f"Image trop petite ({MIN_SIDE} px minimum par côté).")
+            raise ValidationError(
+                _("Image trop petite (%(n)s px minimum par côté).") % {"n": MIN_SIDE}
+            )
 
 
 def ingest(upload) -> tuple[uuid.UUID, int, int]:
@@ -77,7 +80,7 @@ def _open(upload):
         img = Image.open(upload)
         img.verify()  # detects truncated or malformed files
     except (UnidentifiedImageError, OSError, SyntaxError, Image.DecompressionBombError):
-        raise ValidationError("Ce fichier n'est pas une image valide.") from None
+        raise ValidationError(_("Ce fichier n'est pas une image valide.")) from None
     upload.seek(0)
     return Image.open(upload)  # verify() leaves the image unusable; reopen
 

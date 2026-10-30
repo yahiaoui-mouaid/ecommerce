@@ -9,9 +9,12 @@ from django.db.models import Count, Q
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _l
 from django.views.decorators.http import require_GET, require_POST
 
 from apps.audit.services import record
+from apps.finance.models import Courier
 from apps.locations.models import Wilaya
 from apps.orders import services
 from apps.orders.models import Order
@@ -23,7 +26,7 @@ PAGE_SIZE = 30
 
 
 class OrderFilterForm(forms.Form):
-    statut = forms.ChoiceField(choices=[("", "Toutes"), *Status.choices], required=False)
+    statut = forms.ChoiceField(choices=[("", _l("Toutes")), *Status.choices], required=False)
     q = forms.CharField(max_length=40, required=False)
     wilaya = forms.ModelChoiceField(queryset=Wilaya.objects.all(), required=False)
     du = forms.DateField(required=False)
@@ -86,15 +89,19 @@ def order_list(request):
 @require_GET
 def order_detail(request, ref):
     order = get_object_or_404(
-        Order.objects.select_related("wilaya").prefetch_related(
-            "items__variant__product", "history__changed_by"
-        ),
+        Order.objects.select_related(
+            "wilaya", "courier", "settlement_line__settlement"
+        ).prefetch_related("items__variant__product", "history__changed_by"),
         public_ref=ref,
     )
     return render(
         request,
         "dashboard/orders/detail.html",
-        {"order": order, "can_change": request.user.has_perm("orders.change_order")},
+        {
+            "order": order,
+            "can_change": request.user.has_perm("orders.change_order"),
+            "couriers": Courier.objects.filter(is_active=True),
+        },
     )
 
 
@@ -114,13 +121,23 @@ def order_action(request, ref):
             services.record_failed_call(order, user=user, note=note)
         elif action == "cancel":
             if not note:
-                messages.error(request, "Indiquez le motif de l'annulation.")
+                messages.error(request, _("Indiquez le motif de l'annulation."))
                 return redirect("dashboard:order_detail", ref)
             services.change_status(order, Status.CANCELLED, user=user, note=note)
         elif action == "ship":
             tracking = request.POST.get("tracking_number", "").strip()[:60]
+            couriers = Courier.objects.filter(is_active=True)
+            courier = couriers.filter(pk=request.POST.get("courier") or 0).first()
+            if courier is None and couriers.exists():
+                messages.error(request, _("Choisissez le livreur."))
+                return redirect("dashboard:order_detail", ref)
             services.change_status(
-                order, Status.SHIPPED, user=user, note=note, tracking_number=tracking
+                order,
+                Status.SHIPPED,
+                user=user,
+                note=note,
+                tracking_number=tracking,
+                courier=courier,
             )
         elif action == "deliver":
             services.change_status(order, Status.DELIVERED, user=user, note=note)
@@ -138,16 +155,16 @@ def order_action(request, ref):
                 internal_note=request.POST.get("internal_note", "")[:2000]
             )
         else:
-            messages.error(request, "Action inconnue.")
+            messages.error(request, _("Action inconnue."))
             return redirect("dashboard:order_detail", ref)
     except services.InvalidTransition:
         messages.error(
-            request, "Cette action n'est plus possible : la commande a changé de statut."
+            request, _("Cette action n'est plus possible : la commande a changé de statut.")
         )
         return redirect("dashboard:order_detail", ref)
 
     record(request, f"commande : {action}", order, changes={"note": note} if note else None)
-    messages.success(request, "Commande mise à jour.")
+    messages.success(request, _("Commande mise à jour."))
     return redirect("dashboard:order_detail", ref)
 
 
@@ -155,7 +172,10 @@ def order_action(request, ref):
 @require_GET
 def order_slip(request, ref):
     order = get_object_or_404(
-        Order.objects.select_related("wilaya").prefetch_related("items"), public_ref=ref
+        Order.objects.select_related(
+            "wilaya", "courier", "settlement_line__settlement"
+        ).prefetch_related("items"),
+        public_ref=ref,
     )
     record(request, "bon de livraison imprimé", order)
     return render(request, "dashboard/orders/slip.html", {"order": order})

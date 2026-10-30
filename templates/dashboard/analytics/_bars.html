@@ -1,0 +1,10 @@
+{% load i18n dashboard %}
+{% for r in rows %}
+  <div class="grid grid-cols-[110px_1fr_64px] items-center gap-3 py-1.5 text-sm">
+    <span class="truncate" title="{{ r.label|role_label }}">{{ r.label|role_label|capfirst }}</span>
+    <progress max="100" value="{{ r.pct }}" class="h-3 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-info [&::-webkit-progress-bar]:bg-placeholder [&::-webkit-progress-value]:bg-info">{{ r.pct }} %</progress>
+    <span class="text-end font-bold tabular-nums">{{ r.pct }} %</span>
+  </div>
+{% empty %}
+  <p class="text-sm text-muted">{% translate "Pas encore de données." %}</p>
+{% endfor %}

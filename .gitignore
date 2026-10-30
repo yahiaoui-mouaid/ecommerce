@@ -8,6 +8,7 @@ node_modules/
 # Secrets
 .env
 deploy/.env.prod
+deploy/.env.backup
 
 # Generated
 staticfiles/

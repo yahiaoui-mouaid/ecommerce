@@ -152,7 +152,9 @@ def place_order(*, lines, customer, attribution=None, ip_hash=""):
 
 
 @transaction.atomic
-def change_status(order, to_status, *, user=None, note="", restock=True, tracking_number=""):
+def change_status(
+    order, to_status, *, user=None, note="", restock=True, tracking_number="", courier=None
+):
     """Move an order along its lifecycle and apply the matching stock change."""
     order = Order.objects.select_for_update().get(pk=order.pk)
     if to_status not in ALLOWED_TRANSITIONS.get(order.status, ()):
@@ -164,6 +166,7 @@ def change_status(order, to_status, *, user=None, note="", restock=True, trackin
     elif to_status == Status.SHIPPED:
         stock.ship(order, user=user)
         order.tracking_number = tracking_number or order.tracking_number
+        order.courier = courier or order.courier
     elif to_status == Status.RETURNED:
         stock.receive_return(order, restock=restock, user=user, note=note)
 

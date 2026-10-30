@@ -48,6 +48,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "csp.middleware.CSPMiddleware",
+    "apps.core.security.SecurityHeadersMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -78,6 +79,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "apps.catalog.context_processors.navigation",
                 "apps.cart.context_processors.cart",
+                "apps.core.context_processors.shop",
             ],
         },
     },
@@ -206,6 +208,19 @@ TRUSTED_PROXY_COUNT = env.int("TRUSTED_PROXY_COUNT", default=0)
 
 # --- Manager dashboard -----------------------------------------------------
 SHOP_NAME = env("SHOP_NAME", default="Boutique")
+# Seller identity shown in the footer, legal pages and delivery slips. Placeholders in
+# brackets must be replaced before launch (checked by `manage.py check --deploy`).
+SHOP = {
+    "name": SHOP_NAME,
+    "legal_name": env("SHOP_LEGAL_NAME", default="[RAISON SOCIALE]"),
+    "address": env("SHOP_ADDRESS", default="[ADRESSE DU MAGASIN]"),
+    "phone": env("SHOP_PHONE", default="[TÉLÉPHONE]"),
+    "email": env("SHOP_EMAIL", default="[E-MAIL DE CONTACT]"),
+    "hours": env("SHOP_HOURS", default="[HORAIRES]"),
+    "rc": env("SHOP_RC", default="[N° REGISTRE DU COMMERCE]"),
+    "nif": env("SHOP_NIF", default="[NIF]"),
+    "host": env("SHOP_HOSTING", default="[HÉBERGEUR ET SON ADRESSE]"),
+}
 LOGIN_URL = "dashboard:login"
 DASHBOARD_PREFIX = "/gestion/"
 # Dashboard sessions end after this much inactivity, and in any case after the maximum.
@@ -214,3 +229,18 @@ DASHBOARD_MAX_SESSION = 12 * 60 * 60
 OTP_TOTP_ISSUER = SHOP_NAME
 AXES_LOCKOUT_TEMPLATE = "dashboard/auth/locked.html"
 LOW_STOCK_EMAIL_ENABLED = env.bool("LOW_STOCK_EMAIL_ENABLED", default=True)
+
+# --- Data retention (days) ---------------------------------------------------
+# Applied by `manage.py purge_personal_data` (run daily). Check against your legal duties.
+RETENTION_IP_HASH_DAYS = env.int("RETENTION_IP_HASH_DAYS", default=30)
+RETENTION_CANCELLED_ORDER_DAYS = env.int("RETENTION_CANCELLED_ORDER_DAYS", default=90)
+RETENTION_COMPLETED_ORDER_DAYS = env.int("RETENTION_COMPLETED_ORDER_DAYS", default=730)
+RETENTION_LOGIN_ATTEMPTS_DAYS = env.int("RETENTION_LOGIN_ATTEMPTS_DAYS", default=90)
+RETENTION_AUDIT_DAYS = env.int("RETENTION_AUDIT_DAYS", default=730)
+# Raw visit events; daily totals are kept beyond this.
+RETENTION_ANALYTICS_DAYS = env.int("RETENTION_ANALYTICS_DAYS", default=180)
+
+# --- Analytics ----------------------------------------------------------------
+# Request header carrying the visitor's country set by a trusted proxy, e.g. Cloudflare's
+# "HTTP_CF_IPCOUNTRY". Empty: no country is recorded (there is no IP geolocation here).
+ANALYTICS_COUNTRY_HEADER = env("ANALYTICS_COUNTRY_HEADER", default="")

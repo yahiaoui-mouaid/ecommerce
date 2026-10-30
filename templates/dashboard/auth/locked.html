@@ -1,7 +1,8 @@
 {% extends "dashboard/auth/base_auth.html" %}
-{% block title %}Accès bloqué{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Accès bloqué" %}{% endblock %}
 
 {% block content %}
-<h1 class="mb-2 text-xl font-bold">Accès temporairement bloqué</h1>
-<p class="text-sm leading-relaxed text-muted">Trop de tentatives de connexion incorrectes. Réessayez dans une heure. Si ce n'était pas vous, prévenez le propriétaire de la boutique.</p>
+<h1 class="mb-2 text-xl font-bold">{% translate "Accès temporairement bloqué" %}</h1>
+<p class="text-sm leading-relaxed text-muted">{% translate "Trop de tentatives de connexion incorrectes. Réessayez dans une heure. Si ce n'était pas vous, prévenez le propriétaire de la boutique." %}</p>
 {% endblock %}

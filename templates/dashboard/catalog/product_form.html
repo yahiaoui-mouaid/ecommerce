@@ -1,11 +1,12 @@
 {% extends "dashboard/base.html" %}
-{% block title %}{% if product.pk %}{{ product.name }}{% else %}Nouveau produit{% endif %}{% endblock %}
+{% load i18n %}
+{% block title %}{% if product.pk %}{{ product.name }}{% else %}{% translate "Nouveau produit" %}{% endif %}{% endblock %}
 
 {% block content %}
-<a href="{% url 'dashboard:products' %}" class="text-sm">← Produits</a>
+<a href="{% url 'dashboard:products' %}" class="text-sm">← {% translate "Produits" %}</a>
 <div class="mt-2 mb-5 flex flex-wrap items-center justify-between gap-3">
-  <h1 class="text-[28px] font-extrabold tracking-tight">{% if product.pk %}{{ product.name }}{% else %}Nouveau produit{% endif %}</h1>
-  {% if product.pk %}<a href="{{ product.get_absolute_url }}" class="btn-outline">Voir sur la boutique</a>{% endif %}
+  <h1 class="text-[28px] font-extrabold tracking-tight">{% if product.pk %}{{ product.name }}{% else %}{% translate "Nouveau produit" %}{% endif %}</h1>
+  {% if product.pk %}<a href="{{ product.get_absolute_url }}" class="btn-outline">{% translate "Voir sur la boutique" %}</a>{% endif %}
 </div>
 
 <form method="post" class="flex flex-col gap-5">
@@ -15,7 +16,7 @@
   {% endif %}
 
   <section class="card grid gap-4 p-5 sm:grid-cols-2">
-    <h2 class="text-[17px] font-bold sm:col-span-2">Informations</h2>
+    <h2 class="text-[17px] font-bold sm:col-span-2">{% translate "Informations" %}</h2>
     <div class="flex flex-col gap-1">{% include "dashboard/_field.html" with field=form.name %}</div>
     <div class="flex flex-col gap-1">{% include "dashboard/_field.html" with field=form.slug %}</div>
     <div class="flex flex-col gap-1">{% include "dashboard/_field.html" with field=form.category %}</div>
@@ -28,61 +29,61 @@
 
   <section class="card flex flex-col gap-4 p-5" x-data="formset">
     <div class="flex flex-wrap items-baseline justify-between gap-3">
-      <h2 class="text-[17px] font-bold">Variantes, prix et stock</h2>
-      <p class="text-xs text-muted">Le stock se modifie ensuite depuis la page Stock. Une variante vendue ne se supprime pas : désactivez-la.</p>
+      <h2 class="text-[17px] font-bold">{% translate "Variantes, prix et stock" %}</h2>
+      <p class="text-xs text-muted">{% translate "Le stock se modifie ensuite depuis la page Stock. Une variante vendue ne se supprime pas : désactivez-la." %}</p>
     </div>
     {{ variants.management_form }}
     <div x-ref="rows" class="flex flex-col gap-4">
       {% for vform in variants.forms %}{% include "dashboard/catalog/_variant_row.html" %}{% endfor %}
     </div>
     <template data-empty-form>{% with vform=variants.empty_form %}{% include "dashboard/catalog/_variant_row.html" %}{% endwith %}</template>
-    <button type="button" class="btn-outline self-start" @click="add">+ Ajouter une variante</button>
+    <button type="button" class="btn-outline self-start" @click="add">+ {% translate "Ajouter une variante" %}</button>
   </section>
 
   <section class="card flex flex-col gap-3 p-5" x-data="formset">
-    <h2 class="text-[17px] font-bold">Caractéristiques</h2>
+    <h2 class="text-[17px] font-bold">{% translate "Caractéristiques" %}</h2>
     {{ specs.management_form }}
     <div x-ref="rows" class="flex flex-col gap-2">
       {% for sform in specs.forms %}{% include "dashboard/catalog/_spec_row.html" %}{% endfor %}
     </div>
     <template data-empty-form>{% with sform=specs.empty_form %}{% include "dashboard/catalog/_spec_row.html" %}{% endwith %}</template>
-    <button type="button" class="btn-outline self-start" @click="add">+ Ajouter une ligne</button>
+    <button type="button" class="btn-outline self-start" @click="add">+ {% translate "Ajouter une ligne" %}</button>
   </section>
 
-  <div class="flex gap-3"><button type="submit" class="btn-primary min-h-12 px-8">Enregistrer</button></div>
+  <div class="flex gap-3"><button type="submit" class="btn-primary min-h-12 px-8">{% translate "Enregistrer" %}</button></div>
 </form>
 
 <section id="photos" class="card mt-6 flex flex-col gap-4 p-5">
-  <h2 class="text-[17px] font-bold">Photos</h2>
+  <h2 class="text-[17px] font-bold">{% translate "Photos" %}</h2>
   {% if product.pk %}
     <form method="post" action="{% url 'dashboard:product_photos' product.pk %}" enctype="multipart/form-data" class="flex flex-wrap items-end gap-3">
       {% csrf_token %}
-      <label class="label-sm">Ajouter des photos (JPEG, PNG ou WebP, 8 Mo max, 10 à la fois)
+      <label class="label-sm">{% translate "Ajouter des photos (JPEG, PNG ou WebP, 8 Mo max, 10 à la fois)" %}
         <input type="file" name="photos" multiple required accept="image/jpeg,image/png,image/webp" class="text-sm">
       </label>
-      <button type="submit" class="btn-dark">Envoyer</button>
+      <button type="submit" class="btn-dark">{% translate "Envoyer" %}</button>
     </form>
-    <p class="text-xs text-muted">Les photos sont redimensionnées et leurs métadonnées (dont la localisation GPS) sont supprimées. La première photo (plus petit ordre) est l'image principale.</p>
+    <p class="text-xs text-muted">{% translate "Les photos sont redimensionnées et leurs métadonnées (dont la localisation GPS) sont supprimées. La première photo (plus petit ordre) est l'image principale." %}</p>
     <ul class="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
       {% for photo in photos %}
         <li class="flex flex-col gap-2 rounded-lg border border-line p-3">
           <img src="{{ photo.url }}" alt="{{ photo.alt_text }}" width="220" height="220" loading="lazy" class="aspect-square w-full rounded bg-placeholder object-contain">
           <form method="post" action="{% url 'dashboard:product_photo' product.pk photo.pk %}" class="flex flex-col gap-2">
             {% csrf_token %}
-            <label class="label-sm">Texte alternatif<input type="text" name="alt_text" value="{{ photo.alt_text }}" maxlength="200" class="field h-9"></label>
-            <label class="label-sm">Ordre<input type="number" name="position" value="{{ photo.position }}" min="0" max="999" class="field h-9 w-24"></label>
+            <label class="label-sm">{% translate "Texte alternatif" %}<input type="text" name="alt_text" value="{{ photo.alt_text }}" maxlength="200" class="field h-9"></label>
+            <label class="label-sm">{% translate "Ordre" %}<input type="number" name="position" value="{{ photo.position }}" min="0" max="999" class="field h-9 w-24"></label>
             <div class="flex gap-2">
-              <button name="action" value="save" class="btn-outline min-h-9 flex-1 px-3 text-sm">Enregistrer</button>
-              <button name="action" value="delete" class="btn-outline min-h-9 px-3 text-sm text-sale">Supprimer</button>
+              <button name="action" value="save" class="btn-outline min-h-9 flex-1 px-3 text-sm">{% translate "Enregistrer" %}</button>
+              <button name="action" value="delete" class="btn-outline min-h-9 px-3 text-sm text-sale">{% translate "Supprimer" %}</button>
             </div>
           </form>
         </li>
       {% empty %}
-        <li class="text-sm text-muted">Aucune photo.</li>
+        <li class="text-sm text-muted">{% translate "Aucune photo." %}</li>
       {% endfor %}
     </ul>
   {% else %}
-    <p class="text-sm text-muted">Enregistrez d'abord le produit pour ajouter des photos.</p>
+    <p class="text-sm text-muted">{% translate "Enregistrez d'abord le produit pour ajouter des photos." %}</p>
   {% endif %}
 </section>
 {% endblock %}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n money %}
 
-{% block title %}{% translate "Panier" %} — {% translate "Boutique" %}{% endblock %}
+{% block title %}{% translate "Panier" %} — {{ shop.name }}{% endblock %}
 
 {% block content %}
 <div id="panier" class="container-page pt-8">

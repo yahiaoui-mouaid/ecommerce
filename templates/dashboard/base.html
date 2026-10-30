@@ -1,10 +1,10 @@
-{% load static dashboard %}<!doctype html>
-<html lang="fr" dir="ltr">
+{% load static dashboard i18n %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>{% block title %}Tableau de bord{% endblock %} — Gestion</title>
+  <title>{% block title %}{% translate "Tableau de bord" %}{% endblock %} — {% translate "Gestion" %}</title>
   <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "allowScriptTags": false}'>
   <link rel="stylesheet" href="{% static 'dist/app.css' %}">
   <script src="{% static 'js/app.js' %}" defer></script>
@@ -15,34 +15,41 @@
 {% nav_counts as counts %}
 {% with section=request.resolver_match.url_name|default:"" %}
 <div class="flex min-h-screen flex-wrap">
-  <nav aria-label="Gestion" class="flex flex-[1_1_232px] flex-col gap-1 bg-ink px-3.5 py-5 text-sm lg:max-w-[260px] print:hidden">
-    <a href="{% url 'dashboard:home' %}" class="px-3 pb-4 text-[22px] font-extrabold tracking-tight text-white no-underline">souk<span class="text-[#5fb89a]">.</span> <span class="text-[13px] font-semibold text-[#9fb0a7]">gestion</span></a>
-    {% url 'dashboard:home' as u %}{% include "dashboard/_nav_link.html" with href=u label="Accueil" match="home" %}
-    {% url 'dashboard:orders' as u %}{% include "dashboard/_nav_link.html" with href=u label="Commandes" count=counts.new_orders match="order" %}
+  <nav aria-label="{% translate 'Gestion' %}" class="flex flex-[1_1_232px] flex-col gap-1 bg-ink px-3.5 py-5 text-sm lg:max-w-[260px] print:hidden">
+    <a href="{% url 'dashboard:home' %}" class="px-3 pb-4 text-[22px] font-extrabold tracking-tight text-white no-underline">{{ shop.name }} <span class="text-[13px] font-semibold text-[#9fb0a7]">{% translate "gestion" %}</span></a>
+    {% translate "Accueil" as l %}{% url 'dashboard:home' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="home" %}
+    {% translate "Commandes" as l %}{% url 'dashboard:orders' as u %}{% include "dashboard/_nav_link.html" with href=u label=l count=counts.new_orders match="order" %}
     {% if perms.catalog.change_product %}
-      {% url 'dashboard:products' as u %}{% include "dashboard/_nav_link.html" with href=u label="Produits" match="product" %}
-      {% url 'dashboard:categories' as u %}{% include "dashboard/_nav_link.html" with href=u label="Catégories et marques" match="categor" match2="brand" %}
+      {% translate "Produits" as l %}{% url 'dashboard:products' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="product" %}
+      {% translate "Catégories et marques" as l %}{% url 'dashboard:categories' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="categor" match2="brand" %}
     {% endif %}
     {% if perms.inventory.view_stockmovement %}
-      {% url 'dashboard:stock' as u %}{% include "dashboard/_nav_link.html" with href=u label="Stock" count=counts.low_stock warn=True match="stock" %}
+      {% translate "Stock" as l %}{% url 'dashboard:stock' as u %}{% include "dashboard/_nav_link.html" with href=u label=l count=counts.low_stock warn=True match="stock" %}
+    {% endif %}
+    {% if perms.analytics.view_analytics %}
+      {% translate "Analyse" as l %}{% url 'dashboard:analytics' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="analytics" %}
+    {% endif %}
+    {% if perms.finance.view_finances %}
+      {% translate "Finances" as l %}{% url 'dashboard:finance' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="finance" match2="courier" match3="settlement" match4="expense" %}
     {% endif %}
     {% if perms.locations.change_wilaya %}
-      {% url 'dashboard:delivery_fees' as u %}{% include "dashboard/_nav_link.html" with href=u label="Livraison" match="delivery_fees" %}
+      {% translate "Livraison" as l %}{% url 'dashboard:delivery_fees' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="delivery_fees" %}
     {% endif %}
     {% if perms.accounts.manage_team %}
-      {% url 'dashboard:team' as u %}{% include "dashboard/_nav_link.html" with href=u label="Équipe" match="team" %}
+      {% translate "Équipe" as l %}{% url 'dashboard:team' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="team" %}
     {% endif %}
     {% if perms.audit.view_auditlog %}
-      {% url 'dashboard:audit' as u %}{% include "dashboard/_nav_link.html" with href=u label="Journal" match="audit" %}
+      {% translate "Journal" as l %}{% url 'dashboard:audit' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="audit" %}
     {% endif %}
     <div class="mt-auto flex flex-col gap-1 border-t border-[#2e3b34] px-3 pt-4">
       <span class="font-semibold text-white">{{ request.user.get_full_name|default:request.user.get_username }}</span>
-      <span class="text-xs text-[#9fb0a7]">{{ request.user.role|default:"—" }} · 2FA activée</span>
-      <a href="{% url 'dashboard:account' %}" class="py-1 text-[13px] text-[#c9d3ce]">Mon compte</a>
-      <a href="{% url 'home' %}" class="py-1 text-[13px] text-[#c9d3ce]">Voir la boutique</a>
+      <span class="text-xs text-[#9fb0a7]">{{ request.user.role|role_label|default:"—" }} · {% translate "2FA activée" %}</span>
+      <a href="{% url 'dashboard:account' %}" class="py-1 text-[13px] text-[#c9d3ce]">{% translate "Mon compte" %}</a>
+      <a href="{% url 'home' %}" class="py-1 text-[13px] text-[#c9d3ce]">{% translate "Voir la boutique" %}</a>
+      {% include "dashboard/_lang_switch.html" with button_class="cursor-pointer py-1 text-[13px] text-[#c9d3ce] underline" %}
       <form method="post" action="{% url 'dashboard:logout' %}">
         {% csrf_token %}
-        <button type="submit" class="cursor-pointer py-1 text-[13px] text-[#c9d3ce] underline">Se déconnecter</button>
+        <button type="submit" class="cursor-pointer py-1 text-[13px] text-[#c9d3ce] underline">{% translate "Se déconnecter" %}</button>
       </form>
     </div>
   </nav>

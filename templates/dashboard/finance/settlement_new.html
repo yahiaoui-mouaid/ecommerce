@@ -1,0 +1,72 @@
+{% extends "dashboard/base.html" %}
+{% load money i18n %}
+{% block title %}{% translate "Nouveau versement" %}{% endblock %}
+
+{% block content %}
+<a href="{% url 'dashboard:settlements' %}" class="text-sm">← {% translate "Versements" %}</a>
+<h1 class="mt-2 mb-2 text-[28px] font-extrabold tracking-tight">{% translate "Enregistrer un versement" %}</h1>
+<p class="mb-5 max-w-2xl text-sm text-muted">{% translate "Quand un livreur vous remet l'argent des colis livrés (en retenant ses frais), cochez les colis concernés et indiquez le montant réellement reçu. Les colis refusés y figurent aussi pour leurs frais de retour." %}</p>
+
+<form method="get" class="card mb-5 flex flex-wrap items-end gap-3 p-4">
+  <label class="label-sm flex-[1_1_240px]">{% translate "Livreur" %}
+    <select name="livreur" class="field h-10" required>
+      <option value="">{% translate "Choisir…" %}</option>
+      {% for c in couriers %}<option value="{{ c.pk }}" {% if courier.pk == c.pk %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <button class="btn-dark min-h-10">{% translate "Afficher ses colis" %}</button>
+  {% if not couriers %}{% url 'dashboard:couriers' as couriers_url %}<p class="text-sm text-muted">{% blocktranslate trimmed %}Ajoutez d'abord un livreur dans <a href="{{ couriers_url }}">Livreurs</a>.{% endblocktranslate %}</p>{% endif %}
+</form>
+
+{% if courier %}
+<form method="post" x-data="settlementCalc" @input="recalc" @change="recalc" class="flex flex-col gap-5">
+  {% csrf_token %}
+  <input type="hidden" name="livreur" value="{{ courier.pk }}">
+  {% if errors or form.errors %}
+    <div role="alert" class="rounded-lg bg-sale-soft p-4 text-sm font-semibold text-sale">
+      {% for e in errors %}<p>{{ e }}</p>{% endfor %}
+      {% for field in form %}{% for e in field.errors %}<p>{{ field.label }} : {{ e }}</p>{% endfor %}{% endfor %}
+    </div>
+  {% endif %}
+
+  <section class="card overflow-x-auto">
+    <table class="w-full text-sm tabular-nums">
+      <thead><tr><th class="cell-head"><span class="sr-only">{% translate "Inclure" %}</span></th><th class="cell-head">{% translate "Commande" %}</th><th class="cell-head">{% translate "État" %}</th><th class="cell-head text-end">{% translate "Total client" %}</th><th class="cell-head">{% translate "Encaissé" %}</th><th class="cell-head">{% translate "Frais livraison" %}</th><th class="cell-head">{% translate "Frais retour" %}</th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+          {% with o=row.order %}
+          <tr data-row>
+            <td class="cell"><input type="checkbox" name="o-{{ o.pk }}-include" data-include aria-label="{% translate 'Inclure' %} {{ o.public_ref }}" {% if row.include %}checked{% endif %} class="size-4 accent-brand"></td>
+            <td class="cell font-semibold"><a href="{% url 'dashboard:order_detail' o.public_ref %}" dir="ltr">{{ o.public_ref }}</a> <span class="text-xs font-normal text-muted">{{ o.wilaya }}</span></td>
+            <td class="cell">{% if row.delivered %}<span class="badge bg-brand-soft text-brand">{% translate "Livrée" %} {{ o.delivered_at|date:"d/m" }}</span>{% else %}<span class="badge bg-sale-soft text-sale">{% translate "Retournée" %} {{ o.returned_at|date:"d/m" }}</span>{% endif %}</td>
+            <td class="cell text-end">{{ o.total|dzd }}</td>
+            <td class="cell"><input type="text" inputmode="decimal" dir="ltr" name="o-{{ o.pk }}-amount" value="{{ row.amount }}" data-amount aria-label="{% translate 'Encaissé' %} {{ o.public_ref }}" class="field h-9 w-28" {% if not row.delivered %}readonly{% endif %}></td>
+            <td class="cell"><input type="text" inputmode="decimal" dir="ltr" name="o-{{ o.pk }}-fee" value="{{ row.fee }}" data-fee aria-label="{% translate 'Frais livraison' %} {{ o.public_ref }}" class="field h-9 w-24"></td>
+            <td class="cell"><input type="text" inputmode="decimal" dir="ltr" name="o-{{ o.pk }}-return_fee" value="{{ row.return_fee }}" data-return aria-label="{% translate 'Frais retour' %} {{ o.public_ref }}" class="field h-9 w-24" {% if row.delivered %}readonly{% endif %}></td>
+          </tr>
+          {% endwith %}
+        {% empty %}
+          <tr><td colspan="7" class="px-3 py-10 text-center text-muted">{% blocktranslate with name=courier.name %}Aucun colis livré ou retourné en attente de versement pour {{ name }}.{% endblocktranslate %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  {% if rows %}
+  <div class="flex flex-wrap items-start gap-5">
+    <section class="card flex flex-[2_1_380px] flex-col gap-4 p-5">
+      {% for field in form.visible_fields %}<div class="flex flex-col gap-1">{% include "dashboard/_field.html" %}</div>{% endfor %}
+      <button type="submit" class="btn-primary self-start">{% translate "Enregistrer le versement" %}</button>
+    </section>
+    <aside class="card flex flex-[1_1_260px] flex-col gap-2 p-5 text-sm tabular-nums">
+      <h2 class="text-[17px] font-bold">{% translate "Calcul" %}</h2>
+      <div class="flex justify-between"><span class="text-muted">{% translate "Encaissé par le livreur" %}</span><span x-text="gross" dir="ltr">—</span></div>
+      <div class="flex justify-between"><span class="text-muted">− {% translate "Frais retenus" %}</span><span x-text="fees" dir="ltr">—</span></div>
+      <div class="flex justify-between border-t border-line pt-2 text-base font-extrabold"><span>{% translate "Net attendu" %}</span><span x-text="net" dir="ltr">—</span></div>
+      <p class="text-xs text-muted">{% translate "Comparez avec le montant reçu : un écart sera signalé." %}</p>
+    </aside>
+  </div>
+  {% endif %}
+</form>
+{% endif %}
+{% endblock %}

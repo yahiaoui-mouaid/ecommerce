@@ -1,0 +1,10 @@
+{% load i18n %}{% get_current_language as LANG %}
+<form method="post" action="{% url 'dashboard:set_language' %}">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% if LANG == "ar" %}
+    <button type="submit" name="language" value="fr" lang="fr" class="{{ button_class }}">Français</button>
+  {% else %}
+    <button type="submit" name="language" value="ar" lang="ar" class="{{ button_class }}">العربية</button>
+  {% endif %}
+</form>
