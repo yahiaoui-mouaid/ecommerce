@@ -237,3 +237,8 @@ latest dump into a throw-away database and checks it, without touching productio
 - Legal pages (FR/AR): `/pages/confidentialite/`, `/pages/conditions-de-vente/`,
   `/pages/livraison-et-retours/`, `/pages/mentions-legales/`.
 
+
+## Free demo (Render + Neon + Cloudinary)
+
+`render.yaml` and `.github/workflows/scheduled-jobs.yml` deploy a demo on free tiers, with photos
+on Cloudinary (`apps/core/storage.py`). Step by step: [docs/deploy-render.md](docs/deploy-render.md).

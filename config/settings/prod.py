@@ -19,14 +19,28 @@ SECURE_HSTS_PRELOAD = False
 # Preload is a near-permanent commitment for the whole domain; decide on it after launch.
 SILENCED_SYSTEM_CHECKS = ["security.W021"]
 
-# One proxy (Caddy) sits in front of the app: trust exactly one X-Forwarded-For hop.
-AXES_IPWARE_PROXY_COUNT = 1
+# Proxies in front of the app whose X-Forwarded-For entries are trusted: 1 for Caddy on the
+# VPS. On a PaaS, check the IP shown in the audit log after signing in and adjust.
+TRUSTED_PROXY_COUNT = env.int("TRUSTED_PROXY_COUNT", default=1)
+AXES_IPWARE_PROXY_COUNT = TRUSTED_PROXY_COUNT
 AXES_IPWARE_META_PRECEDENCE_ORDER = ["HTTP_X_FORWARDED_FOR", "REMOTE_ADDR"]
 
-STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-    "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"},
-}
+# VPS: Caddy serves /static and /media from disk. PaaS (no Caddy, no persistent disk):
+# SERVE_STATIC=true lets WhiteNoise serve the static files, and CLOUDINARY_URL stores photos.
+SERVE_STATIC = env.bool("SERVE_STATIC", default=False)
+if SERVE_STATIC:
+    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")  # noqa: F405
+    STATIC_BACKEND = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+else:
+    STATIC_BACKEND = "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
+
+if env("CLOUDINARY_URL", default=""):
+    MEDIA_BACKEND = {"BACKEND": "apps.core.storage.CloudinaryStorage"}
+    CONTENT_SECURITY_POLICY["DIRECTIVES"]["img-src"].append("https://res.cloudinary.com")  # noqa: F405
+else:
+    MEDIA_BACKEND = {"BACKEND": "django.core.files.storage.FileSystemStorage"}
+
+STORAGES = {"default": MEDIA_BACKEND, "staticfiles": {"BACKEND": STATIC_BACKEND}}
 
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = env("EMAIL_HOST", default="")
@@ -36,7 +50,6 @@ EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 EMAIL_USE_TLS = True
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="boutique@localhost")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
-TRUSTED_PROXY_COUNT = 1
 
 # Error tracking (Sentry or self-hosted GlitchTip), only when a DSN is configured.
 SENTRY_DSN = env("SENTRY_DSN", default="")

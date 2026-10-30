@@ -1,0 +1,54 @@
+# Render Blueprint for the free demo: one Docker web service. The database is on Neon and
+# product photos on Cloudinary; scheduled jobs run from .github/workflows/scheduled-jobs.yml.
+# Secrets marked "sync: false" are typed in the Render dashboard, never committed.
+services:
+  - type: web
+    name: boutique
+    runtime: docker
+    dockerfilePath: deploy/Dockerfile
+    dockerContext: .
+    plan: free
+    region: frankfurt
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.prod
+      - key: DJANGO_SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: DJANGO_ADMIN_URL
+        sync: false
+      - key: SERVE_STATIC
+        value: "true"
+      - key: DJANGO_STATIC_ROOT
+        value: /srv/static
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: TRUSTED_PROXY_COUNT
+        value: "1"
+      - key: DJANGO_HSTS_SECONDS
+        value: "3600"
+      - key: SHOP_NAME
+        sync: false
+      - key: SHOP_LEGAL_NAME
+        sync: false
+      - key: SHOP_ADDRESS
+        sync: false
+      - key: SHOP_PHONE
+        sync: false
+      - key: SHOP_EMAIL
+        sync: false
+      - key: SHOP_HOURS
+        sync: false
+      - key: SHOP_RC
+        sync: false
+      - key: SHOP_NIF
+        sync: false
+      - key: SHOP_HOSTING
+        sync: false

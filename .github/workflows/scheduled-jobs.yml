@@ -1,0 +1,50 @@
+# Render's free plan has no cron jobs, so the nightly and hourly commands run here, directly
+# against the Neon database. Needs the repository secrets listed in docs/deploy-render.md.
+# Times are UTC (Algeria is UTC+1).
+name: Scheduled jobs
+
+on:
+  schedule:
+    - cron: "7 * * * *"    # hourly: cancel unconfirmed orders past their delay
+    - cron: "15 1 * * *"   # 02:15 Algiers: analytics daily totals
+    - cron: "30 2 * * *"   # 03:30 Algiers: data retention
+  workflow_dispatch:
+    inputs:
+      command:
+        description: Command to run now
+        type: choice
+        options: [expire_unconfirmed_orders, rollup_analytics, purge_personal_data]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-jobs
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: vars.SCHEDULED_JOBS_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.prod
+      DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DJANGO_ALLOWED_HOSTS: localhost
+      DJANGO_ADMIN_URL: not-used/
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --no-dev
+      - name: Pick the command
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "7 * * * *")  cmd=expire_unconfirmed_orders ;;
+            "15 1 * * *") cmd=rollup_analytics ;;
+            "30 2 * * *") cmd=purge_personal_data ;;
+            *)            cmd="${{ inputs.command }}" ;;
+          esac
+          echo "cmd=$cmd" >> "$GITHUB_OUTPUT"
+      - run: uv run python manage.py ${{ steps.pick.outputs.cmd }}
