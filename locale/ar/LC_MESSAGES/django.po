@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ecommerce\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 19:47+0000\n"
+"POT-Creation-Date: 2026-10-31 08:07+0000\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -738,8 +738,8 @@ msgstr "تصحيح بعد الجرد (±)"
 msgid "Perte ou casse (−)"
 msgstr "ضياع أو كسر (−)"
 
-#: apps/dashboard/views/stock.py:84 templates/cart/cart.html:29
-#: templates/catalog/product_detail.html:92
+#: apps/dashboard/views/stock.py:84 templates/cart/cart.html:34
+#: templates/catalog/product_detail.html:119
 msgid "Quantité"
 msgstr "الكمية"
 
@@ -997,7 +997,7 @@ msgid ""
 "confirmer."
 msgstr "لديك طلبات قيد المعالجة. سنتصل بك لتأكيدها."
 
-#: apps/orders/services.py:82 templates/cart/cart.html:61
+#: apps/orders/services.py:82 templates/cart/cart.html:87
 msgid "Votre panier est vide."
 msgstr "سلتك فارغة."
 
@@ -1054,12 +1054,12 @@ msgstr "اطلب عبر الإنترنت وادفع عند الاستلام."
 msgid "Aller au contenu"
 msgstr "انتقل إلى المحتوى"
 
-#: templates/base.html:21 templates/cart/cart.html:56
-#: templates/catalog/product_detail.html:107
+#: templates/base.html:21 templates/cart/cart.html:67
+#: templates/catalog/product_detail.html:149 templates/orders/checkout.html:43
 msgid "Paiement à la livraison"
 msgstr "الدفع عند الاستلام"
 
-#: templates/base.html:25 templates/catalog/product_detail.html:108
+#: templates/base.html:25 templates/catalog/product_detail.html:150
 msgid "À domicile ou en point relais"
 msgstr "التوصيل إلى المنزل أو إلى نقطة الاستلام"
 
@@ -1072,6 +1072,7 @@ msgid "Rechercher un produit, une marque…"
 msgstr "ابحث عن منتج أو علامة تجارية…"
 
 #: templates/base.html:45 templates/cart/cart.html:4
+#: templates/orders/checkout.html:10
 msgid "Panier"
 msgstr "السلة"
 
@@ -1112,11 +1113,11 @@ msgstr "معلومات"
 msgid "Livraison et retours"
 msgstr "التوصيل والإرجاع"
 
-#: templates/base.html:87 templates/orders/checkout.html:65
+#: templates/base.html:87 templates/orders/checkout.html:101
 msgid "Conditions de vente"
 msgstr "شروط البيع"
 
-#: templates/base.html:88 templates/orders/checkout.html:65
+#: templates/base.html:88 templates/orders/checkout.html:101
 msgid "Politique de confidentialité"
 msgstr "سياسة الخصوصية"
 
@@ -1128,42 +1129,68 @@ msgstr "البيانات القانونية"
 msgid "Voir le panier"
 msgstr "عرض السلة"
 
-#: templates/cart/cart.html:8 templates/orders/checkout.html:69
+#: templates/cart/cart.html:9 templates/orders/checkout.html:23
 msgid "Votre panier"
 msgstr "سلتك"
 
-#: templates/cart/cart.html:23
+#: templates/cart/cart.html:10 templates/orders/confirmation.html:48
+msgid "Continuer mes achats"
+msgstr "مواصلة التسوق"
+
+#: templates/cart/cart.html:27
+msgid "unité"
+msgstr "الوحدة"
+
+#: templates/cart/cart.html:29
 msgid "Indisponible dans cette quantité"
 msgstr "غير متوفر بهذه الكمية"
 
-#: templates/cart/cart.html:33 templates/dashboard/settings/audit.html:11
-#: templates/dashboard/stock/list.html:35
-msgid "OK"
-msgstr "تأكيد"
-
-#: templates/cart/cart.html:39
+#: templates/cart/cart.html:37 templates/cart/cart.html:47
 msgid "Retirer"
 msgstr "حذف"
 
-#: templates/cart/cart.html:49 templates/orders/_delivery.html:34
+#: templates/cart/cart.html:37 templates/catalog/product_detail.html:121
+msgid "Moins"
+msgstr "إنقاص"
+
+#: templates/cart/cart.html:39 templates/catalog/product_detail.html:123
+msgid "Plus"
+msgstr "زيادة"
+
+#: templates/cart/cart.html:57 templates/orders/confirmation.html:29
+msgid "Récapitulatif"
+msgstr "ملخص الطلب"
+
+#: templates/cart/cart.html:58 templates/cart/cart.html:77
+#: templates/orders/_delivery.html:34
 msgid "Sous-total"
 msgstr "المجموع الفرعي"
 
-#: templates/cart/cart.html:50
-msgid ""
-"Les frais de livraison dépendent de votre wilaya et s'affichent à l'étape "
-"suivante."
-msgstr "تختلف رسوم التوصيل حسب ولايتك وتظهر في الخطوة التالية."
+#: templates/cart/cart.html:59 templates/dashboard/base.html:30
+#: templates/dashboard/orders/detail.html:24
+#: templates/dashboard/orders/detail.html:46
+#: templates/dashboard/orders/detail.html:88
+#: templates/dashboard/orders/slip.html:38
+#: templates/dashboard/orders/slip.html:51
+#: templates/dashboard/settings/delivery_fees.html:3
+#: templates/orders/_delivery.html:35 templates/orders/checkout.html:62
+#: templates/orders/confirmation.html:36
+msgid "Livraison"
+msgstr "التوصيل"
 
-#: templates/cart/cart.html:52
+#: templates/cart/cart.html:59
+msgid "Selon votre wilaya"
+msgstr "حسب ولايتك"
+
+#: templates/cart/cart.html:61
 msgid "Retirez ou réduisez les articles indisponibles pour continuer."
 msgstr "احذف المنتجات غير المتوفرة أو قلّل كميتها للمتابعة."
 
-#: templates/cart/cart.html:54
+#: templates/cart/cart.html:63 templates/cart/cart.html:80
 msgid "Commander"
 msgstr "اطلب الآن"
 
-#: templates/cart/cart.html:62 templates/catalog/home.html:10
+#: templates/cart/cart.html:88 templates/catalog/home.html:10
 msgid "Voir les produits"
 msgstr "تصفح المنتجات"
 
@@ -1250,49 +1277,57 @@ msgstr "مسار التنقل"
 msgid "Accueil"
 msgstr "الرئيسية"
 
-#: templates/catalog/product_detail.html:27
+#: templates/catalog/product_detail.html:29
 msgid "Photos du produit"
 msgstr "صور المنتج"
 
-#: templates/catalog/product_detail.html:48
+#: templates/catalog/product_detail.html:39
+msgid "Photo précédente"
+msgstr "الصورة السابقة"
+
+#: templates/catalog/product_detail.html:42
+msgid "Photo suivante"
+msgstr "الصورة التالية"
+
+#: templates/catalog/product_detail.html:59
+msgid "Miniatures"
+msgstr "الصور المصغّرة"
+
+#: templates/catalog/product_detail.html:64
 #, python-format
 msgid "Photo %(n)s"
 msgstr "الصورة %(n)s"
 
-#: templates/catalog/product_detail.html:78
+#: templates/catalog/product_detail.html:103
 msgid "Choisissez"
 msgstr "اختر"
 
-#: templates/catalog/product_detail.html:98
+#: templates/catalog/product_detail.html:129
+#: templates/catalog/product_detail.html:143
 msgid "Ajouter au panier"
 msgstr "أضف إلى السلة"
 
-#: templates/catalog/product_detail.html:107
+#: templates/catalog/product_detail.html:149 templates/orders/checkout.html:43
 msgid "vous payez en espèces au livreur."
 msgstr "تدفع نقدًا لعامل التوصيل."
 
-#: templates/catalog/product_detail.html:108
+#: templates/catalog/product_detail.html:150
 msgid "frais selon votre wilaya, affichés avant de valider."
 msgstr "تختلف الرسوم حسب ولايتك وتظهر قبل التأكيد."
 
-#: templates/catalog/product_detail.html:109
+#: templates/catalog/product_detail.html:151
 msgid "Confirmation par téléphone"
 msgstr "تأكيد عبر الهاتف"
 
-#: templates/catalog/product_detail.html:109
+#: templates/catalog/product_detail.html:151
 msgid "avant l'envoi de votre colis."
 msgstr "قبل إرسال طردك."
 
-#: templates/catalog/product_detail.html:114
-msgid "Description"
-msgstr "الوصف"
+#: templates/catalog/product_detail.html:157
+msgid "À propos du produit"
+msgstr "حول المنتج"
 
-#: templates/catalog/product_detail.html:122
-#: templates/dashboard/catalog/product_form.html:44
-msgid "Caractéristiques"
-msgstr "المواصفات"
-
-#: templates/catalog/product_detail.html:139
+#: templates/catalog/product_detail.html:176
 msgid "Dans la même catégorie"
 msgstr "من نفس الفئة"
 
@@ -1323,7 +1358,7 @@ msgstr "التوفر"
 msgid "Appliquer"
 msgstr "تطبيق"
 
-#: templates/dashboard/_field.html:5 templates/orders/checkout.html:55
+#: templates/dashboard/_field.html:5 templates/orders/checkout.html:91
 msgid "facultatif"
 msgstr "اختياري"
 
@@ -1494,16 +1529,6 @@ msgstr "الفئات والعلامات التجارية"
 msgid "Stock"
 msgstr "المخزون"
 
-#: templates/dashboard/base.html:30 templates/dashboard/orders/detail.html:24
-#: templates/dashboard/orders/detail.html:46
-#: templates/dashboard/orders/detail.html:88
-#: templates/dashboard/orders/slip.html:38
-#: templates/dashboard/orders/slip.html:51
-#: templates/dashboard/settings/delivery_fees.html:3
-#: templates/orders/_delivery.html:35 templates/orders/confirmation.html:36
-msgid "Livraison"
-msgstr "التوصيل"
-
 #: templates/dashboard/base.html:33 templates/dashboard/settings/team.html:3
 #: templates/dashboard/settings/team.html:7
 #: templates/dashboard/settings/team_form.html:6
@@ -1589,12 +1614,16 @@ msgstr "يُعدَّل المخزون لاحقًا من صفحة المخزون.
 msgid "Ajouter une variante"
 msgstr "إضافة نوع"
 
+#: templates/dashboard/catalog/product_form.html:44
+msgid "Caractéristiques"
+msgstr "المواصفات"
+
 #: templates/dashboard/catalog/product_form.html:50
 msgid "Ajouter une ligne"
 msgstr "إضافة سطر"
 
 #: templates/dashboard/catalog/product_form.html:53
-#: templates/dashboard/catalog/product_form.html:76
+#: templates/dashboard/catalog/product_form.html:80
 #: templates/dashboard/catalog/simple_form.html:12
 #: templates/dashboard/settings/team_form.html:13
 msgid "Enregistrer"
@@ -1604,15 +1633,27 @@ msgstr "حفظ"
 msgid "Photos"
 msgstr "الصور"
 
-#: templates/dashboard/catalog/product_form.html:61
-msgid "Ajouter des photos (JPEG, PNG ou WebP, 8 Mo max, 10 à la fois)"
-msgstr "إضافة صور (JPEG أو PNG أو WebP، 8 ميغابايت كحد أقصى، 10 في كل مرة)"
+#: templates/dashboard/catalog/product_form.html:63
+msgid "Choisir des photos"
+msgstr "اختيار الصور"
 
 #: templates/dashboard/catalog/product_form.html:64
-msgid "Envoyer"
-msgstr "إرسال"
+msgid "Aucune photo choisie"
+msgstr "لم يتم اختيار أي صورة"
 
-#: templates/dashboard/catalog/product_form.html:66
+#: templates/dashboard/catalog/product_form.html:65
+msgid "JPEG, PNG ou WebP, 8 Mo max, 10 à la fois"
+msgstr "JPEG أو PNG أو WebP، 8 ميغابايت كحد أقصى، 10 صور في المرة"
+
+#: templates/dashboard/catalog/product_form.html:67
+msgid "Ajouter les photos"
+msgstr "إضافة الصور"
+
+#: templates/dashboard/catalog/product_form.html:68
+msgid "photo(s) choisie(s)"
+msgstr "صورة/صور مختارة"
+
+#: templates/dashboard/catalog/product_form.html:70
 msgid ""
 "Les photos sont redimensionnées et leurs métadonnées (dont la localisation "
 "GPS) sont supprimées. La première photo (plus petit ordre) est l'image "
@@ -1621,23 +1662,23 @@ msgstr ""
 "يُعاد تحجيم الصور وتُحذف بياناتها الوصفية (ومنها موقع GPS). الصورة الأولى "
 "(أصغر ترتيب) هي الصورة الرئيسية."
 
-#: templates/dashboard/catalog/product_form.html:73
+#: templates/dashboard/catalog/product_form.html:77
 msgid "Texte alternatif"
 msgstr "النص البديل"
 
-#: templates/dashboard/catalog/product_form.html:74
+#: templates/dashboard/catalog/product_form.html:78
 msgid "Ordre"
 msgstr "الترتيب"
 
-#: templates/dashboard/catalog/product_form.html:77
+#: templates/dashboard/catalog/product_form.html:81
 msgid "Supprimer"
 msgstr "حذف"
 
-#: templates/dashboard/catalog/product_form.html:82
+#: templates/dashboard/catalog/product_form.html:86
 msgid "Aucune photo."
 msgstr "لا توجد صور."
 
-#: templates/dashboard/catalog/product_form.html:86
+#: templates/dashboard/catalog/product_form.html:90
 msgid "Enregistrez d'abord le produit pour ajouter des photos."
 msgstr "احفظ المنتج أولًا لإضافة الصور."
 
@@ -1838,7 +1879,7 @@ msgstr "الزبون والتوصيل"
 msgid "Téléphone"
 msgstr "الهاتف"
 
-#: templates/dashboard/orders/detail.html:25
+#: templates/dashboard/orders/detail.html:25 templates/orders/checkout.html:84
 msgid "Adresse"
 msgstr "العنوان"
 
@@ -2044,6 +2085,11 @@ msgstr "عمليات الدخول والتعديلات والتصدير. لا ي
 #: templates/dashboard/settings/audit.html:10
 msgid "Action, utilisateur ou objet"
 msgstr "الإجراء أو المستخدم أو العنصر"
+
+#: templates/dashboard/settings/audit.html:11
+#: templates/dashboard/stock/list.html:35
+msgid "OK"
+msgstr "تأكيد"
 
 #: templates/dashboard/settings/audit.html:15
 #: templates/dashboard/stock/movements.html:21
@@ -2339,49 +2385,57 @@ msgstr "المبلغ المستحق عند الاستلام"
 msgid "Choisissez votre wilaya pour voir les frais de livraison."
 msgstr "اختر ولايتك لعرض رسوم التوصيل."
 
-#: templates/orders/checkout.html:4 templates/orders/checkout.html:9
+#: templates/orders/checkout.html:4 templates/orders/checkout.html:14
 msgid "Finaliser la commande"
 msgstr "إتمام الطلب"
 
-#: templates/orders/checkout.html:23
+#: templates/orders/checkout.html:9
+msgid "Étapes"
+msgstr "المراحل"
+
+#: templates/orders/checkout.html:12
+msgid "Livraison et confirmation"
+msgstr "التوصيل والتأكيد"
+
+#: templates/orders/checkout.html:24
+msgid "Modifier le panier"
+msgstr "تعديل السلة"
+
+#: templates/orders/checkout.html:55
 msgid "Vos coordonnées"
 msgstr "معلوماتك"
 
-#: templates/orders/checkout.html:24
+#: templates/orders/checkout.html:56
 msgid "Ex. Amina Benali"
 msgstr "مثال: أمينة بن علي"
 
-#: templates/orders/checkout.html:25
+#: templates/orders/checkout.html:57
 msgid "Nous vous appelons sur ce numéro pour confirmer la commande."
 msgstr "سنتصل بك على هذا الرقم لتأكيد الطلب."
 
-#: templates/orders/checkout.html:34
+#: templates/orders/checkout.html:69
 msgid "Choisissez votre wilaya"
 msgstr "اختر ولايتك"
 
-#: templates/orders/checkout.html:40
+#: templates/orders/checkout.html:75
 msgid "La livraison n'est pas encore ouverte. Revenez bientôt."
 msgstr "التوصيل غير متاح بعد. عد قريبًا."
 
-#: templates/orders/checkout.html:51
+#: templates/orders/checkout.html:87
 msgid "Rue, cité, bâtiment, repère…"
 msgstr "الشارع، الحي، العمارة، علامة مميزة…"
 
-#: templates/orders/checkout.html:56
+#: templates/orders/checkout.html:92
 msgid "Ex. appeler après 17 h"
 msgstr "مثال: الاتصال بعد الساعة 17"
 
-#: templates/orders/checkout.html:64
+#: templates/orders/checkout.html:100
 msgid "Confirmer la commande"
 msgstr "تأكيد الطلب"
 
-#: templates/orders/checkout.html:65
+#: templates/orders/checkout.html:101
 msgid "Vos coordonnées servent uniquement à traiter et livrer votre commande."
 msgstr "تُستخدم معلوماتك فقط لمعالجة طلبك وتوصيله."
-
-#: templates/orders/checkout.html:78
-msgid "Modifier le panier"
-msgstr "تعديل السلة"
 
 #: templates/orders/confirmation.html:14
 msgid "Commande annulée"
@@ -2404,10 +2458,6 @@ msgstr ""
 msgid "Numéro de commande"
 msgstr "رقم الطلب"
 
-#: templates/orders/confirmation.html:29
-msgid "Récapitulatif"
-msgstr "ملخص الطلب"
-
 #: templates/orders/confirmation.html:42
 msgid "gardez votre téléphone à portée."
 msgstr "أبقِ هاتفك قريبًا منك."
@@ -2423,27 +2473,3 @@ msgstr "تدفع لعامل التوصيل نقدًا."
 #: templates/orders/confirmation.html:47
 msgid "Cette page reste accessible pendant 7 jours via son lien."
 msgstr "تبقى هذه الصفحة متاحة لمدة 7 أيام عبر رابطها."
-
-#: templates/orders/confirmation.html:48
-msgid "Continuer mes achats"
-msgstr "مواصلة التسوق"
-
-#: templates/dashboard/catalog/product_form.html
-msgid "Choisir des photos"
-msgstr "اختيار الصور"
-
-#: templates/dashboard/catalog/product_form.html
-msgid "Aucune photo choisie"
-msgstr "لم يتم اختيار أي صورة"
-
-#: templates/dashboard/catalog/product_form.html
-msgid "JPEG, PNG ou WebP, 8 Mo max, 10 à la fois"
-msgstr "JPEG أو PNG أو WebP، 8 ميغابايت كحد أقصى، 10 صور في المرة"
-
-#: templates/dashboard/catalog/product_form.html
-msgid "Ajouter les photos"
-msgstr "إضافة الصور"
-
-#: templates/dashboard/catalog/product_form.html
-msgid "photo(s) choisie(s)"
-msgstr "صورة/صور مختارة"

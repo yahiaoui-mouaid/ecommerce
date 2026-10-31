@@ -70,6 +70,9 @@
   body {
     @apply bg-canvas font-sans text-ink antialiased;
   }
+  [x-cloak] {
+    display: none !important;
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand;
   }
@@ -86,6 +89,10 @@
 }
 @utility btn-dark {
   @apply btn bg-ink text-white hover:bg-ink-soft;
+}
+/* Storefront purchase actions (product, cart, checkout). */
+@utility btn-buy {
+  @apply btn min-h-[52px] bg-ink text-base text-white hover:bg-ink-soft disabled:cursor-not-allowed disabled:bg-line-strong disabled:text-white;
 }
 @utility btn-outline {
   @apply btn border border-line-strong bg-white text-ink hover:border-muted;

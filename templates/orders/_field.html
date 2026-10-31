@@ -8,7 +8,7 @@
          {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}
          {% if field.errors and not hide_errors %}aria-invalid="true"{% endif %}
          {% if field.errors and not hide_errors or help %}aria-describedby="{% if field.errors and not hide_errors %}err-{{ field.html_name }}{% endif %} {% if help %}help-{{ field.html_name }}{% endif %}"{% endif %}
-         class="field">
+         class="field h-12">
   {% if help %}<p id="help-{{ field.html_name }}" class="text-xs text-muted">{{ help }}</p>{% endif %}
   {% if field.errors and not hide_errors %}<p id="err-{{ field.html_name }}" class="text-sm font-semibold text-sale">{{ field.errors.0 }}</p>{% endif %}
 </div>
