@@ -7,4 +7,3 @@ class AuditConfig(AppConfig):
 
     def ready(self):
         from . import signals  # noqa: F401
- # hi 
