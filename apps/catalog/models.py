@@ -1,5 +1,6 @@
 import uuid
 
+from django.conf import settings
 from django.contrib.postgres.indexes import GinIndex
 from django.db import models
 from django.db.models import Case, Count, F, Max, Min, Q, When
@@ -77,6 +78,7 @@ class ProductQuerySet(models.QuerySet):
         return self.filter(
             status=Product.Status.PUBLISHED,
             category__is_active=True,
+            owner__is_active=True,
         ).filter(Q(brand__isnull=True) | Q(brand__is_active=True))
 
     def annotate_listing(self, at=None):
@@ -110,7 +112,7 @@ class ProductQuerySet(models.QuerySet):
         return (
             self.annotate_listing(at)
             .filter(min_price__isnull=False)
-            .select_related("brand", "category")
+            .select_related("owner", "brand", "category")
             .prefetch_related(
                 models.Prefetch("images", queryset=ProductImage.objects.order_by("position", "pk"))
             )
@@ -123,6 +125,13 @@ class Product(models.Model):
         PUBLISHED = "published", _("Publié")
         ARCHIVED = "archived", _("Archivé")
 
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="products",
+        verbose_name=_("vendeur"),
+        db_index=True,
+    )
     name = models.CharField(_("nom"), max_length=200)
     slug = models.SlugField(max_length=220, unique=True)
     category = models.ForeignKey(
@@ -164,9 +173,15 @@ class Product(models.Model):
         return self.name
 
     def save(self, *args, **kwargs):
+        creating = self._state.adding
         if self.status == self.Status.PUBLISHED and self.published_at is None:
             self.published_at = timezone.now()
         super().save(*args, **kwargs)
+        update_fields = kwargs.get("update_fields")
+        if not creating and (
+            update_fields is None or "owner" in update_fields or "owner_id" in update_fields
+        ):
+            self.variants.exclude(owner_id=self.owner_id).update(owner_id=self.owner_id)
 
     def get_absolute_url(self):
         return reverse("catalog:product", args=[self.slug])
@@ -207,7 +222,14 @@ def stock_status(available: int, threshold: int) -> str:
 
 class ProductVariant(models.Model):
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="variants")
-    sku = models.CharField(_("référence (SKU)"), max_length=64, unique=True)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="variants",
+        editable=False,
+        db_index=True,
+    )
+    sku = models.CharField(_("référence (SKU)"), max_length=64, db_index=True)
     label = models.CharField(
         _("variante"), max_length=120, blank=True, help_text=_("Ex. « 42 / Noir ». Vide si unique.")
     )
@@ -253,10 +275,27 @@ class ProductVariant(models.Model):
                 condition=Q(qty_reserved__lte=F("qty_on_hand")),
                 name="variant_reserved_within_on_hand",
             ),
+            models.UniqueConstraint(
+                fields=["owner", "sku"],
+                name="variant_unique_sku_per_owner",
+            ),
         ]
 
     def __str__(self):
         return f"{self.product.name} · {self.label}" if self.label else self.product.name
+
+    def save(self, *args, **kwargs):
+        if self.product_id and self.owner_id is None:
+            self.owner_id = self.product.owner_id
+            update_fields = kwargs.get("update_fields")
+            if update_fields is not None:
+                kwargs["update_fields"] = list({*update_fields, "owner"})
+        super().save(*args, **kwargs)
+
+    def clean(self):
+        super().clean()
+        if self.product_id and self.owner_id is None and self.product.owner_id:
+            self.owner_id = self.product.owner_id
 
     @property
     def available(self):

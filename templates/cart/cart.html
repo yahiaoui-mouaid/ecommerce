@@ -5,17 +5,17 @@
 
 {% block content %}
 <div id="panier" class="container-page pt-6 pb-28 lg:pt-10 lg:pb-0">
-  <div class="mb-6 flex items-baseline justify-between gap-3">
-    <h1 class="text-2xl font-bold tracking-tight sm:text-[30px]">{% translate "Votre panier" %}</h1>
-    {% if lines %}<a href="{% url 'catalog:list' %}" class="text-sm font-semibold text-muted">{% translate "Continuer mes achats" %}</a>{% endif %}
+  <div class="mb-6 flex items-baseline justify-between gap-3 border-b border-line pb-4">
+    <h1 class="font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{% translate "Votre panier" %}</h1>
+    {% if lines %}<a href="{% url 'catalog:list' %}" class="text-xs font-semibold tracking-[0.03em] text-muted uppercase no-underline hover:text-brand">{% translate "Continuer mes achats" %}</a>{% endif %}
   </div>
 
   {% if lines %}
   <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10">
     <ul class="flex flex-col gap-3">
       {% for line in lines %}
-      <li class="flex gap-4 rounded-2xl border border-line bg-white p-3 sm:p-4">
-        <a href="{{ line.product.get_absolute_url }}" class="block size-24 shrink-0 overflow-hidden rounded-xl border border-line bg-white sm:size-28" tabindex="-1" aria-hidden="true">
+      <li class="flex gap-4 rounded-[2px] border border-line bg-white p-3.5 sm:p-4">
+        <a href="{{ line.product.get_absolute_url }}" class="block size-24 shrink-0 overflow-hidden rounded-[2px] border border-line bg-panel/40 sm:size-28" tabindex="-1" aria-hidden="true">
           {% with img=line.product.main_image %}{% if img %}<img src="{{ img.url }}" alt="" width="112" height="112" class="size-full object-contain p-1.5">{% endif %}{% endwith %}
         </a>
         <div class="flex min-w-0 flex-1 flex-col gap-1">
@@ -24,6 +24,12 @@
             <span class="shrink-0 font-bold tabular-nums">{{ line.line_total|dzd }}</span>
           </div>
           {% if line.variant.label %}<span class="text-sm text-muted">{{ line.variant.label }}</span>{% endif %}
+          <span class="text-xs font-medium text-muted">
+            {% translate "Vendeur" %} <span class="font-mono font-semibold text-ink" dir="ltr">ID: {{ line.product.owner.seller_code }}</span>
+            {% if line.product.owner.rating_count %}
+              · <span class="font-semibold text-warn">★ {{ line.product.owner.rating_avg|floatformat:1 }}/5</span>
+            {% endif %}
+          </span>
           <span class="text-sm text-muted tabular-nums">{{ line.unit_price|dzd }} / {% translate "unité" %}</span>
           {% if not line.available %}
             <span class="text-sm font-semibold text-sale">{% translate "Indisponible dans cette quantité" %}</span>
@@ -31,7 +37,7 @@
           <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
             {# Each button submits the new quantity: works with or without JavaScript. #}
             <form method="post" action="{% url 'cart:update' %}" hx-post="{% url 'cart:update' %}" hx-target="#panier" hx-select="#panier" hx-swap="outerHTML"
-                  class="flex items-center rounded-lg border border-line-strong bg-white" role="group" aria-label="{% translate 'Quantité' %} — {{ line.product.name }}" dir="ltr">
+                  class="flex items-center rounded-[2px] border border-line-strong bg-white" role="group" aria-label="{% translate 'Quantité' %} — {{ line.product.name }}" dir="ltr">
               {% csrf_token %}
               <input type="hidden" name="variant" value="{{ line.variant.pk }}">
               <button type="submit" name="quantity" value="{{ line.quantity|add:'-1' }}" class="flex size-10 cursor-pointer items-center justify-center text-lg font-bold" aria-label="{% if line.quantity == 1 %}{% translate 'Retirer' %}{% else %}{% translate 'Moins' %}{% endif %}">−</button>
@@ -53,10 +59,15 @@
       {% endfor %}
     </ul>
 
-    <aside class="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 lg:sticky lg:top-6">
+    <aside class="flex flex-col gap-4 rounded-[2px] border border-line bg-white p-5 lg:sticky lg:top-6">
       <h2 class="text-base font-bold">{% translate "Récapitulatif" %}</h2>
       <div class="flex justify-between text-[15px]"><span class="text-muted">{% translate "Sous-total" %}</span><span class="font-bold tabular-nums">{{ subtotal|dzd }}</span></div>
       <div class="flex justify-between gap-3 text-[15px]"><span class="text-muted">{% translate "Livraison" %}</span><span class="text-end text-sm text-muted">{% translate "Selon votre wilaya" %}</span></div>
+      {% if seller_count > 1 %}
+        <p class="rounded-lg bg-info-soft p-3 text-xs leading-relaxed font-medium text-info">
+          {% blocktranslate with n=seller_count %}Votre panier contient des articles de {{ n }} vendeurs distincts. Des commandes et frais de livraison séparés s'appliquent par vendeur.{% endblocktranslate %}
+        </p>
+      {% endif %}
       {% if has_unavailable %}
         <p role="alert" class="rounded-lg bg-sale-soft p-3 text-sm font-semibold text-sale">{% translate "Retirez ou réduisez les articles indisponibles pour continuer." %}</p>
       {% else %}
@@ -82,8 +93,8 @@
     </div>
   {% endif %}
   {% else %}
-    <div class="flex flex-col items-center gap-3 rounded-2xl border border-line bg-white px-6 py-14 text-center">
-      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#9aa7a0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <div class="flex flex-col items-center gap-3 rounded-[2px] border border-line bg-white px-6 py-14 text-center">
+      <svg aria-hidden="true" class="text-line-strong" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
       <p class="text-lg font-semibold">{% translate "Votre panier est vide." %}</p>
       <a href="{% url 'catalog:list' %}" class="btn-buy mt-2 px-8">{% translate "Voir les produits" %}</a>
     </div>

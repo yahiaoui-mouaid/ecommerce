@@ -28,6 +28,7 @@ def checkout_data(w, **overrides):
         "wilaya": w.pk,
         "commune": Commune.objects.get(wilaya=w, name_fr="Kouba").pk,
         "delivery_type": "home",
+        "payment_method": "cod",
         "address": "Cité test, bâtiment 1",
         "customer_note": "",
         "website": "",
@@ -221,12 +222,14 @@ def test_delivery_fragment_lists_available_modes_without_errors(client, stocked,
 # --- Confirmation link --------------------------------------------------------
 
 
-def test_confirmation_needs_the_right_token_and_expires(client, stocked, wilaya):
+def test_confirmation_needs_the_right_token_and_expires(client, stocked, wilaya, settings):
     add(client, stocked(qty=5))
     url = client.post("/commander/", checkout_data(wilaya)).url
     assert client.get("/commande/wrong-token/").status_code == 404
 
-    Order.objects.update(created_at=timezone.now() - timedelta(days=8))
+    Order.objects.update(
+        created_at=timezone.now() - timedelta(days=settings.ORDER_CONFIRMATION_LINK_DAYS + 1)
+    )
     assert client.get(url).status_code == 404
 
 

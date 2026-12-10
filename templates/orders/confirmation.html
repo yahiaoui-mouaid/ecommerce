@@ -5,46 +5,290 @@
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
 
 {% block content %}
-<div class="container-page flex max-w-[640px] flex-col gap-4 pt-8">
-  <section class="flex flex-col items-center gap-3 rounded-2xl border border-line bg-white px-5 py-8 text-center">
-    <div aria-hidden="true" class="flex size-16 items-center justify-center rounded-full bg-brand-soft">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0e5a47" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+<div class="container-page flex max-w-[640px] flex-col gap-4 pt-8 pb-10">
+  {# Non-PII order recall payload for localStorage ("Mes commandes" menu in base.html). #}
+  <div class="sr-only" aria-hidden="true"
+       data-save-order
+       data-order-ref="{{ order.public_ref }}"
+       data-order-url="{{ confirmation_path }}"
+       data-seller-code="{{ primary_seller_code }}"></div>
+
+  <section class="flex flex-col items-center gap-3 rounded-[2px] border border-line bg-white px-5 py-8 text-center">
+    <div aria-hidden="true" class="flex size-16 items-center justify-center rounded-[2px] {% if order.status == 'cancelled' and order_entries|length == 1 %}bg-panel text-muted{% else %}bg-brand-soft text-brand{% endif %}">
+      {% if order.status == "cancelled" and order_entries|length == 1 %}
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      {% else %}
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      {% endif %}
     </div>
-    {% if order.status == "cancelled" %}
+    {% if order.status == "cancelled" and order_entries|length == 1 %}
       <h1 class="text-2xl font-extrabold">{% translate "Commande annulée" %}</h1>
+    {% elif order.status == "delivered" and order_entries|length == 1 %}
+      <h1 class="text-2xl font-extrabold">{% translate "Commande livrée !" %}</h1>
+      <p class="text-[15px] leading-relaxed text-ink-soft">
+        {% translate "Merci pour votre confiance. Vous pouvez maintenant évaluer votre vendeur." %}
+      </p>
     {% else %}
       <h1 class="text-2xl font-extrabold">{% translate "Commande reçue, merci !" %}</h1>
       <p class="text-[15px] leading-relaxed text-ink-soft">
         {% blocktranslate with phone=order.masked_phone %}Nous vous appellerons au <strong dir="ltr">{{ phone }}</strong> pour confirmer votre commande avant l'envoi.{% endblocktranslate %}
       </p>
     {% endif %}
-    <div class="flex flex-col gap-0.5 rounded-lg bg-[#f1f6f3] px-4 py-2.5">
-      <span class="text-xs text-muted">{% translate "Numéro de commande" %}</span>
-      <span dir="ltr" class="text-xl font-extrabold tracking-wider">{{ order.public_ref }}</span>
-    </div>
-    <p class="text-sm text-muted">{% translate "Statut" %} : <strong>{{ order.get_status_display }}</strong></p>
+    {% if order_entries|length == 1 %}
+      <div class="flex flex-col gap-0.5 rounded-[2px] border border-line bg-panel/60 px-5 py-2.5">
+        <span class="text-xs text-muted">{% translate "Numéro de commande" %}</span>
+        <span dir="ltr" class="text-xl font-extrabold tracking-wider">{{ order.public_ref }}</span>
+      </div>
+      <p class="text-sm text-muted">
+        {% translate "Vendeur" %} <strong class="font-mono text-ink" dir="ltr">ID: {{ primary_seller_code }}</strong> ·
+        {% translate "Statut" %} : <strong>{{ order.get_status_display }}</strong>
+      </p>
+    {% else %}
+      <p class="rounded-lg bg-info-soft px-4 py-2.5 text-sm font-semibold text-info">
+        {% blocktranslate with n=order_entries|length %}{{ n }} commandes créées (une par vendeur). Total combiné :{% endblocktranslate %}
+        <span class="font-extrabold tabular-nums">{{ combined_total|dzd }}</span>
+      </p>
+    {% endif %}
   </section>
 
+  {% for entry in order_entries %}
+  {% with o=entry.order escrow=entry.escrow %}
   <section class="rounded-xl border border-line bg-white p-5">
-    <h2 class="mb-3 text-lg font-bold">{% translate "Récapitulatif" %}</h2>
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-lg font-bold">
+        {% if order_entries|length > 1 %}
+          {% translate "Commande" %} <span dir="ltr">{{ o.public_ref }}</span>
+        {% else %}
+          {% translate "Récapitulatif" %}
+        {% endif %}
+      </h2>
+      <span class="badge bg-panel font-mono text-ink" dir="ltr">ID: {{ entry.seller_code }}</span>
+    </div>
+
+    {% if entry.is_terminal_negative %}
+      <div class="mb-4 flex items-center gap-2 rounded-lg {% if o.status == 'returned' %}bg-sale-soft text-sale{% else %}bg-placeholder text-muted{% endif %} px-3.5 py-2.5 text-sm font-semibold">
+        <span>{% translate "Statut" %} : {{ o.get_status_display }}</span>
+      </div>
+    {% else %}
+      <ol aria-label="{% translate 'Progression de la commande' %}" class="mb-4 grid grid-cols-4 gap-1.5">
+        {% for step in entry.steps %}
+          <li class="flex flex-col items-center gap-1.5 text-center" {% if step.current %}aria-current="step"{% endif %}>
+            <span class="h-1.5 w-full rounded-full {% if step.reached %}bg-brand{% else %}bg-placeholder{% endif %}"></span>
+            <span class="text-[11px] leading-tight {% if step.current %}font-extrabold text-brand{% elif step.done %}font-semibold text-ink{% else %}text-muted{% endif %}">{{ step.label }}</span>
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+
     <ul class="flex flex-col gap-2 text-sm">
-      {% for item in order.items.all %}
+      {% for item in o.items.all %}
         <li class="flex justify-between gap-3"><span>{{ item.quantity }} × {{ item.product_name }}{% if item.variant_label %} · {{ item.variant_label }}{% endif %}</span><span class="font-semibold">{{ item.line_total|dzd }}</span></li>
       {% endfor %}
     </ul>
     <div class="mt-3 flex flex-col gap-1 border-t border-line pt-3 text-sm">
-      <div class="flex justify-between"><span class="text-muted">{% translate "Livraison" %}</span><span>{{ order.get_delivery_type_display }} · {{ order.wilaya.name }} · {{ order.delivery_fee|dzd }}</span></div>
-      <div class="mt-1 flex justify-between text-base"><span class="font-bold">{% translate "À payer à la livraison" %}</span><span class="font-extrabold">{{ order.total|dzd }}</span></div>
+      <div class="flex justify-between"><span class="text-muted">{% translate "Livraison" %}</span><span>{{ o.get_delivery_type_display }} · {{ o.wilaya.name }} · {{ o.delivery_fee|dzd }}</span></div>
+      <div class="mt-1 flex justify-between text-base">
+        <span class="font-bold">
+          {% if escrow %}{% translate "Montant total (séquestre)" %}{% else %}{% translate "À payer à la livraison" %}{% endif %}
+        </span>
+        <span class="font-extrabold">{{ o.total|dzd }}</span>
+      </div>
+    </div>
+
+    {% if escrow %}
+      {% if escrow.status == "awaiting_deposit" %}
+        <div class="mt-4 rounded-xl border border-warn/40 bg-warn-soft/40 p-4">
+          <h3 class="text-sm font-extrabold text-ink">{% translate "Étape de paiement sécurisé (séquestre)" %}</h3>
+          <p class="mt-1 text-xs leading-relaxed text-ink-soft">
+            {% translate "Envoyez le montant exact vers le compte séquestre de la plateforme. Le vendeur ne recevra rien tant que vous n'aurez pas confirmé la réception." %}
+          </p>
+          <dl class="mt-3 grid grid-cols-[120px_1fr] gap-x-2 gap-y-1.5 rounded-lg bg-white p-3 text-xs">
+            <dt class="text-muted">{% translate "Banque / Réseau" %}</dt>
+            <dd class="font-bold text-ink">{{ escrow_instructions.bank_name }}</dd>
+            <dt class="text-muted">{% translate "Titulaire" %}</dt>
+            <dd class="font-bold text-ink">{{ escrow_instructions.account_holder }}</dd>
+            <dt class="text-muted">{% translate "Compte CCP" %}</dt>
+            <dd dir="ltr" class="font-mono font-bold text-ink">{{ escrow_instructions.ccp_account }}</dd>
+            <dt class="text-muted">{% translate "RIP BaridiMob" %}</dt>
+            <dd dir="ltr" class="font-mono font-bold text-ink">{{ escrow_instructions.baridimob_rip }}</dd>
+            <dt class="text-muted">{% translate "Montant exact" %}</dt>
+            <dd class="font-extrabold text-brand">{{ escrow.gross_amount|dzd }}</dd>
+            <dt class="text-muted">{% translate "Motif / Réf." %}</dt>
+            <dd dir="ltr" class="font-mono font-extrabold text-ink">{{ o.public_ref }}</dd>
+          </dl>
+
+          {% if escrow.payment_receipt %}
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-brand/30 bg-brand-soft/60 px-3.5 py-2.5 text-xs">
+              <div class="flex items-center gap-2 font-semibold text-brand">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>
+                  {% if escrow.payment_receipt_uploaded_at %}
+                    {% blocktranslate with dt=escrow.payment_receipt_uploaded_at|date:"d/m/Y H:i" %}Reçu PDF envoyé le {{ dt }} — en attente de validation par la plateforme.{% endblocktranslate %}
+                  {% else %}
+                    {% translate "Reçu PDF envoyé — en attente de validation par la plateforme." %}
+                  {% endif %}
+                </span>
+              </div>
+              <a href="{% url 'escrow:view_payment_receipt' token %}{% if o.pk != order.pk %}?commande={{ o.public_ref }}{% endif %}"
+                 target="_blank" rel="noopener noreferrer"
+                 class="font-bold text-brand underline">
+                {% translate "Voir le PDF envoyé" %}
+              </a>
+            </div>
+          {% endif %}
+
+          <form method="post"
+                enctype="multipart/form-data"
+                action="{% url 'escrow:upload_payment_receipt' token %}"
+                x-data="receiptPdfPicker"
+                data-err-type="{% translate 'Seuls les documents PDF (.pdf) sont acceptés.' %}"
+                data-err-size="{% translate 'Le fichier PDF dépasse la limite autorisée de 5 Mo.' %}"
+                data-unit-kb="{% translate 'Ko' %}"
+                data-unit-mb="{% translate 'Mo' %}"
+                class="mt-3 flex flex-col gap-2.5">
+            {% csrf_token %}
+            {% if o.pk != order.pk %}<input type="hidden" name="commande" value="{{ o.public_ref }}">{% endif %}
+
+            <label class="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-warn/40 bg-white px-4 py-4 text-center transition-colors hover:border-brand hover:bg-brand-soft/20 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">
+              <input x-ref="input"
+                     type="file"
+                     name="payment_receipt"
+                     accept="application/pdf,.pdf"
+                     required
+                     x-on:change="pick"
+                     class="sr-only">
+              <svg aria-hidden="true" class="text-brand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+              <span class="text-xs font-bold text-ink">
+                {% if escrow.payment_receipt %}{% translate "Remplacer le reçu de paiement (PDF)" %}{% else %}{% translate "Choisir le reçu de paiement (PDF)" %}{% endif %}
+              </span>
+              <span class="text-[11px] text-muted">{% translate "Document PDF uniquement · 5 Mo max" %}</span>
+            </label>
+
+            <div x-show="hasFile" x-cloak class="flex items-center justify-between gap-2 rounded-lg border border-brand/30 bg-white px-3 py-2 text-xs">
+              <div class="min-w-0">
+                <p class="truncate font-bold text-ink" x-text="fileName"></p>
+                <p class="text-[11px] text-muted tabular-nums" dir="ltr" x-text="fileSize"></p>
+              </div>
+              <button type="button" x-on:click="clear" class="cursor-pointer rounded border border-line-strong px-2.5 py-1 text-[11px] font-bold text-ink hover:border-sale hover:text-sale">
+                {% translate "Retirer" %}
+              </button>
+            </div>
+
+            <p x-show="hasError" x-cloak role="alert" x-text="errorMessage" class="rounded-lg bg-sale-soft px-3 py-2 text-xs font-semibold text-sale"></p>
+
+            <button type="submit" class="btn-dark min-h-10 w-full text-xs">
+              {% translate "Envoyer le reçu de paiement (PDF)" %}
+            </button>
+          </form>
+
+          {% if is_debug %}
+            <form method="post" action="{% url 'escrow:dev_simulate_deposit' token %}" class="mt-3 border-t border-warn/20 pt-3">
+              {% csrf_token %}
+              {% if o.pk != order.pk %}<input type="hidden" name="commande" value="{{ o.public_ref }}">{% endif %}
+              <button type="submit" class="btn-outline min-h-10 w-full border-info text-xs text-info hover:bg-info-soft">
+                {% translate "Simuler la réception du paiement (Dev uniquement)" %}
+              </button>
+            </form>
+          {% endif %}
+        </div>
+      {% elif escrow.status == "funds_held" %}
+        <div class="mt-4 flex items-start gap-2.5 rounded-xl border border-brand/30 bg-brand-soft/60 p-4 text-xs leading-relaxed">
+          <svg aria-hidden="true" class="mt-0.5 shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div>
+            <p class="font-extrabold text-brand">
+              {% translate "Paiement reçu et sécurisé par la plateforme (confirmation envoyée sur WhatsApp)" %}
+            </p>
+            <p class="mt-0.5 text-ink-soft">
+              {% blocktranslate with amount=escrow.gross_amount|dzd %}Montant bloqué en séquestre : <strong>{{ amount }}</strong>. Le vendeur peut expédier votre colis en toute confiance.{% endblocktranslate %}
+            </p>
+          </div>
+        </div>
+        {% if entry.can_confirm_escrow or entry.can_open_dispute %}
+          {% if o.pk != order.pk %}
+            {% include "escrow/_buyer_confirm_card.html" with can_confirm_escrow=entry.can_confirm_escrow can_open_dispute=entry.can_open_dispute commande_ref=o.public_ref %}
+          {% else %}
+            {% include "escrow/_buyer_confirm_card.html" with can_confirm_escrow=entry.can_confirm_escrow can_open_dispute=entry.can_open_dispute commande_ref="" %}
+          {% endif %}
+        {% endif %}
+      {% elif escrow.status == "disputed" %}
+        <div class="mt-4 rounded-xl border border-warn/40 bg-warn-soft/60 p-4 text-xs leading-relaxed text-warn">
+          <p class="font-extrabold">{% translate "Litige en cours — fonds gelés en séquestre" %}</p>
+          <p class="mt-1 text-ink-soft">{% translate "Notre équipe examine votre dossier. Aucun paiement ne sera libéré avant la décision." %}</p>
+        </div>
+      {% elif escrow.status == "released" or escrow.status == "paid_out" %}
+        <div class="mt-4 flex items-start gap-2.5 rounded-xl bg-brand-soft/60 p-4 text-xs leading-relaxed">
+          <svg aria-hidden="true" class="mt-0.5 shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <p class="font-semibold text-brand">
+            {% if escrow.buyer_confirmed_at %}
+              {% blocktranslate with dt=escrow.buyer_confirmed_at|date:"d/m/Y H:i" code=entry.seller_code %}Opération confirmée le {{ dt }} — Paiement libéré au vendeur ID: {{ code }}{% endblocktranslate %}
+            {% else %}
+              {% blocktranslate with code=entry.seller_code %}Paiement libéré au vendeur ID: {{ code }}{% endblocktranslate %}
+            {% endif %}
+          </p>
+        </div>
+      {% elif escrow.status == "refunded" %}
+        <div class="mt-4 rounded-xl bg-info-soft p-4 text-xs font-semibold text-info">
+          {% translate "Paiement remboursé au client par la plateforme." %}
+        </div>
+      {% endif %}
+    {% endif %}
+
+    {% if entry.rating %}
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-brand-soft/60 p-4">
+        <span class="text-sm font-semibold text-brand">
+          {% blocktranslate with score=entry.rating.score %}Vous avez évalué ce vendeur : {{ score }}/5{% endblocktranslate %}
+        </span>
+        <a href="{% url 'ratings:leaderboard' %}" class="btn-outline min-h-10 text-sm">{% translate "Top vendeurs" %}</a>
+      </div>
+    {% elif entry.can_rate %}
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand/30 bg-brand-soft/50 p-4">
+        <div>
+          <p class="text-sm font-bold text-ink">{% translate "Colis reçu ? Évaluez votre vendeur" %}</p>
+          <p class="text-xs text-muted">{% translate "Partagez votre note de façon anonyme." %}</p>
+        </div>
+        <a href="{% url 'ratings:rate_order' token %}{% if o.pk != order.pk %}?commande={{ o.public_ref }}{% endif %}" class="btn-primary min-h-10 text-sm">
+          {% blocktranslate with code=entry.seller_code %}Évaluer le vendeur ID: {{ code }}{% endblocktranslate %}
+        </a>
+      </div>
+    {% elif entry.rating_locked %}
+      <div class="mt-4 flex items-start gap-2.5 rounded-xl bg-panel p-4 text-xs leading-relaxed text-muted">
+        <svg aria-hidden="true" class="mt-0.5 shrink-0 text-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <p>
+          {% blocktranslate with code=entry.seller_code %}L'évaluation du vendeur ID: {{ code }} sera disponible dès réception de votre colis. Conservez ce lien pour suivre votre commande et évaluer le vendeur.{% endblocktranslate %}
+        </p>
+      </div>
+    {% endif %}
+  </section>
+  {% endwith %}
+  {% endfor %}
+
+  <section class="rounded-xl border border-line bg-white p-5">
+    <h2 class="text-base font-bold">{% translate "Conserver ce lien" %}</h2>
+    <p class="mt-1 text-sm text-muted">
+      {% translate "Gardez cette page à portée pour suivre l'avancement de votre livraison et évaluer le vendeur dès réception." %}
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2.5" x-data="copyLink" data-url="{{ absolute_confirmation_url }}">
+      <button type="button" x-on:click="copy" class="btn-outline min-h-11 flex-1 text-sm">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span x-show="idle">{% translate "Copier le lien" %}</span>
+        <span x-show="copied" x-cloak class="text-brand">{% translate "Lien copié" %}</span>
+      </button>
+      <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="btn-outline min-h-11 flex-1 text-sm">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
+        {% translate "M'envoyer sur WhatsApp" %}
+      </a>
     </div>
   </section>
 
   <ol class="flex list-decimal flex-col gap-2.5 rounded-xl border border-line bg-white py-4 ps-10 pe-5 text-sm leading-relaxed">
     <li><strong>{% translate "Appel de confirmation" %}</strong> — {% translate "gardez votre téléphone à portée." %}</li>
     <li><strong>{% translate "Expédition" %}</strong> — {% translate "le colis est remis au livreur." %}</li>
-    <li><strong>{% translate "Réception" %}</strong> — {% translate "vous payez le livreur en espèces." %}</li>
+    <li><strong>{% translate "Réception" %}</strong> — {% if primary_escrow %}{% translate "vous confirmez votre satisfaction pour libérer le paiement au vendeur." %}{% else %}{% translate "vous payez le livreur en espèces." %}{% endif %}</li>
   </ol>
 
-  <p class="text-center text-sm text-muted">{% translate "Cette page reste accessible pendant 7 jours via son lien." %}</p>
+  <p class="text-center text-sm text-muted">
+    {% blocktranslate with confirm_days=confirm_link_days rating_days=rating_window_days %}Ce lien reste accessible pendant {{ confirm_days }} jours avant livraison, puis {{ rating_days }} jours après réception.{% endblocktranslate %}
+  </p>
   <a href="{% url 'catalog:list' %}" class="btn-dark min-h-[52px]">{% translate "Continuer mes achats" %}</a>
 </div>
 {% endblock %}

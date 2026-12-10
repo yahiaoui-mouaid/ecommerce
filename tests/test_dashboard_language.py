@@ -45,18 +45,44 @@ def test_sign_in_page_in_arabic(client):
     assert "Français" in html  # the switch back
 
 
-def test_every_dashboard_page_renders_in_arabic(client, stocked, customer):
+def test_every_dashboard_page_renders_in_arabic(client, superadmin, stocked, customer):
+    from django.utils import timezone
+
     from apps.orders import services
+    from apps.trends.models import SocialMediaComment, SocialMediaPost, WinningProduct
 
     order, _token = services.place_order(lines=[(stocked(qty=5).pk, 1)], customer=customer)
-    owner = make_manager("proprio", OWNER)
-    login_verified(client, owner)
+    trend = WinningProduct.objects.create(
+        slug="produit-tendance-ar", name="Produit Tendance", category_name="Tech"
+    )
+    trend_post = SocialMediaPost.objects.create(
+        product=trend,
+        platform=SocialMediaPost.Platform.TIKTOK,
+        page_name="Page DZ",
+        page_subscribers=5000,
+        caption_excerpt="Extrait",
+        likes_count=500,
+        comments_count=80,
+        is_cleaned=True,
+        published_at=timezone.now(),
+    )
+    SocialMediaComment.objects.create(
+        post=trend_post,
+        author_handle="@amine_dz16",
+        body="بشحال خويا؟",
+        intent=SocialMediaComment.Intent.BUYING_INTENT,
+        likes_count=5,
+        is_cleaned=True,
+        posted_at=timezone.now(),
+    )
     client.cookies["dashboard_lang"] = "ar"
 
     for pattern in dashboard_urls.urlpatterns:
         if getattr(pattern.callback, "dashboard_auth", False) or pattern.name in {
             "order_action",
             "order_export",
+            "escrow_admin_action",
+            "escrow_receipt_download",
             "product_photos",
             "product_photo",
             "team_reset_2fa",
@@ -68,13 +94,17 @@ def test_every_dashboard_page_renders_in_arabic(client, stocked, customer):
             if name == "ref":
                 kwargs[name] = order.public_ref
             elif pattern.name == "team_edit":
-                kwargs[name] = owner.pk
+                kwargs[name] = superadmin.pk
             elif pattern.name in {"product_edit"}:
                 kwargs[name] = order.items.get().variant.product_id
             elif pattern.name in {"category_edit"}:
                 kwargs[name] = order.items.get().variant.product.category_id
             elif pattern.name in {"brand_edit"}:
                 kwargs[name] = order.items.get().variant.product.brand_id
+            elif pattern.name in {"trend_detail", "trend_product_comments"}:
+                kwargs[name] = trend.slug
+            elif pattern.name == "trend_post_comments":
+                kwargs[name] = trend.slug if name == "slug" else trend_post.pk
             else:
                 kwargs[name] = 1
         path = reverse(f"dashboard:{pattern.name}", kwargs=kwargs)
@@ -90,8 +120,9 @@ def test_every_dashboard_page_renders_in_arabic(client, stocked, customer):
 def test_order_page_translates_statuses_and_system_notes(client, stocked, customer):
     from apps.orders import services
 
-    order, _token = services.place_order(lines=[(stocked().pk, 1)], customer=customer)
-    login_verified(client, make_manager("proprio", OWNER))
+    owner = make_manager("proprio", OWNER)
+    order, _token = services.place_order(lines=[(stocked(owner=owner).pk, 1)], customer=customer)
+    login_verified(client, owner)
     client.cookies["dashboard_lang"] = "ar"
     html = client.get(f"/gestion/commandes/{order.public_ref}/").content.decode()
     assert "جديدة" in html  # status "Nouvelle"
@@ -111,8 +142,9 @@ def test_french_remains_the_default(client):
 
 
 def test_stock_adjustment_form_in_arabic(client, stocked):
-    stocked()
-    login_verified(client, make_manager("proprio", OWNER))
+    owner = make_manager("proprio", OWNER)
+    stocked(owner=owner)
+    login_verified(client, owner)
     client.cookies["dashboard_lang"] = "ar"
     html = client.get(reverse("dashboard:stock_adjust")).content.decode()
     assert "نوع الحركة" in html and "استلام بضاعة (+)" in html and "Réception" not in html
@@ -121,8 +153,9 @@ def test_stock_adjustment_form_in_arabic(client, stocked):
 def test_wilaya_names_follow_the_dashboard_language(client, stocked, customer):
     from apps.orders import services
 
-    services.place_order(lines=[(stocked().pk, 1)], customer=customer)
-    login_verified(client, make_manager("proprio", OWNER))
+    owner = make_manager("proprio", OWNER)
+    services.place_order(lines=[(stocked(owner=owner).pk, 1)], customer=customer)
+    login_verified(client, owner)
     client.cookies["dashboard_lang"] = "ar"
     html = client.get(reverse("dashboard:orders")).content.decode()
     assert "الجزائر" in html

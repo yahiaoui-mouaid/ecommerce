@@ -11,17 +11,30 @@
   <script src="{% static 'vendor/js/alpine-csp.min.js' %}" defer></script>
   <script src="{% static 'vendor/js/htmx.min.js' %}" defer></script>
 </head>
-<body class="bg-panel" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<body class="bg-canvas" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 {% nav_counts as counts %}
 {% with section=request.resolver_match.url_name|default:"" %}
 <div class="flex min-h-screen flex-wrap">
-  <nav aria-label="{% translate 'Gestion' %}" class="flex flex-[1_1_232px] flex-col gap-1 bg-ink px-3.5 py-5 text-sm lg:max-w-[260px] print:hidden">
-    <a href="{% url 'dashboard:home' %}" class="px-3 pb-4 text-[22px] font-extrabold tracking-tight text-white no-underline">{{ shop.name }} <span class="text-[13px] font-semibold text-[#9fb0a7]">{% translate "gestion" %}</span></a>
+  <nav aria-label="{% translate 'Gestion' %}" class="flex flex-[1_1_232px] flex-col gap-1 border-e border-white/10 bg-ink px-3.5 py-6 text-sm lg:max-w-[260px] print:hidden">
+    <a href="{% url 'dashboard:home' %}" class="mb-4 flex flex-col gap-1 border-b border-white/10 px-3 pb-4 no-underline transition-opacity hover:opacity-90" aria-label="ONESOUK — {{ shop.name }}">
+      <img src="{% static 'img/onesouk-logo-light.webp' %}" alt="ONESOUK" width="138" height="24" class="h-[22px] w-auto self-start">
+      <span class="text-[11px] font-semibold tracking-[0.08em] text-[#a39c90] uppercase">{% translate "gestion" %}</span>
+      <span class="sr-only">{{ shop.name }}</span>
+    </a>
     {% translate "Accueil" as l %}{% url 'dashboard:home' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="home" %}
     {% translate "Commandes" as l %}{% url 'dashboard:orders' as u %}{% include "dashboard/_nav_link.html" with href=u label=l count=counts.new_orders match="order" %}
+    {% if request.user.is_superuser %}
+      {% translate "Séquestre (Admin)" as l %}{% url 'dashboard:escrow_admin' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="escrow_admin" %}
+    {% elif perms.orders.view_order %}
+      {% translate "Paiements" as l %}{% url 'dashboard:escrow_wallet' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="escrow_wallet" %}
+    {% endif %}
     {% if perms.catalog.change_product %}
       {% translate "Produits" as l %}{% url 'dashboard:products' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="product" %}
       {% translate "Catégories et marques" as l %}{% url 'dashboard:categories' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="categor" match2="brand" %}
+    {% endif %}
+    {% if perms.catalog.view_product %}
+      {% translate "Produits gagnants" as l %}{% url 'dashboard:trends' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="trend" %}
+      {% translate "Prix de gros" as l %}{% url 'dashboard:wholesale_prices' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="wholesale" %}
     {% endif %}
     {% if perms.inventory.view_stockmovement %}
       {% translate "Stock" as l %}{% url 'dashboard:stock' as u %}{% include "dashboard/_nav_link.html" with href=u label=l count=counts.low_stock warn=True match="stock" %}
@@ -35,24 +48,29 @@
     {% if perms.audit.view_auditlog %}
       {% translate "Journal" as l %}{% url 'dashboard:audit' as u %}{% include "dashboard/_nav_link.html" with href=u label=l match="audit" %}
     {% endif %}
-    <div class="mt-auto flex flex-col gap-1 border-t border-[#2e3b34] px-3 pt-4">
+    <div class="mt-auto flex flex-col gap-1 border-t border-white/10 px-3 pt-4">
+      <div class="mb-2.5 rounded-[2px] border border-white/10 bg-[#262420] px-3 py-2.5">
+        <span class="block text-[10px] font-semibold tracking-[0.08em] text-[#a39c90] uppercase">{% translate "Votre ID vendeur" %}</span>
+        <span class="font-mono text-base font-extrabold tracking-wider text-champagne" dir="ltr">{{ request.user.tenant_owner.seller_code }}</span>
+        <span class="mt-0.5 block text-[11px] leading-snug text-[#a39c90]">{% translate "Les clients ne voient que cet ID." %}</span>
+      </div>
       <span class="font-semibold text-white">{{ request.user.get_full_name|default:request.user.get_username }}</span>
-      <span class="text-xs text-[#9fb0a7]">{{ request.user.role|role_label|default:"—" }} · {% translate "2FA activée" %}</span>
-      <a href="{% url 'dashboard:account' %}" class="py-1 text-[13px] text-[#c9d3ce]">{% translate "Mon compte" %}</a>
-      <a href="{% url 'home' %}" class="py-1 text-[13px] text-[#c9d3ce]">{% translate "Voir la boutique" %}</a>
-      {% include "dashboard/_lang_switch.html" with button_class="cursor-pointer py-1 text-[13px] text-[#c9d3ce] underline" %}
+      <span class="text-xs text-[#a39c90]">{{ request.user.role|role_label|default:"—" }} · {% translate "2FA activée" %}</span>
+      <a href="{% url 'dashboard:account' %}" class="py-1 text-[13px] text-[#d6d0c6] no-underline transition-colors hover:text-white">{% translate "Mon compte" %}</a>
+      <a href="{% url 'home' %}" class="py-1 text-[13px] text-[#d6d0c6] no-underline transition-colors hover:text-white">{% translate "Voir la boutique" %}</a>
+      {% include "dashboard/_lang_switch.html" with button_class="cursor-pointer py-1 text-[13px] text-[#d6d0c6] underline hover:text-white" %}
       <form method="post" action="{% url 'dashboard:logout' %}">
         {% csrf_token %}
-        <button type="submit" class="cursor-pointer py-1 text-[13px] text-[#c9d3ce] underline">{% translate "Se déconnecter" %}</button>
+        <button type="submit" class="cursor-pointer py-1 text-[13px] text-[#d6d0c6] underline hover:text-white">{% translate "Se déconnecter" %}</button>
       </form>
     </div>
   </nav>
 
-  <main id="contenu" class="min-w-0 flex-[999_1_560px] px-4 py-6 sm:px-8 sm:py-7">
+  <main id="contenu" class="min-w-0 flex-[999_1_560px] px-4 py-6 sm:px-8 sm:py-8">
     {% if messages %}
       <div class="mb-5 flex flex-col gap-2 print:hidden">
         {% for message in messages %}
-          <p role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}" class="rounded-lg px-4 py-3 text-sm font-semibold {% if message.level_tag == 'error' %}bg-sale-soft text-sale{% elif message.level_tag == 'warning' %}bg-warn-soft text-warn{% else %}bg-brand-soft text-brand{% endif %}">{{ message }}</p>
+          <p role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}" class="rounded-[2px] border px-4 py-3 text-sm font-semibold {% if message.level_tag == 'error' %}border-sale/30 bg-sale-soft text-sale{% elif message.level_tag == 'warning' %}border-warn/30 bg-warn-soft text-warn{% else %}border-brand/30 bg-brand-soft text-brand-dark{% endif %}">{{ message }}</p>
         {% endfor %}
       </div>
     {% endif %}

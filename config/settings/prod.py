@@ -53,6 +53,10 @@ EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 EMAIL_USE_TLS = True
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="boutique@localhost")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
+WHATSAPP_PROVIDER = env(
+    "WHATSAPP_PROVIDER",
+    default="cloud_api" if env("WHATSAPP_API_TOKEN", default="") else "console",
+)
 
 # Error tracking (Sentry or self-hosted GlitchTip), only when a DSN is configured.
 SENTRY_DSN = env("SENTRY_DSN", default="")

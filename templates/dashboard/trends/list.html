@@ -1,0 +1,22 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Produits gagnants" %}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+  <div class="max-w-3xl">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <h1 class="text-[28px] font-extrabold tracking-tight">{% translate "Produits gagnants" %}</h1>
+      <span class="badge bg-info-soft text-info">{% translate "Données de démonstration · Algérie" %}</span>
+    </div>
+    <p class="mt-1.5 text-sm leading-relaxed text-muted">
+      {% translate "Classement transparent basé sur les publications nettoyées des réseaux sociaux algériens : (J'aime + Commentaires) ÷ Total abonnés × 100. Cliquez sur n'importe quel produit pour consulter les preuves détaillées." %}
+    </p>
+  </div>
+</div>
+
+<div id="trends-content">
+  {% include "dashboard/trends/_content.html" %}
+</div>
+{% endblock %}

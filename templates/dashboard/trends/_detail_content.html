@@ -1,0 +1,283 @@
+{% load i18n dashboard %}
+
+<section class="card mb-6 p-4">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold tracking-wide text-muted uppercase">{% translate "Période" %}</span>
+        <div role="group" aria-label="{% translate 'Période' %}" class="inline-flex rounded-lg border border-line bg-panel p-1">
+          {% for code, label in period_choices %}
+            <a href="{% url 'dashboard:trend_detail' product.slug %}?periode={{ code }}{% if platform %}&plateforme={{ platform }}{% endif %}&tri={{ sort }}"
+               hx-get="{% url 'dashboard:trend_detail' product.slug %}?periode={{ code }}{% if platform %}&plateforme={{ platform }}{% endif %}&tri={{ sort }}"
+               hx-target="#trend-detail-content"
+               hx-swap="innerHTML"
+               hx-push-url="true"
+               class="rounded-md px-3 py-1.5 text-xs font-bold no-underline transition-colors {% if period == code %}bg-ink text-white{% else %}text-ink hover:bg-white{% endif %}">
+              {{ label }}
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs font-bold tracking-wide text-muted uppercase">{% translate "Plateforme" %}</span>
+        {% for code, label in platform_choices %}
+          <a href="{% url 'dashboard:trend_detail' product.slug %}?periode={{ period }}{% if code %}&plateforme={{ code }}{% endif %}&tri={{ sort }}"
+             hx-get="{% url 'dashboard:trend_detail' product.slug %}?periode={{ period }}{% if code %}&plateforme={{ code }}{% endif %}&tri={{ sort }}"
+             hx-target="#trend-detail-content"
+             hx-swap="innerHTML"
+             hx-push-url="true"
+             class="inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-bold no-underline transition-colors {% if platform == code %}border-ink bg-ink text-white{% else %}border-line bg-white text-ink hover:border-brand hover:text-brand{% endif %}">
+            {{ label }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      {% if rank %}
+        <span dir="ltr" class="badge bg-ink text-white">#{{ rank }}</span>
+      {% endif %}
+      <span dir="ltr" class="badge bg-brand-soft text-brand">{% translate "Score" %} {{ winning_score }}/100</span>
+    </div>
+  </div>
+</section>
+
+<div class="mb-6 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+  <div class="card flex flex-col gap-1 p-4">
+    <span class="text-xs font-semibold text-muted">{% translate "Total j'aime" %}</span>
+    <span class="text-2xl font-extrabold tabular-nums">{{ kpis.total_likes|spaced_int }}</span>
+    <span class="text-xs text-muted">{% blocktranslate with pct=kpis.likes_vs_subs_pct|floatformat:1 %}{{ pct }} % du total abonnés{% endblocktranslate %}</span>
+  </div>
+  <div class="card flex flex-col gap-1 p-4">
+    <span class="text-xs font-semibold text-muted">{% translate "Total commentaires" %}</span>
+    <a href="{% url 'dashboard:trend_product_comments' product.slug %}?periode={{ period }}{% if platform %}&plateforme={{ platform }}{% endif %}"
+       title="{% translate 'Voir les commentaires' %}"
+       class="w-fit cursor-pointer text-2xl font-extrabold text-ink underline decoration-brand/50 decoration-2 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand tabular-nums">
+      {{ kpis.total_comments|spaced_int }}
+    </a>
+    <span class="text-xs font-semibold text-brand">{% blocktranslate with n=kpis.total_buying_intent|spaced_int %}Dont {{ n }} intentions d'achat{% endblocktranslate %}</span>
+  </div>
+  <div class="card flex flex-col gap-1 p-4">
+    <span class="text-xs font-semibold text-muted">{% translate "Total abonnés" %}</span>
+    <span class="text-2xl font-extrabold tabular-nums">{{ kpis.total_subs|spaced_int }}</span>
+    <span class="text-xs text-muted">
+      {% blocktranslate count n=kpis.cleaned_posts %}Sur {{ n }} publication nettoyée{% plural %}Sur {{ n }} publications nettoyées{% endblocktranslate %}
+      {% if kpis.unique_pages %}
+        · {% blocktranslate count p=kpis.unique_pages %}{{ p }} page{% plural %}{{ p }} pages{% endblocktranslate %}
+      {% endif %}
+    </span>
+  </div>
+  <div class="card flex flex-col gap-1.5 border-brand/30 p-4">
+    <span class="text-xs font-semibold text-muted">{% translate "Ratio (J'aime + Comm.) / Total abonnés" %}</span>
+    <span class="text-2xl font-extrabold text-brand tabular-nums" dir="ltr">{{ kpis.product_engagement_pct|floatformat:1 }} %</span>
+    <progress max="100" value="{{ kpis.engagement_bar_pct }}" class="h-2 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-brand [&::-webkit-progress-bar]:bg-placeholder [&::-webkit-progress-value]:bg-brand">
+      {{ kpis.product_engagement_pct|floatformat:1 }} %
+    </progress>
+    {% if kpis.best_platform %}
+      <span class="text-xs text-muted">
+        {% translate "Meilleur canal :" %} <strong class="text-ink">{{ kpis.best_platform.label }}</strong>
+      </span>
+    {% endif %}
+  </div>
+</div>
+
+<section class="mb-6 rounded-xl border border-brand/30 bg-brand-soft/40 p-5">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h2 class="text-base font-extrabold text-ink">{% translate "Comment ce score est calculé" %}</h2>
+    <span class="badge bg-white text-ink border border-line">
+      {% blocktranslate with d=period_days %}Période analysée : {{ d }} derniers jours{% endblocktranslate %}
+    </span>
+  </div>
+
+  <div class="mt-3 rounded-lg border border-brand/20 bg-white px-4 py-3 text-sm leading-relaxed tabular-nums">
+    {% if kpis.cleaned_posts %}
+      <p class="font-semibold text-ink">
+        {% blocktranslate with likes=kpis.total_likes|spaced_int comments=kpis.total_comments|spaced_int subs=kpis.total_subs|spaced_int pct=kpis.product_engagement_pct|floatformat:1 %}({{ likes }} j'aime + {{ comments }} commentaires) ÷ {{ subs }} abonnés × 100 = <strong class="text-brand">{{ pct }} %</strong>{% endblocktranslate %}
+      </p>
+      <p class="mt-1 text-xs text-muted">
+        {% blocktranslate with total=kpis.total_interactions|spaced_int subs=kpis.total_subs|spaced_int %}{{ total }} interactions nettoyées cumulées face à {{ subs }} abonnés au total sur les pages analysées.{% endblocktranslate %}
+      </p>
+    {% else %}
+      <p class="text-muted">{% translate "Aucune publication nettoyée dans cette sélection pour calculer le ratio." %}</p>
+    {% endif %}
+  </div>
+
+  <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-soft tabular-nums">
+    <span class="font-bold text-ink">{% translate "Nettoyage des données :" %}</span>
+    <span>{% blocktranslate with raw=cleaning.raw_count|spaced_int %}{{ raw }} brutes collectées{% endblocktranslate %}</span>
+    <span aria-hidden="true" class="text-muted">→</span>
+    <span class="font-semibold text-warn">{% blocktranslate with removed=cleaning.removed_count|spaced_int %}{{ removed }} spam / doublons retirés{% endblocktranslate %}</span>
+    <span aria-hidden="true" class="text-muted">→</span>
+    <span class="font-semibold text-brand">{% blocktranslate with kept=cleaning.kept_count|spaced_int %}{{ kept }} publications nettoyées retenues{% endblocktranslate %}</span>
+  </div>
+</section>
+
+<div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+  <section class="card p-5">
+    <div class="mb-3 flex items-baseline justify-between gap-2">
+      <h2 class="text-base font-bold">{% translate "Entonnoir de nettoyage des données" %}</h2>
+      <span class="text-xs font-semibold text-brand" dir="ltr">{{ cleaning.kept_pct }} % {% translate "conservées" %}</span>
+    </div>
+    <svg viewBox="0 0 100 10" preserveAspectRatio="none"
+         role="img"
+         aria-label="{% blocktranslate with kept=cleaning.kept_pct removed=cleaning.removed_pct %}{{ kept }} % publications nettoyées conservées, {{ removed }} % bruit filtré{% endblocktranslate %}"
+         class="mb-4 h-3.5 w-full overflow-hidden rounded-full bg-placeholder">
+      <rect x="0" y="0" width="{{ cleaning.kept_pct }}" height="10" class="fill-brand" />
+      <rect x="{{ cleaning.kept_pct }}" y="0" width="{{ cleaning.removed_pct }}" height="10" class="fill-warn" />
+    </svg>
+    <dl class="grid grid-cols-3 gap-3 text-sm tabular-nums">
+      <div class="rounded-lg bg-panel p-3">
+        <dt class="text-[11px] font-semibold text-muted">{% translate "Brutes collectées" %}</dt>
+        <dd class="mt-0.5 text-lg font-extrabold text-ink">{{ cleaning.raw_count|spaced_int }}</dd>
+      </div>
+      <div class="rounded-lg bg-warn-soft/60 p-3">
+        <dt class="text-[11px] font-semibold text-warn">{% translate "Spam / doublons" %}</dt>
+        <dd class="mt-0.5 text-lg font-extrabold text-warn">{{ cleaning.removed_count|spaced_int }} <span class="text-xs font-semibold" dir="ltr">({{ cleaning.removed_pct }} %)</span></dd>
+      </div>
+      <div class="rounded-lg bg-brand-soft/60 p-3">
+        <dt class="text-[11px] font-semibold text-brand">{% translate "Nettoyées retenues" %}</dt>
+        <dd class="mt-0.5 text-lg font-extrabold text-brand">{{ cleaning.kept_count|spaced_int }} <span class="text-xs font-semibold" dir="ltr">({{ cleaning.kept_pct }} %)</span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="card p-5">
+    <div class="mb-3 flex items-baseline justify-between gap-2">
+      <h2 class="text-base font-bold">{% translate "Répartition par plateforme" %}</h2>
+      <span class="text-xs text-muted">{% blocktranslate with d=period_days %}{{ d }} derniers jours{% endblocktranslate %}</span>
+    </div>
+    <div class="flex flex-col gap-3.5">
+      {% for pf in platform_breakdown %}
+        <div class="flex flex-col gap-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="badge {{ pf.badge_class }}">{{ pf.label }}</span>
+              <span class="font-semibold text-muted">
+                {% blocktranslate count n=pf.count %}{{ n }} publication{% plural %}{{ n }} publications{% endblocktranslate %} · {{ pf.share_pct }} %
+              </span>
+            </div>
+            <span class="font-bold text-ink tabular-nums" dir="ltr">
+              {% translate "Ratio moy." %} : {{ pf.avg_ratio|floatformat:1 }} %
+            </span>
+          </div>
+          <progress max="100" value="{{ pf.share_pct }}" class="h-2 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-placeholder {{ pf.progress_class }}">
+            {{ pf.share_pct }} %
+          </progress>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<section class="card p-5">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-placeholder pb-3.5">
+    <div>
+      <h2 class="text-lg font-bold">{% translate "Publications analysées" %}</h2>
+      <p class="text-xs text-muted">
+        {% translate "Chaque publication nettoyée affiche sa date, ses j'aime, ses commentaires, ses abonnés et son taux exact d'engagement." %}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5">
+      <span class="text-xs font-bold tracking-wide text-muted uppercase">{% translate "Trier par" %}</span>
+      {% for code, label in sort_choices %}
+        <a href="{% url 'dashboard:trend_detail' product.slug %}?periode={{ period }}{% if platform %}&plateforme={{ platform }}{% endif %}&tri={{ code }}"
+           hx-get="{% url 'dashboard:trend_detail' product.slug %}?periode={{ period }}{% if platform %}&plateforme={{ platform }}{% endif %}&tri={{ code }}"
+           hx-target="#trend-detail-content"
+           hx-swap="innerHTML"
+           hx-push-url="true"
+           class="inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-semibold no-underline {% if sort == code %}border-ink bg-ink text-white{% else %}border-line bg-white text-ink hover:border-brand hover:text-brand{% endif %}">
+          {{ label }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if post_rows %}
+    <div class="flex flex-col gap-4">
+      {% for row in post_rows %}
+        {% with post=row.post %}
+        <article data-post-card="{{ post.pk }}" class="rounded-xl border border-line bg-canvas/50 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-placeholder pb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge {{ row.platform.badge_class }}">{{ row.platform.label }}</span>
+              <span class="text-sm font-extrabold text-ink">{{ post.page_name }}</span>
+              {% if post.page_handle %}
+                <span dir="ltr" class="font-mono text-xs text-muted">{{ post.page_handle }}</span>
+              {% endif %}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-semibold text-ink">{{ post.published_at|date:"j M Y" }}</span>
+              <span class="text-muted">· {% blocktranslate with age=post.published_at|timesince %}Il y a {{ age }}{% endblocktranslate %}</span>
+              <span class="badge {{ row.period_bucket.badge_class }}">{{ row.period_bucket.label }}</span>
+            </div>
+          </div>
+
+          <div class="mt-3.5 grid grid-cols-1 gap-3 rounded-lg border border-placeholder bg-white p-3.5 sm:grid-cols-4 sm:items-center tabular-nums">
+            <div class="flex flex-col">
+              <span class="text-[11px] font-semibold text-muted">{% translate "J'aime" %}</span>
+              <span class="text-base font-extrabold text-ink">{{ post.likes_count|spaced_int }}</span>
+              <span class="text-[11px] text-muted" dir="ltr">{{ row.likes_vs_subs_pct|floatformat:1 }} % {% translate "vs abonnés" %}</span>
+            </div>
+
+            <div class="flex flex-col">
+              <span class="text-[11px] font-semibold text-muted">{% translate "Commentaires" %}</span>
+              <a href="{% url 'dashboard:trend_post_comments' product.slug post.pk %}?periode={{ period }}{% if platform %}&plateforme={{ platform }}{% endif %}"
+                 title="{% translate 'Voir les commentaires' %}"
+                 class="w-fit cursor-pointer text-base font-extrabold text-ink underline decoration-brand/50 decoration-2 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand">
+                {{ post.comments_count|spaced_int }}
+              </a>
+              <span class="text-[11px] text-muted" dir="ltr">{{ row.comments_vs_subs_pct|floatformat:1 }} % {% translate "vs abonnés" %}</span>
+            </div>
+
+            <div class="flex flex-col">
+              <span class="text-[11px] font-semibold text-muted">{% translate "Abonnés de la page" %}</span>
+              <span class="text-base font-extrabold text-ink">{{ post.page_subscribers|spaced_int }}</span>
+              <span class="text-[11px] text-muted">{% translate "au moment de l'analyse" %}</span>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-baseline justify-between gap-2 text-xs">
+                <span class="font-semibold text-muted">{% translate "Engagement %" %}</span>
+                <span class="text-sm font-extrabold text-brand" dir="ltr">{{ row.engagement_vs_subs_pct|floatformat:1 }} %</span>
+              </div>
+              <progress max="100" value="{{ row.ratio_bar_pct }}" class="h-2 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-brand [&::-webkit-progress-bar]:bg-placeholder [&::-webkit-progress-value]:bg-brand">
+                {{ row.engagement_vs_subs_pct|floatformat:1 }} %
+              </progress>
+              <span class="text-[11px] text-muted" dir="ltr">
+                ({{ post.likes_count|spaced_int }} + {{ post.comments_count|spaced_int }}) ÷ {{ post.page_subscribers|spaced_int }} = {{ row.engagement_vs_subs_pct|floatformat:1 }} %
+              </span>
+            </div>
+          </div>
+
+          <p dir="auto" class="mt-3 rounded-lg bg-white px-3.5 py-2.5 text-sm leading-relaxed text-ink-soft border border-placeholder">
+            « {{ post.caption_excerpt }} »
+          </p>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge bg-brand-soft text-brand">
+                {% blocktranslate with n=post.buying_intent_comments|spaced_int %}{{ n }} commentaires d'intention d'achat (prix / livraison){% endblocktranslate %}
+              </span>
+              <span class="inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-0.5 font-semibold text-ink-soft">
+                <svg aria-hidden="true" class="text-brand" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                {% translate "Publication nettoyée" %}
+              </span>
+            </div>
+            {% if post.post_url %}
+              <a href="{{ post.post_url }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand no-underline hover:underline">
+                {% translate "Lien de référence (démo)" %} ↗
+              </a>
+            {% endif %}
+          </div>
+        </article>
+        {% endwith %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="py-8 text-center text-sm text-muted">
+      {% translate "Aucune publication nettoyée trouvée pour cette période et cette plateforme." %}
+    </p>
+  {% endif %}
+</section>

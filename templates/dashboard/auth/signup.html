@@ -1,0 +1,35 @@
+{% extends "dashboard/auth/base_auth.html" %}
+{% load i18n %}
+{% block title %}{% translate "Créer un compte vendeur" %}{% endblock %}
+
+{% block content %}
+<h1 class="mb-1 text-xl font-bold">{% translate "Créer un compte vendeur" %}</h1>
+<p class="mb-5 text-sm text-muted">{% translate "Vendez vos produits en toute confidentialité : un identifiant vendeur anonyme vous est attribué automatiquement." %}</p>
+<form method="post" class="flex flex-col gap-3.5" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <div role="alert" class="rounded-lg bg-sale-soft p-3 text-sm font-semibold text-sale">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>
+  {% endif %}
+  {% for field in form %}
+    {% if field.name == "website" %}
+      <div class="hp" aria-hidden="true">
+        <label for="id_website">Ne pas remplir</label>
+        <input id="id_website" type="text" name="website" tabindex="-1" autocomplete="off">
+      </div>
+    {% else %}
+      <div class="flex flex-col gap-1">
+        <label for="{{ field.id_for_label }}" class="text-sm font-semibold">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<span class="text-xs text-muted">{{ field.help_text }}</span>{% endif %}
+        {% for error in field.errors %}<span class="text-xs font-semibold text-sale">{{ error }}</span>{% endfor %}
+      </div>
+    {% endif %}
+  {% endfor %}
+  <button type="submit" class="btn-primary mt-1">{% translate "Créer mon compte" %}</button>
+</form>
+<p class="mt-4 text-xs leading-relaxed text-muted">{% translate "Vos nom, prénom et e-mail ne sont jamais affichés aux clients : seul votre identifiant vendeur unique apparaît sur la boutique et le classement." %}</p>
+<p class="mt-4 border-t border-line pt-4 text-center text-sm text-muted">
+  {% translate "Déjà un compte vendeur ?" %}
+  <a href="{% url 'dashboard:login' %}" class="font-semibold text-brand">{% translate "Se connecter" %}</a>
+</p>
+{% endblock %}

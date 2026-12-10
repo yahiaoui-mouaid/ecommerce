@@ -25,6 +25,8 @@ urlpatterns += i18n_patterns(
     path("", include("apps.catalog.urls")),
     path("", include("apps.cart.urls")),
     path("", include("apps.orders.urls")),
+    path("", include("apps.escrow.urls")),
+    path("", include("apps.ratings.urls")),
     path("pages/<slug:slug>/", core_views.page, name="page"),
     prefix_default_language=False,
 )

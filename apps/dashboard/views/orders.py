@@ -19,6 +19,7 @@ from apps.orders import services
 from apps.orders.models import Order
 
 from ..access import dashboard_view
+from ..scoping import scope_orders
 
 Status = Order.Status
 PAGE_SIZE = 30
@@ -33,11 +34,11 @@ class OrderFilterForm(forms.Form):
     a_verifier = forms.BooleanField(required=False)
 
 
-def filtered_orders(params):
+def filtered_orders(params, user):
     form = OrderFilterForm(params)
     form.is_valid()
     data = form.cleaned_data
-    qs = Order.objects.select_related("wilaya")
+    qs = scope_orders(Order.objects.select_related("wilaya"), user)
     if q := data.get("q", "").strip():
         digits = re.sub(r"\D", "", q)
         match = Q(public_ref__iexact=q.upper()) | Q(customer_name__icontains=q)
@@ -59,7 +60,7 @@ def filtered_orders(params):
 @dashboard_view("orders.view_order")
 @require_GET
 def order_list(request):
-    form, qs, status = filtered_orders(request.GET)
+    form, qs, status = filtered_orders(request.GET, request.user)
     counts = dict(qs.values_list("status").annotate(n=Count("pk")).values_list("status", "n"))
     tabs = [
         {"value": value, "label": label, "count": counts.get(value, 0)}
@@ -70,6 +71,7 @@ def order_list(request):
     # Oldest first while waiting for action, newest first otherwise.
     qs = qs.order_by("created_at" if status in (Status.NEW, Status.CONFIRMED) else "-created_at")
     page = Paginator(qs, PAGE_SIZE).get_page(request.GET.get("page"))
+    scoped_orders = scope_orders(Order.objects.all(), request.user)
     return render(
         request,
         "dashboard/orders/list.html",
@@ -79,7 +81,7 @@ def order_list(request):
             "tabs": tabs,
             "status": status,
             "all_count": sum(counts.values()),
-            "wilayas": Wilaya.objects.filter(orders__isnull=False).distinct(),
+            "wilayas": Wilaya.objects.filter(orders__in=scoped_orders).distinct(),
         },
     )
 
@@ -88,8 +90,11 @@ def order_list(request):
 @require_GET
 def order_detail(request, ref):
     order = get_object_or_404(
-        Order.objects.select_related("wilaya").prefetch_related(
-            "items__variant__product", "history__changed_by"
+        scope_orders(
+            Order.objects.select_related("wilaya", "escrow").prefetch_related(
+                "items__variant__product", "history__changed_by"
+            ),
+            request.user,
         ),
         public_ref=ref,
     )
@@ -98,6 +103,7 @@ def order_detail(request, ref):
         "dashboard/orders/detail.html",
         {
             "order": order,
+            "escrow": getattr(order, "escrow", None),
             "can_change": request.user.has_perm("orders.change_order"),
         },
     )
@@ -106,7 +112,7 @@ def order_detail(request, ref):
 @dashboard_view("orders.change_order")
 @require_POST
 def order_action(request, ref):
-    order = get_object_or_404(Order, public_ref=ref)
+    order = get_object_or_404(scope_orders(Order.objects.all(), request.user), public_ref=ref)
     action = request.POST.get("action", "")
     note = request.POST.get("note", "").strip()[:300]
     user = request.user
@@ -160,7 +166,10 @@ def order_action(request, ref):
 @require_GET
 def order_slip(request, ref):
     order = get_object_or_404(
-        Order.objects.select_related("wilaya").prefetch_related("items"),
+        scope_orders(
+            Order.objects.select_related("wilaya").prefetch_related("items"),
+            request.user,
+        ),
         public_ref=ref,
     )
     record(request, "bon de livraison imprimé", order)
@@ -176,7 +185,7 @@ def csv_safe(value):
 @dashboard_view("orders.export_order")
 @require_GET
 def order_export(request):
-    _, qs, status = filtered_orders(request.GET)
+    _, qs, status = filtered_orders(request.GET, request.user)
     if status:
         qs = qs.filter(status=status)
     with_contact = request.GET.get("contact") == "oui"

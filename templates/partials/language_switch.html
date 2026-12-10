@@ -3,8 +3,8 @@
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}">
   {% if LANGUAGE_CODE == "ar" %}
-    <button type="submit" name="language" value="fr" lang="fr" class="btn-outline">Français</button>
+    <button type="submit" name="language" value="fr" lang="fr" class="btn-outline min-h-10 px-3 text-xs">Français</button>
   {% else %}
-    <button type="submit" name="language" value="ar" lang="ar" class="btn-outline">العربية</button>
+    <button type="submit" name="language" value="ar" lang="ar" class="btn-outline min-h-10 px-3 text-xs">العربية</button>
   {% endif %}
 </form>

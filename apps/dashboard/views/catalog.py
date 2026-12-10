@@ -20,6 +20,7 @@ from ..forms import (
     SpecificationFormSet,
     variant_formset_class,
 )
+from ..scoping import scope_products
 
 MAX_PHOTOS_PER_UPLOAD = 10
 PRICE_FIELDS = ("price", "sale_price", "sale_starts_at", "sale_ends_at", "cost_price")
@@ -31,7 +32,8 @@ PRICE_FIELDS = ("price", "sale_price", "sale_starts_at", "sale_ends_at", "cost_p
 @dashboard_view("catalog.change_product")
 def product_list(request):
     qs = (
-        Product.objects.annotate_listing()
+        scope_products(Product.objects.all(), request.user)
+        .annotate_listing()
         .select_related("category", "brand")
         .prefetch_related(
             Prefetch("images", queryset=ProductImage.objects.order_by("position", "pk"))
@@ -73,23 +75,34 @@ def _variant_snapshot(product):
 @dashboard_view("catalog.change_product")
 @require_http_methods(["GET", "POST"])
 def product_edit(request, pk=None):
-    product = get_object_or_404(Product, pk=pk) if pk else Product()
-    if pk is None and not request.user.has_perm("catalog.add_product"):
-        return redirect("dashboard:products")
+    if pk:
+        product = get_object_or_404(scope_products(Product.objects.all(), request.user), pk=pk)
+    else:
+        if not request.user.has_perm("catalog.add_product"):
+            return redirect("dashboard:products")
+        product = Product(owner=request.user.tenant_owner)
     can_see_cost = request.user.has_perm("catalog.view_cost_price")
     VariantFormSet = variant_formset_class(can_see_cost)
 
     # Snapshot before validation: a valid ModelForm already writes into the instance.
     before = {f: str(getattr(product, f)) for f in ProductForm.Meta.fields} if pk else {}
     data = request.POST if request.method == "POST" else None
-    form = ProductForm(data, instance=product)
+    initial = {}
+    if pk is None and request.method == "GET":
+        prefill_name = request.GET.get("nom", "").strip()[:200]
+        if prefill_name:
+            initial["name"] = prefill_name
+    form = ProductForm(data, instance=product, initial=initial)
     variants = VariantFormSet(data, instance=product, prefix="variants")
     specs = SpecificationFormSet(data, instance=product, prefix="specs")
 
     if request.method == "POST" and form.is_valid() and variants.is_valid() and specs.is_valid():
         prices_before = _variant_snapshot(product)
         with transaction.atomic():
-            product = form.save()
+            product = form.save(commit=False)
+            if pk is None:
+                product.owner = request.user.tenant_owner
+            product.save()
             saved = variants.save()
             specs.save()
             for vform in variants.forms:
@@ -142,7 +155,7 @@ def product_edit(request, pk=None):
 @dashboard_view("catalog.change_product")
 @require_POST
 def product_photos_upload(request, pk):
-    product = get_object_or_404(Product, pk=pk)
+    product = get_object_or_404(scope_products(Product.objects.all(), request.user), pk=pk)
     files = request.FILES.getlist("photos")[:MAX_PHOTOS_PER_UPLOAD]
     position = (product.images.aggregate(m=Max("position"))["m"] or 0) + 1
     added = 0
@@ -166,7 +179,8 @@ def product_photos_upload(request, pk):
 @dashboard_view("catalog.change_product")
 @require_POST
 def product_photo_action(request, pk, photo_pk):
-    photo = get_object_or_404(ProductImage, pk=photo_pk, product_id=pk)
+    product = get_object_or_404(scope_products(Product.objects.all(), request.user), pk=pk)
+    photo = get_object_or_404(ProductImage, pk=photo_pk, product=product)
     if request.POST.get("action") == "delete":
         photo.delete()  # files are removed after commit (catalog.signals)
         record(request, "photo supprimée", photo.product)
@@ -185,21 +199,27 @@ def product_photo_action(request, pk, photo_pk):
 # --- Categories and brands --------------------------------------------------------
 
 
-@dashboard_view("catalog.change_category")
+@dashboard_view("catalog.add_category")
 def category_list(request):
+    categories = Category.objects.filter(parent__isnull=True).prefetch_related("children")
+    brands = Brand.objects.all()
+    if not request.user.has_perm("catalog.change_category"):
+        categories = categories.filter(is_active=True)
+    if not request.user.has_perm("catalog.change_brand"):
+        brands = brands.filter(is_active=True)
     return render(
         request,
         "dashboard/catalog/category_list.html",
         {
-            "categories": Category.objects.filter(parent__isnull=True).prefetch_related("children"),
-            "brands": Brand.objects.all(),
+            "categories": categories,
+            "brands": brands,
         },
     )
 
 
-def _simple_edit(request, model, form_class, pk, list_url, title):
+def _simple_edit(request, model, form_class, pk, list_url, title, *, allow_deactivate=True):
     obj = get_object_or_404(model, pk=pk) if pk else model()
-    form = form_class(request.POST or None, instance=obj)
+    form = form_class(request.POST or None, instance=obj, allow_deactivate=allow_deactivate)
     if request.method == "POST" and form.is_valid():
         obj = form.save()
         record(
@@ -217,27 +237,57 @@ def _simple_edit(request, model, form_class, pk, list_url, title):
     )
 
 
+@dashboard_view("catalog.add_category")
+@require_http_methods(["GET", "POST"])
+def category_new(request):
+    return _simple_edit(
+        request,
+        Category,
+        CategoryForm,
+        None,
+        "dashboard:categories",
+        _("Nouvelle catégorie"),
+        allow_deactivate=request.user.has_perm("catalog.change_category"),
+    )
+
+
 @dashboard_view("catalog.change_category")
 @require_http_methods(["GET", "POST"])
-def category_edit(request, pk=None):
+def category_edit(request, pk):
     return _simple_edit(
         request,
         Category,
         CategoryForm,
         pk,
         "dashboard:categories",
-        _("Modifier la catégorie") if pk else _("Nouvelle catégorie"),
+        _("Modifier la catégorie"),
+        allow_deactivate=True,
+    )
+
+
+@dashboard_view("catalog.add_brand")
+@require_http_methods(["GET", "POST"])
+def brand_new(request):
+    return _simple_edit(
+        request,
+        Brand,
+        BrandForm,
+        None,
+        "dashboard:categories",
+        _("Nouvelle marque"),
+        allow_deactivate=request.user.has_perm("catalog.change_brand"),
     )
 
 
 @dashboard_view("catalog.change_brand")
 @require_http_methods(["GET", "POST"])
-def brand_edit(request, pk=None):
+def brand_edit(request, pk):
     return _simple_edit(
         request,
         Brand,
         BrandForm,
         pk,
         "dashboard:categories",
-        _("Modifier la marque") if pk else _("Nouvelle marque"),
+        _("Modifier la marque"),
+        allow_deactivate=True,
     )

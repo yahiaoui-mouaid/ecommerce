@@ -24,7 +24,7 @@
       <tbody x-on:change="sync">
         {% for f in formset.forms %}
           {% if LANG == "ar" %}{% firstof f.instance.name_ar as wname %}{% else %}{% firstof f.instance.name_fr as wname %}{% endif %}
-          <tr class="{% if f.instance.is_deliverable %}bg-[#f1f6f3]{% endif %}">
+          <tr class="{% if f.instance.is_deliverable %}bg-panel/60{% endif %}">
             <td class="cell font-semibold">{{ f.id }}{{ f.instance.code|stringformat:"02d" }} — {{ wname }}</td>
             <td class="cell"><label class="sr-only" for="{{ f.is_deliverable.id_for_label }}">{% translate "Livrable" %} — {{ wname }}</label>{{ f.is_deliverable }}{% for e in f.is_deliverable.errors %}<p class="text-xs font-semibold text-sale">{{ e }}</p>{% endfor %}</td>
             <td class="cell"><label class="sr-only" for="{{ f.home_fee.id_for_label }}">{% translate "À domicile" %} — {{ wname }}</label><div class="w-28">{{ f.home_fee }}</div>{% for e in f.home_fee.errors %}<p class="text-xs font-semibold text-sale">{{ e }}</p>{% endfor %}</td>

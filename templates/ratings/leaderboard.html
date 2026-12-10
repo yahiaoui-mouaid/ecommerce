@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Top vendeurs" %} — {{ shop.name }}{% endblock %}
+{% block meta_description %}{% translate "Classement public des vendeurs les mieux notés par leur identifiant anonyme." %}{% endblock %}
+
+{% block content %}
+<div class="container-page pt-8 pb-12">
+  <div class="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
+    <div>
+      <p class="eyebrow">ONESOUK</p>
+      <h1 class="mt-1 font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{% translate "Top vendeurs" %}</h1>
+      <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">
+        {% translate "Classement pondéré selon les avis vérifiés après commande. Pour préserver la confidentialité, chaque vendeur est affiché uniquement par son identifiant anonyme." %}
+      </p>
+    </div>
+    <a href="{% url 'catalog:list' %}" class="btn-outline">{% translate "Tous les produits" %}</a>
+  </div>
+
+  {% if entries %}
+    {% if podium %}
+      <section aria-label="{% translate 'Podium des meilleurs vendeurs' %}" class="mb-8 grid gap-4 sm:grid-cols-3">
+        {% for seller in podium %}
+          <article class="flex flex-col gap-3 rounded-[2px] border p-5 {% if seller.rank == 1 %}border-brand bg-brand-soft/35{% elif seller.rank == 2 %}border-line-strong bg-white{% else %}border-line bg-white{% endif %}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="badge {% if seller.rank == 1 %}bg-brand text-white{% elif seller.rank == 2 %}bg-ink text-white{% else %}bg-panel text-ink{% endif %} text-sm" dir="ltr">#{{ seller.rank }}</span>
+              <span class="font-mono text-base font-extrabold tracking-wider text-ink" dir="ltr">ID: {{ seller.seller_code }}</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-2xl font-extrabold text-warn" dir="ltr">★ {{ seller.rating_avg|floatformat:1 }}/5</span>
+              <span class="text-sm text-muted">({% blocktranslate count n=seller.rating_count %}{{ n }} avis{% plural %}{{ n }} avis{% endblocktranslate %})</span>
+            </div>
+            <p class="text-sm text-muted">
+              {% blocktranslate count n=seller.published_products %}{{ n }} produit actif{% plural %}{{ n }} produits actifs{% endblocktranslate %}
+            </p>
+            <a href="{% url 'catalog:list' %}?vendeur={{ seller.seller_code }}" class="btn-outline mt-auto min-h-10 text-sm">{% translate "Voir les produits" %}</a>
+          </article>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    <section class="card overflow-x-auto">
+      <table class="w-full text-sm tabular-nums">
+        <thead>
+          <tr>
+            <th class="cell-head">{% translate "Rang" %}</th>
+            <th class="cell-head">{% translate "Identifiant vendeur" %}</th>
+            <th class="cell-head">{% translate "Note moyenne" %}</th>
+            <th class="cell-head">{% translate "Avis" %}</th>
+            <th class="cell-head">{% translate "Produits actifs" %}</th>
+            <th class="cell-head text-end"><span class="sr-only">{% translate "Catalogue" %}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for seller in entries %}
+            <tr class="row-hover">
+              <td class="cell font-extrabold" dir="ltr">#{{ seller.rank }}</td>
+              <td class="cell font-mono font-bold text-ink" dir="ltr">ID: {{ seller.seller_code }}</td>
+              <td class="cell font-bold text-warn" dir="ltr">★ {{ seller.rating_avg|floatformat:1 }}/5</td>
+              <td class="cell text-muted">{% blocktranslate count n=seller.rating_count %}{{ n }} avis{% plural %}{{ n }} avis{% endblocktranslate %}</td>
+              <td class="cell">{{ seller.published_products }}</td>
+              <td class="cell text-end">
+                <a href="{% url 'catalog:list' %}?vendeur={{ seller.seller_code }}" class="font-semibold text-brand">{% translate "Voir les produits" %}</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    {% if page_obj.has_other_pages %}
+      <nav aria-label="{% translate 'Pagination' %}" class="mt-8 flex justify-center gap-2">
+        {% if page_obj.has_previous %}
+          <a href="{% querystring page=page_obj.previous_page_number %}" class="btn-outline">{% translate "Précédent" %}</a>
+        {% endif %}
+        <span class="btn pointer-events-none text-muted">{% blocktranslate with n=page_obj.number total=page_obj.paginator.num_pages %}Page {{ n }} sur {{ total }}{% endblocktranslate %}</span>
+        {% if page_obj.has_next %}
+          <a href="{% querystring page=page_obj.next_page_number %}" class="btn-outline">{% translate "Suivant" %}</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="card px-6 py-14 text-center">
+      <p class="text-lg font-semibold">{% translate "Aucune évaluation vendeur pour le moment." %}</p>
+      <p class="mt-1 text-sm text-muted">{% translate "Le classement apparaîtra dès les premières évaluations clients." %}</p>
+      <a href="{% url 'catalog:list' %}" class="btn-dark mt-5">{% translate "Découvrir les produits" %}</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

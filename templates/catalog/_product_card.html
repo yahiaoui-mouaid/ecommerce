@@ -1,34 +1,44 @@
 {% load i18n money %}
-<a href="{{ product.get_absolute_url }}" class="group flex flex-col overflow-hidden rounded-xl border border-line bg-white text-ink no-underline hover:border-[#b9c4be]">
-  <div class="relative aspect-square bg-placeholder">
+<a href="{{ product.get_absolute_url }}" class="group flex flex-col overflow-hidden rounded-[2px] border border-line bg-white text-ink no-underline transition-colors duration-200 hover:border-ink/55 focus-visible:border-brand">
+  <div class="relative aspect-square overflow-hidden border-b border-line bg-panel/45">
     {% with img=product.main_image %}
       {% if img %}
-        <img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 50vw"
+        <img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw"
              width="{{ img.width }}" height="{{ img.height }}" alt="{{ img.alt_text|default:product.name }}"
-             loading="lazy" decoding="async" class="h-full w-full object-contain">
+             loading="lazy" decoding="async" class="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]">
       {% else %}
-        <div class="flex h-full items-center justify-center" aria-hidden="true">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9aa7a0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 8"/></svg>
+        <div class="flex h-full items-center justify-center text-line-strong" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 8"/></svg>
         </div>
       {% endif %}
     {% endwith %}
     {% if product.discount_percent %}
-      <span dir="ltr" class="absolute start-3 top-3 rounded-md bg-sale px-2 py-1 text-xs font-bold text-white">−{{ product.discount_percent }} %</span>
+      <span dir="ltr" class="absolute start-2.5 top-2.5 bg-brand px-2 py-0.5 text-[11px] font-bold tracking-[0.02em] text-white">−{{ product.discount_percent }} %</span>
     {% endif %}
   </div>
-  <div class="flex flex-1 flex-col gap-1.5 px-4 pt-3.5 pb-4">
-    {% if product.brand %}<span class="text-xs font-semibold tracking-wide text-muted uppercase">{{ product.brand.name }}</span>{% endif %}
-    <span class="flex-1 text-[15px] leading-snug font-semibold group-hover:underline">{{ product.name }}</span>
-    <div class="flex flex-wrap items-baseline gap-2">
-      <span class="text-lg font-extrabold">{{ product.min_price|dzd }}</span>
-      {% if product.discount_percent %}<s class="text-[13px] text-muted">{{ product.min_regular|dzd }}</s>{% endif %}
+  <div class="flex flex-1 flex-col gap-2 p-4">
+    <div class="flex items-center justify-between gap-2 text-[11px] text-muted">
+      <span class="truncate font-semibold tracking-[0.05em] uppercase">{% if product.brand %}{{ product.brand.name }}{% endif %}</span>
+      {% if product.owner.rating_count %}
+        <span class="shrink-0 font-bold text-brand tabular-nums" dir="ltr">★ {{ product.owner.rating_avg|floatformat:1 }}</span>
+      {% else %}
+        <span class="shrink-0">{% translate "Nouveau" %}</span>
+      {% endif %}
     </div>
-    {% if product.stock_status == "out" %}
-      <span class="text-[13px] font-semibold text-muted">{% translate "Rupture de stock" %}</span>
-    {% elif product.stock_status == "low" %}
-      <span class="text-[13px] font-semibold text-warn">{% translate "Stock limité" %}</span>
-    {% else %}
-      <span class="text-[13px] font-semibold text-brand">{% translate "En stock" %}</span>
-    {% endif %}
+    <span class="flex-1 font-display text-xl leading-snug font-bold text-ink transition-colors group-hover:text-brand">{{ product.name }}</span>
+    <div class="flex flex-wrap items-baseline gap-2 pt-0.5 tabular-nums">
+      <span class="text-base font-extrabold text-ink">{{ product.min_price|dzd }}</span>
+      {% if product.discount_percent %}<s class="text-xs text-muted">{{ product.min_regular|dzd }}</s>{% endif %}
+    </div>
+    <div class="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-line/80 pt-2.5 text-xs">
+      <span class="rounded-[2px] bg-panel px-1.5 py-0.5 font-mono text-[11px] font-bold text-ink" dir="ltr">ID: {{ product.owner.seller_code }}</span>
+      {% if product.stock_status == "out" %}
+        <span class="font-semibold text-muted">{% translate "Rupture de stock" %}</span>
+      {% elif product.stock_status == "low" %}
+        <span class="font-semibold text-warn">{% translate "Stock limité" %}</span>
+      {% else %}
+        <span class="font-semibold text-brand">{% translate "En stock" %}</span>
+      {% endif %}
+    </div>
   </div>
 </a>

@@ -10,6 +10,14 @@ const files = {
     "fonts/plus-jakarta-sans-latin.woff2",
   "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-ext-wght-normal.woff2":
     "fonts/plus-jakarta-sans-latin-ext.woff2",
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2":
+    "fonts/cormorant-garamond-latin-600.woff2",
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2":
+    "fonts/cormorant-garamond-latin-700.woff2",
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-600-normal.woff2":
+    "fonts/cormorant-garamond-latin-ext-600.woff2",
+  "node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-ext-700-normal.woff2":
+    "fonts/cormorant-garamond-latin-ext-700.woff2",
   "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2":
     "fonts/ibm-plex-sans-arabic-400.woff2",
   "node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2":

@@ -1,5 +1,5 @@
 from django import forms
-from django.forms import inlineformset_factory
+from django.forms import BaseInlineFormSet, inlineformset_factory
 from django.utils.text import slugify
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy as _l
@@ -104,6 +104,8 @@ class VariantForm(StyledMixin, forms.ModelForm):
 
     def clean(self):
         cleaned = super().clean()
+        if self.instance.product_id and self.instance.owner_id is None:
+            self.instance.owner_id = self.instance.product.owner_id
         price, sale = cleaned.get("price"), cleaned.get("sale_price")
         if price is not None and price <= 0:
             self.add_error("price", _("Le prix doit être positif."))
@@ -115,12 +117,51 @@ class VariantForm(StyledMixin, forms.ModelForm):
         return cleaned
 
 
+class BaseVariantFormSet(BaseInlineFormSet):
+    def _construct_form(self, i, **kwargs):
+        form = super()._construct_form(i, **kwargs)
+        if self.instance and self.instance.owner_id and form.instance.owner_id is None:
+            form.instance.owner_id = self.instance.owner_id
+        return form
+
+    def clean(self):
+        super().clean()
+        if not self.instance or not self.instance.owner_id:
+            return
+        seen_skus = set()
+        for form in self.forms:
+            if not getattr(form, "cleaned_data", None) or form.cleaned_data.get("DELETE"):
+                continue
+            sku = form.cleaned_data.get("sku")
+            if not sku:
+                continue
+            form.instance.owner_id = self.instance.owner_id
+            if sku in seen_skus:
+                form.add_error(
+                    "sku",
+                    _("Cette référence (SKU) apparaît en double dans ce produit."),
+                )
+                continue
+            seen_skus.add(sku)
+            conflict = (
+                ProductVariant.objects.filter(owner_id=self.instance.owner_id, sku=sku)
+                .exclude(pk=form.instance.pk)
+                .exists()
+            )
+            if conflict:
+                form.add_error(
+                    "sku",
+                    _("Cette référence (SKU) est déjà utilisée par un de vos produits."),
+                )
+
+
 def variant_formset_class(can_see_cost: bool):
     fields = [f for f in VariantForm.Meta.fields if can_see_cost or f != "cost_price"]
     return inlineformset_factory(
         Product,
         ProductVariant,
         form=VariantForm,
+        formset=BaseVariantFormSet,
         fields=fields,
         extra=0,
         min_num=1,  # a new product starts with exactly one variant form
@@ -146,16 +187,27 @@ class CategoryForm(SlugMixin, StyledMixin, forms.ModelForm):
         fields = ["name", "slug", "parent", "description", "sort_order", "is_active"]
         labels = {"slug": _l("Adresse (laisser vide pour la générer)")}
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, allow_deactivate=True, **kwargs):
         super().__init__(*args, **kwargs)
+        self.allow_deactivate = allow_deactivate
         self.fields["slug"].required = False
-        parents = Category.objects.filter(parent__isnull=True)
+        parents = Category.objects.filter(parent__isnull=True, is_active=True)
         if self.instance.pk:
-            parents = parents.exclude(pk=self.instance.pk)
+            parents = Category.objects.filter(parent__isnull=True).exclude(pk=self.instance.pk)
             if self.instance.children.exists():
                 # A category with sub-categories must stay at the top level.
                 parents = parents.none()
         self.fields["parent"].queryset = parents
+        if not allow_deactivate:
+            self.fields.pop("is_active", None)
+
+    def save(self, commit=True):
+        obj = super().save(commit=False)
+        if not self.allow_deactivate:
+            obj.is_active = True
+        if commit:
+            obj.save()
+        return obj
 
 
 class BrandForm(SlugMixin, StyledMixin, forms.ModelForm):
@@ -164,6 +216,17 @@ class BrandForm(SlugMixin, StyledMixin, forms.ModelForm):
         fields = ["name", "slug", "is_active"]
         labels = {"slug": _l("Adresse (laisser vide pour la générer)")}
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, allow_deactivate=True, **kwargs):
         super().__init__(*args, **kwargs)
+        self.allow_deactivate = allow_deactivate
         self.fields["slug"].required = False
+        if not allow_deactivate:
+            self.fields.pop("is_active", None)
+
+    def save(self, commit=True):
+        obj = super().save(commit=False)
+        if not self.allow_deactivate:
+            obj.is_active = True
+        if commit:
+            obj.save()
+        return obj

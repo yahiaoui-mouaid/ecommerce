@@ -1,11 +1,12 @@
 from django.urls import path
 
-from .views import admin, auth, catalog, home, orders, stock
+from .views import admin, auth, catalog, escrow, home, orders, stock, trends
 
 app_name = "dashboard"
 
 urlpatterns = [
-    # Sign-in (reachable before 2FA; each view checks access itself)
+    # Sign-in and owner signup (reachable before 2FA; each view checks access itself)
+    path("inscription/", auth.signup, name="signup"),
     path("connexion/", auth.login, name="login"),
     path("connexion/verification/", auth.verify, name="verify"),
     path("connexion/activer-2fa/", auth.enroll, name="enroll"),
@@ -22,6 +23,23 @@ urlpatterns = [
     path("produits/", catalog.product_list, name="products"),
     path("produits/nouveau/", catalog.product_edit, name="product_new"),
     path("produits/<int:pk>/", catalog.product_edit, name="product_edit"),
+    path("tendances/", trends.winning_products, name="trends"),
+    path("tendances/<slug:slug>/", trends.winning_product_detail, name="trend_detail"),
+    path(
+        "tendances/<slug:slug>/commentaires/",
+        trends.winning_product_comments,
+        name="trend_product_comments",
+    ),
+    path(
+        "tendances/<slug:slug>/publications/<int:post_pk>/commentaires/",
+        trends.winning_post_comments,
+        name="trend_post_comments",
+    ),
+    path("fournisseurs/", trends.wholesale_prices, name="wholesale_prices"),
+    path("paiements/", escrow.escrow_wallet, name="escrow_wallet"),
+    path("escrow/", escrow.escrow_admin, name="escrow_admin"),
+    path("escrow/<int:pk>/action/", escrow.escrow_admin_action, name="escrow_admin_action"),
+    path("escrow/<int:pk>/recu/", escrow.escrow_receipt_download, name="escrow_receipt_download"),
     path("produits/<int:pk>/photos/", catalog.product_photos_upload, name="product_photos"),
     path(
         "produits/<int:pk>/photos/<int:photo_pk>/",
@@ -29,9 +47,9 @@ urlpatterns = [
         name="product_photo",
     ),
     path("categories/", catalog.category_list, name="categories"),
-    path("categories/nouvelle/", catalog.category_edit, name="category_new"),
+    path("categories/nouvelle/", catalog.category_new, name="category_new"),
     path("categories/<int:pk>/", catalog.category_edit, name="category_edit"),
-    path("marques/nouvelle/", catalog.brand_edit, name="brand_new"),
+    path("marques/nouvelle/", catalog.brand_new, name="brand_new"),
     path("marques/<int:pk>/", catalog.brand_edit, name="brand_edit"),
     path("stock/", stock.stock, name="stock"),
     path("stock/ajuster/", stock.stock_adjust, name="stock_adjust"),

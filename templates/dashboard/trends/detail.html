@@ -1,0 +1,45 @@
+{% extends "dashboard/base.html" %}
+{% load i18n money %}
+
+{% block title %}{{ product.name }} — {% translate "Produits gagnants" %}{% endblock %}
+
+{% block content %}
+<div class="mb-5">
+  <a href="{% url 'dashboard:trends' %}?periode={{ period }}{% if platform %}&plateforme={{ platform }}{% endif %}" class="text-sm font-semibold text-muted no-underline hover:text-ink">
+    ← {% translate "Retour aux produits gagnants" %}
+  </a>
+</div>
+
+<div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+  <div class="max-w-3xl">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="badge bg-panel text-muted">{{ product.category_name }}</span>
+      <span class="badge bg-info-soft text-info">{% translate "Données de démonstration · Algérie" %}</span>
+      {% if product.estimated_price_min or product.estimated_price_max %}
+        <span class="text-xs font-semibold text-muted">
+          {% translate "Prix marché estimé :" %}
+          <strong class="text-ink">{{ product.estimated_price_min|dzd }} – {{ product.estimated_price_max|dzd }}</strong>
+        </span>
+      {% endif %}
+    </div>
+    <h1 class="mt-2 text-[28px] font-extrabold tracking-tight">{{ product.name }}</h1>
+    {% if product.summary %}
+      <p class="mt-1.5 text-sm leading-relaxed text-ink-soft">{{ product.summary }}</p>
+    {% endif %}
+  </div>
+  <div class="flex flex-wrap items-center gap-2.5">
+    <a href="{% url 'dashboard:wholesale_prices' %}?produit={{ product.slug }}" class="btn-outline">
+      {% translate "Comparer les prix de gros" %} <span aria-hidden="true" class="rtl:rotate-180">→</span>
+    </a>
+    {% if perms.catalog.add_product %}
+      <a href="{% url 'dashboard:product_new' %}?nom={{ product.name|urlencode }}" class="btn-primary">
+        + {% translate "Ajouter à mon catalogue" %}
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<div id="trend-detail-content">
+  {% include "dashboard/trends/_detail_content.html" %}
+</div>
+{% endblock %}

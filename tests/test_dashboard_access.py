@@ -142,9 +142,12 @@ def test_dashboard_pages_are_private_and_in_french(client, owner):
     [
         (
             ORDER_AGENT,
-            ["/gestion/", "/gestion/commandes/"],
+            ["/gestion/", "/gestion/commandes/", "/gestion/paiements/"],
             [
                 "/gestion/produits/",
+                "/gestion/tendances/",
+                "/gestion/fournisseurs/",
+                "/gestion/escrow/",
                 "/gestion/stock/",
                 "/gestion/equipe/",
                 "/gestion/journal/",
@@ -157,11 +160,15 @@ def test_dashboard_pages_are_private_and_in_french(client, owner):
             MANAGER,
             [
                 "/gestion/produits/",
+                "/gestion/tendances/",
+                "/gestion/fournisseurs/",
+                "/gestion/paiements/",
                 "/gestion/stock/",
                 "/gestion/categories/",
                 "/gestion/stock/ajuster/",
             ],
             [
+                "/gestion/escrow/",
                 "/gestion/equipe/",
                 "/gestion/journal/",
                 "/gestion/livraison/",
@@ -172,11 +179,17 @@ def test_dashboard_pages_are_private_and_in_french(client, owner):
             OWNER,
             [
                 "/gestion/equipe/",
+                "/gestion/tendances/",
+                "/gestion/fournisseurs/",
+                "/gestion/paiements/",
                 "/gestion/journal/",
-                "/gestion/livraison/",
                 "/gestion/commandes/export.csv",
+                "/gestion/categories/",
             ],
-            [],
+            [
+                "/gestion/escrow/",
+                "/gestion/livraison/",
+            ],
         ),
     ],
 )
@@ -186,6 +199,20 @@ def test_roles_see_only_their_sections(client, role, allowed, forbidden):
         assert client.get(path).status_code == 200, path
     for path in forbidden:
         assert client.get(path).status_code == 403, path
+
+
+def test_platform_settings_require_superuser(client, superadmin, category, brand):
+    assert client.get("/gestion/livraison/").status_code == 200
+    assert client.get("/gestion/escrow/").status_code == 200
+    assert client.get(f"/gestion/categories/{category.pk}/").status_code == 200
+    assert client.get(f"/gestion/marques/{brand.pk}/").status_code == 200
+
+    owner = make_manager("vendeur_perm", OWNER)
+    login_verified(client, owner)
+    assert client.get("/gestion/livraison/").status_code == 403
+    assert client.get("/gestion/escrow/").status_code == 403
+    assert client.get(f"/gestion/categories/{category.pk}/").status_code == 403
+    assert client.get(f"/gestion/marques/{brand.pk}/").status_code == 403
 
 
 def test_emergency_admin_requires_a_verified_session(client):

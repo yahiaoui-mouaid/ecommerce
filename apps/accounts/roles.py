@@ -12,9 +12,7 @@ _CATALOG = [
     "catalog.add_product",
     "catalog.change_product",
     "catalog.add_category",
-    "catalog.change_category",
     "catalog.add_brand",
-    "catalog.change_brand",
 ]
 _STOCK = ["inventory.view_stockmovement", "inventory.add_stockmovement"]
 
@@ -27,7 +25,6 @@ ROLES = {
         *_CATALOG,
         "catalog.view_cost_price",
         *_STOCK,
-        "locations.change_wilaya",
         "audit.view_auditlog",
     ],
     MANAGER: [

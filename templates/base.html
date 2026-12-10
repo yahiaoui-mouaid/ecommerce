@@ -13,81 +13,112 @@
   {% block head %}{% endblock %}
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
-  <a href="#contenu" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">{% translate "Aller au contenu" %}</a>
+  <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">{% translate "Aller au contenu" %}</a>
 
-  <div class="flex flex-wrap justify-center gap-x-7 gap-y-1 bg-ink px-4 py-2 text-[13px] text-[#f1f4f2]">
+  <div class="flex flex-wrap justify-center gap-x-8 gap-y-1 border-b border-white/10 bg-ink px-4 py-2 text-xs tracking-[0.02em] text-[#e8e2d8]">
     <span class="inline-flex items-center gap-2">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+      <svg aria-hidden="true" class="text-champagne" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
       {% translate "Paiement à la livraison" %}
     </span>
     <span class="inline-flex items-center gap-2">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>
+      <svg aria-hidden="true" class="text-champagne" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>
       {% translate "À domicile ou en point relais" %}
     </span>
     <span class="hidden items-center gap-2 sm:inline-flex">
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      <svg aria-hidden="true" class="text-champagne" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
       {% translate "Commande sans création de compte" %}
     </span>
   </div>
 
-  <header class="border-b border-line bg-white">
-    <div class="container-page flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
-      <a href="{% url 'home' %}" class="text-[28px] font-extrabold tracking-tight text-ink no-underline">{{ shop.name }}</a>
-      <form role="search" action="{% url 'catalog:list' %}" method="get" class="order-last flex min-w-0 basis-full items-center rounded-[10px] border border-line bg-[#f1f4f2] ps-3.5 focus-within:border-brand sm:order-none sm:basis-auto sm:flex-1">
+  <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <div class="container-page flex flex-wrap items-center gap-x-6 gap-y-3 py-3.5">
+      <a href="{% url 'home' %}" class="inline-flex shrink-0 items-center gap-2 text-ink no-underline transition-opacity hover:opacity-80" aria-label="ONESOUK — {{ shop.name }}">
+        <img src="{% static 'img/onesouk-logo-dark.webp' %}" alt="ONESOUK" width="145" height="25" class="h-[24px] w-auto sm:h-[26px]">
+        <span class="sr-only">{{ shop.name }}</span>
+      </a>
+      <form role="search" action="{% url 'catalog:list' %}" method="get" class="order-last flex min-w-0 basis-full items-center rounded-[2px] border border-line bg-canvas ps-3.5 transition-colors focus-within:border-brand focus-within:bg-white sm:order-none sm:basis-auto sm:flex-1">
         <label for="recherche" class="sr-only">{% translate "Rechercher" %}</label>
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56615b" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="recherche" type="search" name="q" value="{{ query|default:'' }}" maxlength="100" placeholder="{% translate 'Rechercher un produit, une marque…' %}" class="h-11 min-w-0 flex-1 border-0 bg-transparent px-3 text-[15px] text-ink outline-none">
+        <svg aria-hidden="true" class="shrink-0 text-muted" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="recherche" type="search" name="q" value="{{ query|default:'' }}" maxlength="100" placeholder="{% translate 'Rechercher un produit, une marque…' %}" class="h-10 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-ink placeholder:text-muted outline-none">
       </form>
       <div class="ms-auto flex items-center gap-2">
+        <div class="relative" x-data="savedOrders" x-show="hasOrders" x-cloak @click.outside="close" @keydown.escape.window="close"
+             data-seller-prefix="{% translate 'Vendeur' %} ID: ">
+          <button type="button" x-on:click="toggle" :aria-expanded="expanded" class="btn-outline min-h-10 px-3 text-xs">
+            {% translate "Mes commandes" %}
+            <span class="rounded-[2px] bg-brand-soft px-1.5 py-0.5 text-[11px] font-bold text-brand" x-text="count"></span>
+          </button>
+          <div x-show="open" x-cloak class="absolute end-0 z-40 mt-2 w-64 rounded-[2px] border border-line bg-white p-2 shadow-lg">
+            <ul x-ref="list" class="flex flex-col gap-1"></ul>
+          </div>
+        </div>
+        <a href="{% url 'ratings:leaderboard' %}" class="btn-outline hidden min-h-10 px-3.5 text-xs md:inline-flex">{% translate "Top vendeurs" %}</a>
+        <a href="{% url 'dashboard:signup' %}" class="btn-outline hidden min-h-10 px-3.5 text-xs lg:inline-flex">{% translate "Devenir vendeur" %}</a>
         {% include "partials/language_switch.html" %}
-        <a href="{% url 'cart:detail' %}" class="btn-dark">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+        <a href="{% url 'cart:detail' %}" class="btn-dark min-h-10 px-4 text-xs">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
           {% translate "Panier" %}
           {% include "cart/_count.html" %}
         </a>
       </div>
     </div>
-    {% if nav_categories %}
-    <nav aria-label="{% translate 'Catégories' %}" class="container-page flex gap-2 overflow-x-auto pb-3.5">
-      <a href="{% url 'catalog:list' %}" class="chip{% if request.resolver_match.url_name == 'list' %} chip-active{% endif %}">{% translate "Tout" %}</a>
-      {% for cat in nav_categories %}
-        <a href="{{ cat.get_absolute_url }}" class="chip{% if category.pk == cat.pk or category.parent_id == cat.pk %} chip-active{% endif %}">{{ cat.name }}</a>
-      {% endfor %}
-      <a href="{% url 'catalog:list' %}?promo=on" class="chip chip-sale">{% translate "Promotions" %}</a>
+    <nav aria-label="{% translate 'Catégories' %}" class="border-t border-line/80 bg-white">
+      <div class="container-page flex gap-1.5 overflow-x-auto py-2.5">
+        <a href="{% url 'catalog:list' %}" class="chip{% if request.resolver_match.url_name == 'list' %} chip-active{% endif %}">{% translate "Tout" %}</a>
+        {% for cat in nav_categories %}
+          <a href="{{ cat.get_absolute_url }}" class="chip{% if category.pk == cat.pk or category.parent_id == cat.pk %} chip-active{% endif %}">{{ cat.name }}</a>
+        {% endfor %}
+        <a href="{% url 'catalog:list' %}?promo=on" class="chip chip-sale">{% translate "Promotions" %}</a>
+        <a href="{% url 'ratings:leaderboard' %}" class="chip{% if request.resolver_match.url_name == 'leaderboard' %} chip-active{% endif %}">{% translate "Top vendeurs" %}</a>
+      </div>
     </nav>
-    {% endif %}
   </header>
 
   <main id="contenu">
     {% if messages %}
-      <div class="container-page mt-4 flex flex-col gap-2">
+      <div class="container-page mt-5 flex flex-col gap-2">
         {% for message in messages %}
-          <p role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}" class="rounded-lg px-4 py-3 text-sm font-semibold {% if message.level_tag == 'error' %}bg-sale-soft text-sale{% else %}bg-brand-soft text-brand{% endif %}">{{ message }}</p>
+          <p role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}" class="rounded-[2px] border px-4 py-3 text-sm font-semibold {% if message.level_tag == 'error' %}border-sale/30 bg-sale-soft text-sale{% else %}border-brand/30 bg-brand-soft text-brand-dark{% endif %}">{{ message }}</p>
         {% endfor %}
       </div>
     {% endif %}
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="mt-16 bg-ink text-[#d5ddd8]">
-    <div class="container-page flex flex-wrap justify-between gap-10 py-11">
-      <div class="flex min-w-[260px] flex-1 flex-col gap-2.5">
-        <span class="text-2xl font-extrabold text-white">{{ shop.name }}</span>
-        <p class="m-0 max-w-xs text-sm leading-relaxed">{{ shop.address }}<br><a href="tel:{{ shop.phone }}" dir="ltr" class="text-[#d5ddd8]">{{ shop.phone }}</a> · {{ shop.hours }}</p>
+  <footer class="mt-20 border-t border-line bg-ink text-[#d6d0c6]">
+    <div class="container-page grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
+      <div class="flex flex-col gap-4 lg:col-span-5">
+        <a href="{% url 'home' %}" class="inline-flex w-fit items-center no-underline transition-opacity hover:opacity-85" aria-label="ONESOUK — {{ shop.name }}">
+          <img src="{% static 'img/onesouk-logo-light.webp' %}" alt="ONESOUK" width="160" height="28" class="h-[28px] w-auto">
+          <span class="sr-only">{{ shop.name }}</span>
+        </a>
+        <p class="m-0 max-w-sm text-sm leading-relaxed text-[#bdb6aa]">
+          {{ shop.address }}<br>
+          <a href="tel:{{ shop.phone }}" dir="ltr" class="text-[#ece6dc] no-underline transition-colors hover:text-champagne">{{ shop.phone }}</a> · {{ shop.hours }}
+        </p>
       </div>
-      <div class="flex min-w-[240px] flex-1 flex-col gap-2.5 text-sm leading-relaxed">
-        <span class="font-bold text-white">{% translate "Comment ça marche" %}</span>
-        <span>{% translate "1. Vous passez commande sans compte." %}</span>
-        <span>{% translate "2. Nous vous appelons pour confirmer." %}</span>
-        <span>{% translate "3. Vous payez le livreur à la réception." %}</span>
+      <div class="flex flex-col gap-2.5 text-sm leading-relaxed lg:col-span-4">
+        <span class="font-display text-lg font-bold text-white">{% translate "Comment ça marche" %}</span>
+        <span class="text-[#bdb6aa]">{% translate "1. Vous passez commande sans compte." %}</span>
+        <span class="text-[#bdb6aa]">{% translate "2. Nous vous appelons pour confirmer." %}</span>
+        <span class="text-[#bdb6aa]">{% translate "3. Vous payez le livreur à la réception." %}</span>
       </div>
-      <nav aria-label="{% translate 'Informations' %}" class="flex min-w-[200px] flex-1 flex-col gap-2.5 text-sm">
-        <span class="font-bold text-white">{% translate "Informations" %}</span>
-        <a href="{% url 'page' 'livraison-et-retours' %}" class="text-[#d5ddd8] no-underline hover:text-white">{% translate "Livraison et retours" %}</a>
-        <a href="{% url 'page' 'conditions-de-vente' %}" class="text-[#d5ddd8] no-underline hover:text-white">{% translate "Conditions de vente" %}</a>
-        <a href="{% url 'page' 'confidentialite' %}" class="text-[#d5ddd8] no-underline hover:text-white">{% translate "Politique de confidentialité" %}</a>
-        <a href="{% url 'page' 'mentions-legales' %}" class="text-[#d5ddd8] no-underline hover:text-white">{% translate "Mentions légales" %}</a>
+      <nav aria-label="{% translate 'Informations' %}" class="flex flex-col gap-2.5 text-sm lg:col-span-3">
+        <span class="font-display text-lg font-bold text-white">{% translate "Informations" %}</span>
+        <a href="{% url 'ratings:leaderboard' %}" class="text-[#bdb6aa] no-underline transition-colors hover:text-white">{% translate "Top vendeurs" %}</a>
+        <a href="{% url 'dashboard:signup' %}" class="text-[#bdb6aa] no-underline transition-colors hover:text-white">{% translate "Créer un compte vendeur" %}</a>
+        <a href="{% url 'dashboard:login' %}" class="text-[#bdb6aa] no-underline transition-colors hover:text-white">{% translate "Espace vendeur" %}</a>
+        <a href="{% url 'page' 'livraison-et-retours' %}" class="text-[#bdb6aa] no-underline transition-colors hover:text-white">{% translate "Livraison et retours" %}</a>
+        <a href="{% url 'page' 'conditions-de-vente' %}" class="text-[#bdb6aa] no-underline transition-colors hover:text-white">{% translate "Conditions de vente" %}</a>
+        <a href="{% url 'page' 'confidentialite' %}" class="text-[#bdb6aa] no-underline transition-colors hover:text-white">{% translate "Politique de confidentialité" %}</a>
+        <a href="{% url 'page' 'mentions-legales' %}" class="text-[#bdb6aa] no-underline transition-colors hover:text-white">{% translate "Mentions légales" %}</a>
       </nav>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="container-page flex flex-col items-start justify-between gap-2 py-5 text-xs text-[#9c968b] sm:flex-row sm:items-center">
+        <span>© {% now "Y" %} ONESOUK · {{ shop.name }}</span>
+        <span>{% translate "Paiement sécurisé (séquestre)" %} · {% translate "Paiement à la livraison" %}</span>
+      </div>
     </div>
   </footer>
 </body>

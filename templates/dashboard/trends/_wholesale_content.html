@@ -1,0 +1,341 @@
+{% load i18n money dashboard %}
+
+{% if not selected_product %}
+  <section class="card p-8 text-center">
+    <h2 class="text-lg font-bold">{% translate "Aucun produit gagnant disponible" %}</h2>
+    <p class="mt-1 text-sm text-muted">
+      {% translate "Les comparatifs fournisseurs apparaîtront dès qu'au moins un produit gagnant et ses offres de gros seront enregistrés." %}
+    </p>
+    {% if is_debug %}
+      <p class="mt-3 text-xs text-muted">
+        {% translate "En développement local, lancez :" %}
+        <code dir="ltr" class="rounded bg-panel px-2 py-0.5 font-mono text-ink">uv run python manage.py seed_demo_trends</code>
+      </p>
+    {% endif %}
+  </section>
+{% else %}
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <h2 class="text-xl font-extrabold tracking-tight">{{ selected_product.name }}</h2>
+      <span class="badge bg-panel text-muted">{{ selected_product.category_name }}</span>
+      <a href="{% url 'dashboard:trend_detail' selected_product.slug %}" class="text-xs font-bold text-brand">
+        {% translate "Voir l'analyse sociale" %} <span aria-hidden="true" class="rtl:rotate-180">→</span>
+      </a>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5">
+      <span class="text-xs font-bold tracking-wide text-muted uppercase">{% translate "Trier par" %}</span>
+      {% for code, label in sort_choices %}
+        <a href="{% url 'dashboard:wholesale_prices' %}?produit={{ selected_product.slug }}{% if source_dz %}&source_dz={{ source_dz }}{% endif %}{% if source_cn %}&source_cn={{ source_cn }}{% endif %}&tri={{ code }}"
+           hx-get="{% url 'dashboard:wholesale_prices' %}?produit={{ selected_product.slug }}{% if source_dz %}&source_dz={{ source_dz }}{% endif %}{% if source_cn %}&source_cn={{ source_cn }}{% endif %}&tri={{ code }}"
+           hx-target="#wholesale-results"
+           hx-swap="innerHTML"
+           hx-push-url="true"
+           class="inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-semibold no-underline {% if sort == code %}border-ink bg-ink text-white{% else %}border-line bg-white text-ink hover:border-brand hover:text-brand{% endif %}">
+          {{ label }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="mb-6 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+    <div class="card flex flex-col gap-1 border-brand/30 p-4 tabular-nums">
+      <span class="text-xs font-semibold text-muted">{% translate "Meilleur prix Algérie (Top DZ)" %}</span>
+      {% if best_algeria_offer %}
+        <span class="text-2xl font-extrabold text-brand">{{ best_algeria_offer.landed_unit_cost_dzd|dzd }}</span>
+        <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="badge {{ best_algeria_meta.badge_class }}">{{ best_algeria_meta.label }}</span>
+          <span class="font-semibold text-ink">{{ best_algeria_offer.location }}</span>
+        </div>
+        <span class="text-xs text-muted">
+          {% blocktranslate with moq=best_algeria_offer.min_order_qty lead=best_algeria_offer.lead_time_days %}Min. {{ moq }} pcs · {{ lead }}{% endblocktranslate %}
+        </span>
+      {% else %}
+        <span class="text-2xl font-extrabold text-muted">—</span>
+        <span class="text-xs text-muted">{% translate "Aucune offre locale" %}</span>
+      {% endif %}
+    </div>
+
+    <div class="card flex flex-col gap-1 border-warn/30 p-4 tabular-nums">
+      <span class="text-xs font-semibold text-muted">{% translate "Meilleur prix Chine (Top Chine)" %}</span>
+      {% if best_china_offer %}
+        <span class="text-2xl font-extrabold text-ink">{{ best_china_offer.landed_unit_cost_dzd|dzd }}</span>
+        <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="badge {{ best_china_meta.badge_class }}">{{ best_china_meta.label }}</span>
+          {% if best_china_offer.original_price_display %}
+            <span dir="ltr" class="font-mono font-bold text-ink">{{ best_china_offer.original_price_display }}</span>
+          {% endif %}
+          {% if best_china_offer.estimated_shipping_dzd %}
+            <span class="text-muted">+ {{ best_china_offer.estimated_shipping_dzd|dzd }} {% translate "port" %}</span>
+          {% endif %}
+        </div>
+        <span class="text-xs text-muted">
+          {% blocktranslate with moq=best_china_offer.min_order_qty lead=best_china_offer.lead_time_days %}Min. {{ moq }} pcs · {{ lead }}{% endblocktranslate %}
+        </span>
+      {% else %}
+        <span class="text-2xl font-extrabold text-muted">—</span>
+        <span class="text-xs text-muted">{% translate "Aucune offre Chine" %}</span>
+      {% endif %}
+    </div>
+
+    <div class="card flex flex-col gap-1 p-4 tabular-nums">
+      <span class="text-xs font-semibold text-muted">{% translate "Prix de vente marché estimé" %}</span>
+      {% if selected_product.estimated_price_min or selected_product.estimated_price_max %}
+        <span class="text-xl font-extrabold text-ink">
+          {{ selected_product.estimated_price_min|dzd }} – {{ selected_product.estimated_price_max|dzd }}
+        </span>
+        <span class="text-xs text-muted">{% translate "Fourchette constatée sur les pages COD algériennes" %}</span>
+      {% else %}
+        <span class="text-2xl font-extrabold text-muted">—</span>
+      {% endif %}
+    </div>
+
+    <div class="card flex flex-col gap-1.5 p-4 tabular-nums">
+      <span class="text-xs font-semibold text-muted">{% translate "Marge brute estimée / unité" %}</span>
+      {% if estimated_margin_algeria or estimated_margin_china %}
+        <div class="flex flex-col gap-1 text-sm">
+          {% if estimated_margin_algeria %}
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-muted">{% translate "Source Algérie" %}</span>
+              <span class="font-extrabold text-brand">
+                {{ estimated_margin_algeria.profit_mid_dzd|dzd }}
+                <span class="text-xs font-bold" dir="ltr">({{ estimated_margin_algeria.margin_pct|floatformat:0 }} %)</span>
+              </span>
+            </div>
+          {% endif %}
+          {% if estimated_margin_china %}
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-muted">{% translate "Import Chine" %}</span>
+              <span class="font-extrabold text-ink">
+                {{ estimated_margin_china.profit_mid_dzd|dzd }}
+                <span class="text-xs font-bold text-brand" dir="ltr">({{ estimated_margin_china.margin_pct|floatformat:0 }} %)</span>
+              </span>
+            </div>
+          {% endif %}
+        </div>
+        {% if china_savings_dzd %}
+          <span class="text-xs font-semibold text-brand">
+            {% blocktranslate with diff=china_savings_dzd|dzd %}Écart import : -{{ diff }} / unité vs gros DZ{% endblocktranslate %}
+          </span>
+        {% endif %}
+      {% else %}
+        <span class="text-2xl font-extrabold text-muted">—</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+    <section data-wholesale-col="algeria" class="card flex flex-col gap-4 p-5">
+      <div class="border-b border-placeholder pb-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold">{% translate "Grossistes en Algérie" %}</h3>
+          <span class="badge bg-brand-soft text-brand">
+            {% blocktranslate count n=total_dz_count %}{{ n }} offre locale{% plural %}{{ n }} offres locales{% endblocktranslate %}
+          </span>
+        </div>
+        <p class="mt-1 text-xs text-muted">
+          {% translate "Canaux Telegram et pages Instagram de gros (El Eulma, El Hamiz, Belfort, Oran, Constantine) : livraison rapide et petits lots." %}
+        </p>
+
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          {% for f in dz_filters %}
+            <a href="{% url 'dashboard:wholesale_prices' %}?produit={{ selected_product.slug }}{% if f.code %}&source_dz={{ f.code }}{% endif %}{% if source_cn %}&source_cn={{ source_cn }}{% endif %}&tri={{ sort }}"
+               hx-get="{% url 'dashboard:wholesale_prices' %}?produit={{ selected_product.slug }}{% if f.code %}&source_dz={{ f.code }}{% endif %}{% if source_cn %}&source_cn={{ source_cn }}{% endif %}&tri={{ sort }}"
+               hx-target="#wholesale-results"
+               hx-swap="innerHTML"
+               hx-push-url="true"
+               class="inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-bold no-underline transition-colors {% if source_dz == f.code %}border-ink bg-ink text-white{% else %}border-line bg-white text-ink hover:border-brand hover:text-brand{% endif %}">
+              <span>{{ f.label }}</span>
+              <span class="rounded-full px-1.5 py-px text-[11px] tabular-nums {% if source_dz == f.code %}bg-white/20 text-white{% else %}bg-panel text-muted{% endif %}">{{ f.count }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if dz_offers %}
+        <div class="flex flex-col gap-3.5">
+          {% for entry in dz_offers %}
+            {% with o=entry.offer %}
+            <article data-offer-id="{{ o.pk }}" class="rounded-xl border p-4 {% if entry.is_best %}border-brand/50 bg-brand-soft/20 ring-1 ring-brand/15{% else %}border-line bg-canvas/40{% endif %}">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="flex flex-col gap-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="badge {{ entry.platform_meta.badge_class }}">{{ entry.platform_meta.label }}</span>
+                    {% if entry.is_best %}
+                      <span class="badge bg-brand text-white">{% translate "Top prix Algérie" %}</span>
+                    {% endif %}
+                    {% if o.is_verified %}
+                      <span class="inline-flex items-center gap-1 rounded-full border border-line bg-white px-2 py-0.5 text-[11px] font-semibold text-brand">
+                        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        {% translate "Vérifié" %}
+                      </span>
+                    {% endif %}
+                  </div>
+                  <h4 class="text-base font-extrabold text-ink">{{ o.supplier_name }}</h4>
+                  <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+                    <span>{{ o.location }}</span>
+                    {% if o.supplier_handle %}
+                      <span>·</span>
+                      <span dir="ltr" class="font-mono text-ink-soft">{{ o.supplier_handle }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="text-end tabular-nums">
+                  <span class="block text-xl font-extrabold text-brand">{{ entry.landed_dzd|dzd }}</span>
+                  {% if o.estimated_shipping_dzd %}
+                    <span class="block text-[11px] text-muted">
+                      {% blocktranslate with unit=o.unit_price_dzd|dzd ship=o.estimated_shipping_dzd|dzd %}{{ unit }} + {{ ship }} port{% endblocktranslate %}
+                    </span>
+                  {% else %}
+                    <span class="block text-[11px] text-muted">{% translate "prix unitaire gros" %}</span>
+                  {% endif %}
+                </div>
+              </div>
+
+              {% if o.offer_note %}
+                <p dir="auto" class="mt-3 rounded-lg border border-placeholder bg-white px-3 py-2 text-xs leading-relaxed text-ink-soft">
+                  « {{ o.offer_note }} »
+                </p>
+              {% endif %}
+
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted tabular-nums">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="badge bg-white text-ink border border-line">
+                    {% blocktranslate with moq=o.min_order_qty %}Min. {{ moq }} pcs{% endblocktranslate %}
+                  </span>
+                  <span class="badge bg-white text-ink border border-line">{{ o.lead_time_days }}</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span>{% blocktranslate with age=o.observed_at|timesince %}Il y a {{ age }}{% endblocktranslate %}</span>
+                  {% if o.source_url %}
+                    <a href="{{ o.source_url }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand no-underline hover:underline">
+                      {% translate "Source (démo)" %} ↗
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+            {% endwith %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="py-8 text-center text-sm text-muted">
+          {% translate "Aucune offre algérienne pour cette plateforme." %}
+        </p>
+      {% endif %}
+    </section>
+
+    <section data-wholesale-col="china" class="card flex flex-col gap-4 p-5">
+      <div class="border-b border-placeholder pb-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold">{% translate "Grossistes en Chine" %}</h3>
+          <span class="badge bg-warn-soft text-warn">
+            {% blocktranslate count n=total_cn_count %}{{ n }} offre Chine{% plural %}{{ n }} offres Chine{% endblocktranslate %}
+          </span>
+        </div>
+        <p class="mt-1 text-xs text-muted">
+          {% translate "Plateformes d'usine et grossistes chinois (1688, Alibaba, DHgate, Made-in-China, Yiwugo) avec estimation du coût rendu en DA." %}
+        </p>
+
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          {% for f in cn_filters %}
+            <a href="{% url 'dashboard:wholesale_prices' %}?produit={{ selected_product.slug }}{% if source_dz %}&source_dz={{ source_dz }}{% endif %}{% if f.code %}&source_cn={{ f.code }}{% endif %}&tri={{ sort }}"
+               hx-get="{% url 'dashboard:wholesale_prices' %}?produit={{ selected_product.slug }}{% if source_dz %}&source_dz={{ source_dz }}{% endif %}{% if f.code %}&source_cn={{ f.code }}{% endif %}&tri={{ sort }}"
+               hx-target="#wholesale-results"
+               hx-swap="innerHTML"
+               hx-push-url="true"
+               class="inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-bold no-underline transition-colors {% if source_cn == f.code %}border-ink bg-ink text-white{% else %}border-line bg-white text-ink hover:border-brand hover:text-brand{% endif %}">
+              <span>{{ f.label }}</span>
+              <span class="rounded-full px-1.5 py-px text-[11px] tabular-nums {% if source_cn == f.code %}bg-white/20 text-white{% else %}bg-panel text-muted{% endif %}">{{ f.count }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if cn_offers %}
+        <div class="flex flex-col gap-3.5">
+          {% for entry in cn_offers %}
+            {% with o=entry.offer %}
+            <article data-offer-id="{{ o.pk }}" class="rounded-xl border p-4 {% if entry.is_best %}border-brand/50 bg-brand-soft/20 ring-1 ring-brand/15{% else %}border-line bg-canvas/40{% endif %}">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="flex flex-col gap-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="badge {{ entry.platform_meta.badge_class }}">{{ entry.platform_meta.label }}</span>
+                    {% if entry.is_best %}
+                      <span class="badge bg-brand text-white">{% translate "Top prix Chine" %}</span>
+                    {% endif %}
+                    {% if o.is_verified %}
+                      <span class="inline-flex items-center gap-1 rounded-full border border-line bg-white px-2 py-0.5 text-[11px] font-semibold text-brand">
+                        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        {% translate "Vérifié" %}
+                      </span>
+                    {% endif %}
+                  </div>
+                  <h4 class="text-base font-extrabold text-ink">{{ o.supplier_name }}</h4>
+                  <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+                    <span>{{ o.location }}</span>
+                    {% if o.supplier_handle %}
+                      <span>·</span>
+                      <span dir="ltr" class="font-mono text-ink-soft">{{ o.supplier_handle }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="text-end tabular-nums">
+                  <span class="block text-[11px] font-semibold text-muted">{% translate "Coût rendu estimé" %}</span>
+                  <span class="block text-xl font-extrabold text-brand">{{ entry.landed_dzd|dzd }}</span>
+                </div>
+              </div>
+
+              <div class="mt-3 grid grid-cols-3 gap-2 rounded-lg border border-placeholder bg-white p-2.5 text-center text-xs tabular-nums">
+                <div class="flex flex-col">
+                  <span class="text-[11px] text-muted">{% translate "Prix usine" %}</span>
+                  <span class="font-extrabold text-ink" dir="ltr">
+                    {% if o.original_price_display %}{{ o.original_price_display }}{% else %}{{ o.unit_price_dzd|dzd }}{% endif %}
+                  </span>
+                </div>
+                <div class="flex flex-col border-x border-placeholder px-1">
+                  <span class="text-[11px] text-muted">{% translate "Équiv. DA" %}</span>
+                  <span class="font-bold text-ink">{{ o.unit_price_dzd|dzd }}</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="text-[11px] text-muted">{% translate "Transport / u." %}</span>
+                  <span class="font-bold text-warn">+ {{ o.estimated_shipping_dzd|dzd }}</span>
+                </div>
+              </div>
+
+              {% if o.offer_note %}
+                <p dir="auto" class="mt-3 rounded-lg border border-placeholder bg-white px-3 py-2 text-xs leading-relaxed text-ink-soft">
+                  « {{ o.offer_note }} »
+                </p>
+              {% endif %}
+
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted tabular-nums">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="badge bg-white text-ink border border-line">
+                    {% blocktranslate with moq=o.min_order_qty %}Min. {{ moq }} pcs{% endblocktranslate %}
+                  </span>
+                  <span class="badge bg-white text-ink border border-line">{{ o.lead_time_days }}</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span>{% blocktranslate with age=o.observed_at|timesince %}Il y a {{ age }}{% endblocktranslate %}</span>
+                  {% if o.source_url %}
+                    <a href="{{ o.source_url }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand no-underline hover:underline">
+                      {% translate "Source (démo)" %} ↗
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+            {% endwith %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="py-8 text-center text-sm text-muted">
+          {% translate "Aucune offre chinoise pour cette plateforme." %}
+        </p>
+      {% endif %}
+    </section>
+  </div>
+{% endif %}

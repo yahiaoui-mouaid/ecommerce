@@ -2,57 +2,85 @@
 {% load money dashboard i18n %}
 
 {% block content %}
-<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
   <div>
-    <p class="text-sm text-muted">{% now "l j F Y" %}</p>
-    <h1 class="mt-1 text-[28px] font-extrabold tracking-tight">{% translate "Aujourd'hui" %}</h1>
+    <p class="eyebrow">{% now "l j F Y" %}</p>
+    <h1 class="mt-1 font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{% translate "Aujourd'hui" %}</h1>
   </div>
   {% if perms.catalog.add_product %}<a href="{% url 'dashboard:product_new' %}" class="btn-primary">+ {% translate "Nouveau produit" %}</a>{% endif %}
 </div>
 
+<section class="card mb-6 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 p-5">
+  <div class="flex flex-col gap-1">
+    <span class="text-xs font-bold tracking-wide text-muted uppercase">{% translate "Votre ID vendeur" %}</span>
+    <span class="font-mono text-2xl font-extrabold tracking-wider text-brand" dir="ltr">{{ seller_owner.seller_code }}</span>
+    <span class="text-xs text-muted">{% translate "Seul cet ID anonyme est visible par les clients." %}</span>
+  </div>
+  <div class="flex flex-col gap-1">
+    <span class="text-xs font-bold tracking-wide text-muted uppercase">{% translate "Votre note" %}</span>
+    {% if seller_owner.rating_count %}
+      <span class="text-2xl font-extrabold text-warn tabular-nums" dir="ltr">★ {{ seller_owner.rating_avg|floatformat:1 }}/5</span>
+      <span class="text-xs text-muted">{% blocktranslate count n=seller_owner.rating_count %}{{ n }} avis reçu{% plural %}{{ n }} avis reçus{% endblocktranslate %}</span>
+    {% else %}
+      <span class="text-2xl font-extrabold text-muted">—</span>
+      <span class="text-xs text-muted">{% translate "Aucune évaluation pour le moment" %}</span>
+    {% endif %}
+  </div>
+  <div class="flex flex-col gap-1">
+    <span class="text-xs font-bold tracking-wide text-muted uppercase">{% translate "Classement public" %}</span>
+    {% if seller_rank %}
+      <span class="text-2xl font-extrabold tabular-nums" dir="ltr">#{{ seller_rank }}</span>
+      <a href="{% url 'ratings:leaderboard' %}" class="text-xs font-semibold text-brand">{% translate "Voir le classement" %}</a>
+    {% else %}
+      <span class="text-2xl font-extrabold text-muted">—</span>
+      <a href="{% url 'ratings:leaderboard' %}" class="text-xs font-semibold text-brand">{% translate "Top vendeurs" %}</a>
+    {% endif %}
+  </div>
+</section>
+
 <div class="mb-6 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
-  <a href="{% url 'dashboard:orders' %}?statut=new" class="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-[18px] text-ink no-underline hover:border-line-strong">
+  <a href="{% url 'dashboard:orders' %}?statut=new" class="card flex flex-col gap-1.5 p-[18px] text-ink no-underline transition-colors hover:border-brand">
     <span class="text-[13px] font-semibold text-muted">{% translate "À confirmer par téléphone" %}</span>
-    <span class="text-[28px] font-extrabold tabular-nums">{{ new_count }}</span>
-    {% if oldest_new %}<span class="text-[13px] font-semibold text-info">{% blocktranslate with age=oldest_new.created_at|timesince %}Plus ancienne : il y a {{ age }}{% endblocktranslate %}</span>{% endif %}
+    <span class="font-display text-3xl font-bold tabular-nums">{{ new_count }}</span>
+    {% if oldest_new %}<span class="text-xs font-semibold text-brand">{% blocktranslate with age=oldest_new.created_at|timesince %}Plus ancienne : il y a {{ age }}{% endblocktranslate %}</span>{% endif %}
   </a>
-  <a href="{% url 'dashboard:orders' %}?statut=confirmed" class="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-[18px] text-ink no-underline hover:border-line-strong">
+  <a href="{% url 'dashboard:orders' %}?statut=confirmed" class="card flex flex-col gap-1.5 p-[18px] text-ink no-underline transition-colors hover:border-brand">
     <span class="text-[13px] font-semibold text-muted">{% translate "Confirmées, à expédier" %}</span>
-    <span class="text-[28px] font-extrabold tabular-nums">{{ to_ship }}</span>
+    <span class="font-display text-3xl font-bold tabular-nums">{{ to_ship }}</span>
   </a>
   {% if perms.inventory.view_stockmovement %}
-  <a href="{% url 'dashboard:stock' %}?filtre=bas" class="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-[18px] text-ink no-underline hover:border-line-strong">
+  <a href="{% url 'dashboard:stock' %}?filtre=bas" class="card flex flex-col gap-1.5 p-[18px] text-ink no-underline transition-colors hover:border-brand">
     <span class="text-[13px] font-semibold text-muted">{% translate "Stock bas / ruptures" %}</span>
-    <span class="text-[28px] font-extrabold tabular-nums">{{ low_count }} <span class="text-base font-semibold text-muted">{% blocktranslate count n=out_count %}bas · {{ n }} rupture{% plural %}bas · {{ n }} ruptures{% endblocktranslate %}</span></span>
+    <span class="font-display text-3xl font-bold tabular-nums">{{ low_count }} <span class="font-sans text-sm font-semibold text-muted">{% blocktranslate count n=out_count %}bas · {{ n }} rupture{% plural %}bas · {{ n }} ruptures{% endblocktranslate %}</span></span>
   </a>
   {% endif %}
-  <div class="flex flex-col gap-1.5 rounded-xl border border-line bg-white p-[18px]">
+  <div class="card flex flex-col gap-1.5 p-[18px]">
     <span class="text-[13px] font-semibold text-muted">{% translate "Livraisons réussies · 30 j" %}</span>
-    <span class="text-[28px] font-extrabold tabular-nums">{% if delivery_rate is not None %}{{ delivery_rate }} %{% else %}—{% endif %}</span>
-    <span class="text-[13px] text-muted">{% translate "Confirmation" %} : {% if confirmation_rate is not None %}{{ confirmation_rate }} %{% else %}—{% endif %}</span>
+    <span class="font-display text-3xl font-bold tabular-nums">{% if delivery_rate is not None %}{{ delivery_rate }} %{% else %}—{% endif %}</span>
+    <span class="text-xs text-muted">{% translate "Confirmation" %} : {% if confirmation_rate is not None %}{{ confirmation_rate }} %{% else %}—{% endif %}</span>
   </div>
 </div>
 
-<section class="mb-6 rounded-xl border border-line bg-white p-5">
+<section class="card mb-6 p-5">
   <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-    <h2 class="text-[17px] font-bold">{% translate "Commandes des 7 derniers jours" %}</h2>
+    <h2 class="font-display text-2xl font-bold">{% translate "Commandes des 7 derniers jours" %}</h2>
   </div>
   <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
     {% for stage in funnel %}
-      <div class="flex flex-col gap-2">
-        <span class="text-[13px] font-semibold text-muted">{{ stage.label }} · {{ stage.count }}</span>
+      <div class="flex flex-col gap-2 border border-line/70 bg-panel/35 p-3">
+        <span class="text-xs font-semibold text-muted">{{ stage.label }} · {{ stage.count }}</span>
         <span class="text-xl font-extrabold tabular-nums">{{ stage.total|dzd }}</span>
-        <progress max="100" value="{{ stage.pct }}" class="h-2.5 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-info [&::-webkit-progress-bar]:bg-placeholder [&::-webkit-progress-value]:bg-info">{{ stage.pct }} %</progress>
+        <progress max="100" value="{{ stage.pct }}" class="h-2 w-full overflow-hidden [&::-moz-progress-bar]:bg-brand [&::-webkit-progress-bar]:bg-line [&::-webkit-progress-value]:bg-brand">{{ stage.pct }} %</progress>
       </div>
     {% endfor %}
   </div>
 </section>
 
 <div class="flex flex-wrap items-start gap-6">
-  <section class="min-w-0 flex-[999_1_520px] rounded-xl border border-line bg-white p-5">
-    <div class="mb-2 flex items-center justify-between">
-      <h2 class="text-[17px] font-bold">{% translate "À confirmer par téléphone" %}</h2>
-      <a href="{% url 'dashboard:orders' %}" class="text-sm font-semibold">{% translate "Toutes les commandes" %}</a>
+  <section class="card min-w-0 flex-[999_1_520px] p-5">
+    <div class="mb-3 flex items-center justify-between">
+      <h2 class="font-display text-2xl font-bold">{% translate "À confirmer par téléphone" %}</h2>
+      <a href="{% url 'dashboard:orders' %}" class="text-xs font-semibold tracking-[0.03em] text-brand uppercase no-underline hover:underline">{% translate "Toutes les commandes" %}</a>
     </div>
     {% if queue %}
     <div class="overflow-x-auto">
@@ -78,10 +106,10 @@
   </section>
 
   {% if perms.inventory.view_stockmovement %}
-  <section class="min-w-0 flex-[1_1_320px] rounded-xl border border-line bg-white p-5">
-    <div class="mb-2 flex items-center justify-between">
-      <h2 class="text-[17px] font-bold">{% translate "Alertes de stock" %}</h2>
-      <a href="{% url 'dashboard:stock' %}?filtre=bas" class="text-sm font-semibold">{% translate "Stock" %}</a>
+  <section class="card min-w-0 flex-[1_1_320px] p-5">
+    <div class="mb-3 flex items-center justify-between">
+      <h2 class="font-display text-2xl font-bold">{% translate "Alertes de stock" %}</h2>
+      <a href="{% url 'dashboard:stock' %}?filtre=bas" class="text-xs font-semibold tracking-[0.03em] text-brand uppercase no-underline hover:underline">{% translate "Stock" %}</a>
     </div>
     <ul>
       {% for v in low_stock %}

@@ -1,5 +1,5 @@
 {% if match in section or match2 and match2 in section or match3 and match3 in section or match4 and match4 in section %}{% firstof "1" as active %}{% endif %}
-<a href="{{ href }}" {% if active %}aria-current="page"{% endif %} class="flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium no-underline {% if active %}bg-brand text-white{% else %}text-[#c9d3ce] hover:bg-[#25312b] hover:text-white{% endif %}">
+<a href="{{ href }}" {% if active %}aria-current="page"{% endif %} class="flex min-h-10 items-center gap-3 rounded-[2px] px-3 text-[13px] font-medium no-underline transition-colors {% if active %}bg-brand text-white{% else %}text-[#d6d0c6] hover:bg-[#2a2824] hover:text-white{% endif %}">
   {{ label }}
-  {% if count %}<span class="ms-auto rounded-full px-2 py-px text-xs font-bold text-white {% if warn %}bg-warn{% else %}bg-[#2e3b34]{% endif %}">{{ count }}</span>{% endif %}
+  {% if count %}<span class="ms-auto rounded-[2px] px-2 py-px text-[11px] font-bold text-white {% if warn %}bg-warn{% else %}bg-[#33302b]{% endif %}">{{ count }}</span>{% endif %}
 </a>

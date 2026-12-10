@@ -4,26 +4,37 @@ from django.utils.translation import gettext as _
 from django.utils.translation import gettext_noop
 
 from apps.catalog.models import Product, ProductVariant
+from apps.dashboard.scoping import scope_orders, scope_variants
 from apps.orders.models import Order
 
 register = template.Library()
 
 
-def low_stock_variants():
+def low_stock_variants(user=None):
     """Active variants of non-archived products at or below their low-stock threshold."""
-    return (
-        ProductVariant.objects.filter(is_active=True)
-        .exclude(product__status=Product.Status.ARCHIVED)
-        .annotate(avail=F("qty_on_hand") - F("qty_reserved"))
-        .filter(avail__lte=F("low_stock_threshold"))
+    qs = ProductVariant.objects.filter(is_active=True).exclude(
+        product__status=Product.Status.ARCHIVED
+    )
+    if user is not None:
+        qs = scope_variants(qs, user)
+    return qs.annotate(avail=F("qty_on_hand") - F("qty_reserved")).filter(
+        avail__lte=F("low_stock_threshold")
     )
 
 
-@register.simple_tag
-def nav_counts():
+@register.simple_tag(takes_context=True)
+def nav_counts(context):
+    request = context.get("request")
+    user = getattr(request, "user", None)
+    if user is not None and user.is_authenticated:
+        new_orders = scope_orders(Order.objects.filter(status=Order.Status.NEW), user).count()
+        low_stock = low_stock_variants(user).count()
+    else:
+        new_orders = 0
+        low_stock = 0
     return {
-        "new_orders": Order.objects.filter(status=Order.Status.NEW).count(),
-        "low_stock": low_stock_variants().count(),
+        "new_orders": new_orders,
+        "low_stock": low_stock,
     }
 
 
@@ -40,6 +51,22 @@ STATUS_BADGES = {
 @register.filter
 def status_badge(status):
     return STATUS_BADGES.get(status, "bg-placeholder text-muted")
+
+
+ESCROW_BADGES = {
+    "awaiting_deposit": "bg-warn-soft text-warn",
+    "funds_held": "bg-info-soft text-info",
+    "released": "bg-brand-soft text-brand",
+    "paid_out": "bg-brand text-white",
+    "disputed": "bg-sale-soft text-sale",
+    "refunded": "bg-placeholder text-muted",
+    "cancelled": "bg-placeholder text-muted",
+}
+
+
+@register.filter
+def escrow_badge(status):
+    return ESCROW_BADGES.get(status, "bg-placeholder text-muted")
 
 
 # Stored values (group names, system notes, audit actions) shown in the manager's language.
@@ -62,6 +89,7 @@ DISPLAY_LABELS = {
     "Stock initial": gettext_noop("Stock initial"),
     "Stock initial (avant le registre)": gettext_noop("Stock initial (avant le registre)"),
     # Audit log actions
+    "inscription propriétaire": gettext_noop("inscription propriétaire"),
     "connexion": gettext_noop("connexion"),
     "déconnexion": gettext_noop("déconnexion"),
     "échec de connexion": gettext_noop("échec de connexion"),
@@ -100,6 +128,10 @@ DISPLAY_LABELS = {
     "dépense supprimée": gettext_noop("dépense supprimée"),
     "purge des données": gettext_noop("purge des données"),
     "données client effacées sur demande": gettext_noop("données client effacées sur demande"),
+    "Réception confirmée par le client": gettext_noop("Réception confirmée par le client"),
+    "séquestre : dépôt confirmé": gettext_noop("séquestre : dépôt confirmé"),
+    "séquestre : litige résolu": gettext_noop("séquestre : litige résolu"),
+    "séquestre : versement vendeur": gettext_noop("séquestre : versement vendeur"),
 }
 
 
@@ -107,3 +139,14 @@ DISPLAY_LABELS = {
 def role_label(value):
     """Translate a stored label if it is one of the known ones; leave anything else as is."""
     return _(DISPLAY_LABELS[value]) if value in DISPLAY_LABELS else value
+
+
+@register.filter
+def spaced_int(value):
+    """Format an integer with non-breaking spaces (e.g. 12 400)."""
+    if value is None or value == "":
+        return "0"
+    try:
+        return f"{int(round(float(value))):,}".replace(",", "\u00a0")
+    except (TypeError, ValueError):
+        return str(value)

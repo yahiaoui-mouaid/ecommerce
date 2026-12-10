@@ -3,6 +3,8 @@ from datetime import timedelta
 from decimal import Decimal
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -10,6 +12,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 from PIL import Image, ImageDraw
 
+from apps.accounts.roles import OWNER
 from apps.catalog import images
 from apps.catalog.models import (
     Brand,
@@ -107,6 +110,24 @@ class Command(BaseCommand):
             raise CommandError("Réservé au développement local (DEBUG=True).")
 
         with transaction.atomic():
+            User = get_user_model()
+            owner_group, _ = Group.objects.get_or_create(name=OWNER)
+            owners = []
+            for idx in (1, 2):
+                demo_owner, created_owner = User.objects.get_or_create(
+                    username=f"vendeur_demo_{idx}",
+                    defaults={
+                        "email": f"vendeur{idx}@example.com",
+                        "is_active": True,
+                    },
+                )
+                if created_owner:
+                    demo_owner.set_unusable_password()
+                    demo_owner.save(update_fields=["password"])
+                demo_owner.groups.add(owner_group)
+                owners.append(demo_owner)
+
+            created_count = 0
             for i, (
                 cat_name,
                 parent_name,
@@ -116,6 +137,7 @@ class Command(BaseCommand):
                 featured,
                 colour,
             ) in enumerate(DEMO):
+                owner = owners[i % len(owners)]
                 parent = None
                 if parent_name:
                     parent, _ = Category.objects.get_or_create(
@@ -130,6 +152,7 @@ class Command(BaseCommand):
                 product, created = Product.objects.get_or_create(
                     slug=slugify(name),
                     defaults={
+                        "owner": owner,
                         "name": name,
                         "category": category,
                         "brand": brand,
@@ -141,12 +164,14 @@ class Command(BaseCommand):
                 )
                 if not created:
                     continue
+                created_count += 1
                 Product.objects.filter(pk=product.pk).update(
                     published_at=timezone.now() - timedelta(days=i)
                 )
                 for pos, (label, price, sale, stock) in enumerate(variants):
                     variant = ProductVariant.objects.create(
                         product=product,
+                        owner=owner,
                         sku=f"DEMO-{product.pk:03d}-{pos}",
                         label=label,
                         price=Decimal(price),
@@ -164,6 +189,47 @@ class Command(BaseCommand):
                     product=product, label="Garantie", value="[DURÉE]"
                 )
 
+            # Demonstrate two distinct owners listing the exact same product and SKU.
+            phone_cat, _ = Category.objects.get_or_create(
+                slug="telephonie", defaults={"name": "Téléphonie"}
+            )
+            apple_brand, _ = Brand.objects.get_or_create(slug="apple", defaults={"name": "Apple"})
+            shared_specs = [
+                (owners[0], "iphone-17-white", 219000, 8, "#f5f5f7"),
+                (owners[1], "iphone-17-white-2", 214500, 5, "#e8ece9"),
+            ]
+            for idx, (owner, slug, price, stock, colour) in enumerate(shared_specs):
+                product, created = Product.objects.get_or_create(
+                    slug=slug,
+                    defaults={
+                        "owner": owner,
+                        "name": "iPhone 17 White",
+                        "category": phone_cat,
+                        "brand": apple_brand,
+                        "short_description": "256 Go · Blanc · Neuf sous scellé.",
+                        "description": "Smartphone neuf avec garantie vendeur.",
+                        "is_featured": idx == 0,
+                        "status": Product.Status.PUBLISHED,
+                    },
+                )
+                if not created:
+                    continue
+                created_count += 1
+                variant = ProductVariant.objects.create(
+                    product=product,
+                    owner=owner,
+                    sku="IPH17-WHT-256",
+                    label="256 Go / Blanc",
+                    price=Decimal(price),
+                    cost_price=Decimal(price) * Decimal("0.8"),
+                    position=0,
+                )
+                adjust(variant.pk, stock, "receipt", user=None, note="Stock de démonstration")
+                key, width, height = images.ingest(demo_photo(colour))
+                ProductImage.objects.create(product=product, key=key, width=width, height=height)
+
         self.stdout.write(
-            self.style.SUCCESS(f"Catalogue de démonstration prêt ({len(DEMO)} produits).")
+            self.style.SUCCESS(
+                f"Catalogue de démonstration prêt ({created_count} nouveau(x) produit(s))."
+            )
         )

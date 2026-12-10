@@ -26,17 +26,35 @@ def brand(db):
 @pytest.fixture
 def make_product(category, brand):
     """Create a product with one variant per (price, sale_price, qty) tuple."""
+    from django.contrib.auth import get_user_model
 
     def make(name="Casque", variants=((10000, None, 10),), status=Product.Status.PUBLISHED, **kw):
         kw.setdefault("category", category)
         kw.setdefault("brand", brand)
+        if "owner" not in kw:
+            User = get_user_model()
+            default_owner = (
+                User.objects.filter(parent_owner__isnull=True, is_superuser=False)
+                .order_by("pk")
+                .first()
+                or User.objects.filter(parent_owner__isnull=True).order_by("pk").first()
+            )
+            if default_owner is None:
+                from apps.accounts.roles import OWNER
+
+                default_owner = make_manager(
+                    "vendeur_defaut", OWNER, email="vendeur-defaut@example.com"
+                )
+            kw["owner"] = default_owner
+        sku_override = kw.pop("sku", None)
         product = Product.objects.create(
             name=name, slug=kw.pop("slug", name.lower().replace(" ", "-")), status=status, **kw
         )
         for i, (price, sale, qty) in enumerate(variants):
             ProductVariant.objects.create(
                 product=product,
-                sku=f"{product.slug}-{i}",
+                owner=product.owner,
+                sku=sku_override or f"{product.slug}-{i}",
                 label=f"V{i}" if len(variants) > 1 else "",
                 price=Decimal(price),
                 sale_price=Decimal(sale) if sale else None,
@@ -70,8 +88,8 @@ def stocked(make_product):
     """A published product with one variant and stock recorded through the ledger."""
     from apps.inventory.services import adjust
 
-    def make(qty=5, price=10000, sale=None, name="Casque"):
-        product = make_product(name, variants=((price, sale, 0),))
+    def make(qty=5, price=10000, sale=None, name="Casque", **kw):
+        product = make_product(name, variants=((price, sale, 0),), **kw)
         variant = product.variants.get()
         if qty:
             adjust(variant.pk, qty, "receipt", user=None, note="test")
@@ -91,6 +109,7 @@ def customer(wilaya):
         "commune_name": "Kouba",
         "address": "Cité test, bâtiment 1",
         "delivery_type": "home",
+        "payment_method": "cod",
         "customer_note": "",
     }
 

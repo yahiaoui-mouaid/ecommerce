@@ -38,6 +38,7 @@ class HistoryInline(admin.TabularInline):
 class OrderAdmin(admin.ModelAdmin):
     list_display = [
         "public_ref",
+        "owner",
         "created_at",
         "customer_name",
         "wilaya",
@@ -47,9 +48,9 @@ class OrderAdmin(admin.ModelAdmin):
         "is_flagged",
     ]
     list_filter = ["status", "is_flagged", "delivery_type", "wilaya"]
-    search_fields = ["public_ref", "phone"]
+    search_fields = ["public_ref", "phone", "owner__seller_code"]
     date_hierarchy = "created_at"
-    list_select_related = ["wilaya"]
+    list_select_related = ["wilaya", "owner"]
     inlines = [ItemInline, HistoryInline]
     actions = ["confirm", "failed_call", "ship", "deliver", "return_restock", "cancel"]
     exclude = ["token_hash", "ip_hash", "commune"]

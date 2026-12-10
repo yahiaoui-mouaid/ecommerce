@@ -8,11 +8,46 @@
   <div class="flex flex-wrap items-center gap-3">
     <h1 class="text-[28px] font-extrabold tracking-wider" dir="ltr">{{ order.public_ref }}</h1>
     <span class="badge {{ order.status|status_badge }} text-sm">{{ order.get_status_display }}</span>
+    {% if escrow %}<span class="badge {{ escrow.status|escrow_badge }} text-sm">{% translate "Séquestre" %} : {{ escrow.get_status_display }}</span>{% endif %}
     {% if order.is_flagged %}<span class="badge bg-warn-soft text-warn">{% translate "À vérifier" %} : {{ order.flag_reason|role_label }}</span>{% endif %}
     {% if order.anonymized_at %}<span class="badge bg-placeholder text-muted">{% blocktranslate with day=order.anonymized_at|date:"d/m/Y" %}Coordonnées effacées le {{ day }}{% endblocktranslate %}</span>{% endif %}
   </div>
   <a href="{% url 'dashboard:order_slip' order.public_ref %}" class="btn-outline">{% translate "Imprimer le bon" %}</a>
 </div>
+
+{% if escrow %}
+<section class="mb-5 rounded-xl border p-4 text-sm {% if escrow.status == 'funds_held' %}border-info/30 bg-info-soft/50 text-info{% elif escrow.status == 'awaiting_deposit' %}border-warn/40 bg-warn-soft/50 text-warn{% elif escrow.status == 'disputed' %}border-sale/40 bg-sale-soft/50 text-sale{% elif escrow.status == 'released' or escrow.status == 'paid_out' %}border-brand/30 bg-brand-soft/50 text-brand{% else %}border-line bg-panel text-muted{% endif %}">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div>
+      {% if escrow.status == "awaiting_deposit" %}
+        <p class="font-extrabold">{% translate "En attente du paiement client — ne pas expédier" %}</p>
+        <p class="mt-0.5 text-xs text-ink-soft">{% translate "Attendez la confirmation que les fonds sont sécurisés en séquestre avant de remettre le colis au livreur." %}</p>
+      {% elif escrow.status == "funds_held" %}
+        <p class="font-extrabold">{% translate "Fonds sécurisés par la plateforme — vous pouvez expédier" %}</p>
+        <p class="mt-0.5 text-xs text-ink-soft">
+          {% blocktranslate with net=escrow.seller_net_amount|dzd fee=escrow.platform_fee|dzd %}Net vendeur réservé : <strong>{{ net }}</strong> (commission plateforme : {{ fee }}). Le versement sera libéré dès que le client aura confirmé sa satisfaction.{% endblocktranslate %}
+        </p>
+      {% elif escrow.status == "released" %}
+        <p class="font-extrabold">{% blocktranslate with net=escrow.seller_net_amount|dzd %}Confirmé par le client — {{ net }} libérés (en attente de virement){% endblocktranslate %}</p>
+      {% elif escrow.status == "paid_out" %}
+        <p class="font-extrabold">{% blocktranslate with net=escrow.seller_net_amount|dzd %}Versé au vendeur — {{ net }} réglés{% endblocktranslate %}</p>
+      {% elif escrow.status == "disputed" %}
+        <p class="font-extrabold">{% translate "Litige en cours — fonds gelés en séquestre" %}</p>
+        {% if escrow.dispute_reason %}<p class="mt-0.5 text-xs text-ink-soft">{{ escrow.dispute_reason }}</p>{% endif %}
+      {% elif escrow.status == "refunded" %}
+        <p class="font-extrabold">{% translate "Remboursé au client par la plateforme" %}</p>
+      {% else %}
+        <p class="font-extrabold">{% translate "Séquestre annulé" %}</p>
+      {% endif %}
+    </div>
+    {% if request.user.is_superuser %}
+      <a href="{% url 'dashboard:escrow_admin' %}?q={{ order.public_ref|urlencode }}" class="text-xs font-bold underline">{% translate "Gérer dans Séquestre (Admin)" %}</a>
+    {% else %}
+      <a href="{% url 'dashboard:escrow_wallet' %}" class="text-xs font-bold underline">{% translate "Voir mes paiements" %}</a>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
 
 <div class="flex flex-wrap items-start gap-5">
   <div class="flex min-w-0 flex-[999_1_520px] flex-col gap-5">

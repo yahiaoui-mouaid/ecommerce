@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.core.paginator import Paginator
 from django.db.models import Prefetch
 from django.http import Http404
@@ -48,12 +49,27 @@ def product_list(request, category_slug=None, brand_slug=None):
     products = apply_filters(products, values)
     page = Paginator(products, PAGE_SIZE).get_page(request.GET.get("page"))
 
+    seller_code = values.get("vendeur", "")
+    seller = None
+    if seller_code:
+        # Project only anonymous seller fields; never pass personal owner fields to templates.
+        seller = (
+            get_user_model()
+            .objects.filter(
+                is_active=True, parent_owner__isnull=True, seller_code__iexact=seller_code
+            )
+            .values("seller_code", "rating_avg", "rating_count")
+            .first()
+        )
+
     context = {
         "form": form,
         "page_obj": page,
         "category": category,
         "brand": brand,
         "query": values.get("q", ""),
+        "seller_code": seller_code,
+        "seller": seller,
     }
     # HTMX filter changes only need the results block.
     is_htmx = request.headers.get("HX-Request") == "true"
@@ -67,7 +83,7 @@ def product_list(request, category_slug=None, brand_slug=None):
 def product_detail(request, slug):
     queryset = (
         Product.objects.annotate_listing()
-        .select_related("category__parent", "brand")
+        .select_related("owner", "category__parent", "brand")
         .prefetch_related(
             Prefetch("images", queryset=ProductImage.objects.order_by("position", "pk")),
             "specifications",
@@ -76,9 +92,21 @@ def product_detail(request, slug):
     )
     product = get_object_or_404(queryset, slug=slug)
 
-    # Drafts and archived products are visible only to managers, as a preview.
-    is_public = product.status == Product.Status.PUBLISHED and product.min_price is not None
-    if not is_public and not request.user.is_staff:
+    # Drafts and archived products are visible only to their owner/team or platform staff.
+    is_public = (
+        product.status == Product.Status.PUBLISHED
+        and product.min_price is not None
+        and product.owner.is_active
+    )
+    can_preview = request.user.is_authenticated and (
+        request.user.is_superuser
+        or request.user.is_staff
+        or (
+            request.user.has_perm("accounts.access_dashboard")
+            and product.owner_id == request.user.tenant_owner_id
+        )
+    )
+    if not is_public and not can_preview:
         raise Http404
 
     variants = list(product.variants.all())

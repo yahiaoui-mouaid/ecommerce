@@ -70,7 +70,7 @@ class Cart:
             return []
         variants = (
             ProductVariant.objects.filter(pk__in=[int(k) for k in self.items])
-            .select_related("product__category", "product__brand")
+            .select_related("product__category", "product__brand", "product__owner")
             .prefetch_related(
                 Prefetch(
                     "product__images", queryset=ProductImage.objects.order_by("position", "pk")
@@ -87,6 +87,7 @@ class Cart:
                 v.is_active
                 and v.product.status == Product.Status.PUBLISHED
                 and v.product.category.is_active
+                and v.product.owner.is_active
             )
             result.append(
                 CartLine(v, qty, v.current_price(), available=sellable and v.available >= qty)
@@ -99,6 +100,10 @@ class Cart:
     @staticmethod
     def subtotal(lines):
         return sum((line.line_total for line in lines if line.available), Decimal(0))
+
+    @staticmethod
+    def seller_count(lines):
+        return len({line.product.owner_id for line in lines})
 
     def as_order_lines(self):
         return [(int(k), v) for k, v in self.items.items()]

@@ -33,11 +33,23 @@ class Order(models.Model):
         HOME = "home", _("À domicile")
         STOPDESK = "stopdesk", _("Point relais")
 
+    class PaymentMethod(models.TextChoices):
+        ESCROW = "escrow", _("Paiement sécurisé (séquestre)")
+        COD = "cod", _("Paiement à la livraison")
+
     OPEN_STATUSES = (Status.NEW, Status.CONFIRMED)
 
     public_ref = models.CharField(
         "référence", max_length=8, unique=True, default=new_public_ref, editable=False
     )
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="orders",
+        verbose_name="vendeur",
+        db_index=True,
+    )
+    checkout_group = models.UUIDField(null=True, blank=True, db_index=True, editable=False)
     # Only a hash is stored; the raw token lives in the customer's confirmation link.
     token_hash = models.CharField(max_length=64, unique=True, editable=False)
     status = models.CharField(
@@ -53,6 +65,14 @@ class Order(models.Model):
     commune_name = models.CharField("commune", max_length=100)
     address = models.CharField("adresse", max_length=300)
     delivery_type = models.CharField("livraison", max_length=10, choices=DeliveryType.choices)
+    payment_method = models.CharField(
+        _("mode de paiement"),
+        max_length=12,
+        choices=PaymentMethod.choices,
+        default=PaymentMethod.ESCROW,
+        db_index=True,
+    )
+    phone_verified_at = models.DateTimeField(null=True, blank=True)
     customer_note = models.CharField("remarque du client", max_length=300, blank=True)
 
     subtotal = models.DecimalField("sous-total", max_digits=12, decimal_places=2)

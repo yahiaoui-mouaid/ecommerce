@@ -1,0 +1,110 @@
+{% extends "dashboard/base.html" %}
+{% load i18n money dashboard %}
+
+{% block title %}{% translate "Paiements et séquestre" %}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-[28px] font-extrabold tracking-tight">{% translate "Paiements et séquestre" %}</h1>
+    <p class="mt-1 text-sm text-muted">
+      {% translate "Synthèse de vos montants par catégorie de statut. La confirmation des paiements clients et les virements sont gérés exclusivement par la plateforme." %}
+    </p>
+  </div>
+  <span class="badge bg-panel text-ink">
+    {% blocktranslate with pct=commission_pct %}Commission plateforme : {{ pct }} %{% endblocktranslate %}
+  </span>
+</div>
+
+<div class="mb-6 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 tabular-nums">
+  <div class="card flex flex-col gap-1 border-warn/30 p-4">
+    <span class="text-xs font-semibold text-muted">{% translate "Dépôts en attente" %}</span>
+    <span class="text-2xl font-extrabold text-warn">{{ awaiting_net|dzd }}</span>
+    <span class="text-xs text-muted">
+      {% blocktranslate count n=awaiting_count %}{{ n }} commande · vérification plateforme{% plural %}{{ n }} commandes · vérification plateforme{% endblocktranslate %}
+    </span>
+  </div>
+  <div class="card flex flex-col gap-1 border-info/30 p-4">
+    <span class="text-xs font-semibold text-muted">{% translate "Fonds bloqués en séquestre" %}</span>
+    <span class="text-2xl font-extrabold text-info">{{ held_net|dzd }}</span>
+    <span class="text-xs text-muted">
+      {% blocktranslate count n=held_count %}{{ n }} commande · en attente de confirmation client{% plural %}{{ n }} commandes · en attente de confirmation client{% endblocktranslate %}
+    </span>
+  </div>
+  <div class="card flex flex-col gap-1 border-brand/30 p-4">
+    <span class="text-xs font-semibold text-muted">{% translate "Solde libéré (à recevoir)" %}</span>
+    <span class="text-2xl font-extrabold text-brand">{{ released_net|dzd }}</span>
+    <span class="text-xs text-muted">
+      {% blocktranslate count n=released_count %}{{ n }} commande · confirmée par l'acheteur{% plural %}{{ n }} commandes · confirmées par les acheteurs{% endblocktranslate %}
+    </span>
+  </div>
+  <div class="card flex flex-col gap-1 p-4">
+    <span class="text-xs font-semibold text-muted">{% translate "Total déjà versé" %}</span>
+    <span class="text-2xl font-extrabold text-ink">{{ paid_out_net|dzd }}</span>
+    <span class="text-xs text-muted">
+      {% blocktranslate count n=paid_out_count %}{{ n }} virement effectué{% plural %}{{ n }} virements effectués{% endblocktranslate %}
+    </span>
+  </div>
+  <div class="card flex flex-col gap-1 p-4">
+    <span class="text-xs font-semibold text-muted">{% translate "Commissions plateforme" %}</span>
+    <span class="text-2xl font-extrabold text-muted">{{ platform_fees|dzd }}</span>
+    <span class="text-xs text-muted">{% blocktranslate with pct=commission_pct %}Taux actuel : {{ pct }} %{% endblocktranslate %}</span>
+  </div>
+</div>
+
+<section class="card p-5">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <h2 class="text-lg font-bold">{% translate "Totaux par catégorie" %}</h2>
+      <p class="mt-0.5 text-xs text-muted">
+        {% translate "Récapitulatif en lecture seule de vos fonds sous séquestre." %}
+      </p>
+    </div>
+    <span class="badge bg-panel text-xs text-muted">
+      {% translate "Lecture seule" %}
+    </span>
+  </div>
+
+  {% if total_count %}
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm tabular-nums">
+        <thead>
+          <tr>
+            <th class="cell-head">{% translate "Catégorie" %}</th>
+            <th class="cell-head text-end">{% translate "Commandes" %}</th>
+            <th class="cell-head text-end">{% translate "Montant brut" %}</th>
+            <th class="cell-head text-end">{% translate "Commission" %}</th>
+            <th class="cell-head text-end">{% translate "Net vendeur" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in status_rows %}
+          <tr>
+            <td class="cell">
+              <span class="badge {{ row.value|escrow_badge }}">{{ row.label }}</span>
+            </td>
+            <td class="cell text-end font-semibold">{{ row.count }}</td>
+            <td class="cell text-end">{{ row.gross|dzd }}</td>
+            <td class="cell text-end text-muted">{{ row.fee|dzd }}</td>
+            <td class="cell text-end font-extrabold text-brand">{{ row.net|dzd }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr class="border-t-2 border-line bg-canvas/50 font-extrabold">
+            <td class="cell">{% translate "Total" %}</td>
+            <td class="cell text-end">{{ total_count }}</td>
+            <td class="cell text-end">{{ total_gross|dzd }}</td>
+            <td class="cell text-end text-muted">{{ total_fee|dzd }}</td>
+            <td class="cell text-end text-brand">{{ total_net|dzd }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  {% else %}
+    <p class="py-8 text-center text-sm text-muted">
+      {% translate "Aucune transaction séquestre pour le moment." %}
+    </p>
+  {% endif %}
+</section>
+{% endblock %}

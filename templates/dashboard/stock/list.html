@@ -41,7 +41,7 @@
     <thead><tr><th class="cell-head">SKU</th><th class="cell-head">{% translate "Produit / variante" %}</th><th class="cell-head text-end">{% translate "En stock" %}</th><th class="cell-head text-end">{% translate "Réservé" %}</th><th class="cell-head text-end">{% translate "Disponible" %}</th><th class="cell-head text-end">{% translate "Seuil" %}</th><th class="cell-head">{% translate "État" %}</th>{% if can_see_cost %}<th class="cell-head text-end">{% translate "Coût unit." %}</th>{% endif %}<th class="cell-head"><span class="sr-only">{% translate "Action" %}</span></th></tr></thead>
     <tbody>
       {% for v in page_obj.object_list %}
-        <tr class="hover:bg-[#f1f6f3]">
+        <tr class="row-hover">
           <td class="cell text-[13px] text-muted" dir="ltr">{{ v.sku }}</td>
           <td class="cell font-semibold"><a href="{{ v.product.get_dashboard_url }}">{{ v }}</a></td>
           <td class="cell text-end">{{ v.qty_on_hand }}</td>

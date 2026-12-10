@@ -29,6 +29,7 @@ def cart_detail(request):
         {
             "lines": lines,
             "subtotal": Cart.subtotal(lines),
+            "seller_count": Cart.seller_count(lines),
             "has_unavailable": any(not line.available for line in lines),
             "max_qty": range(1, settings.CART_MAX_QTY_PER_LINE + 1),
         },
@@ -46,6 +47,7 @@ def cart_add(request):
                 is_active=True,
                 product__status=Product.Status.PUBLISHED,
                 product__category__is_active=True,
+                product__owner__is_active=True,
             )
             .select_related("product")
             .first()

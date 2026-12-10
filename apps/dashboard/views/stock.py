@@ -17,6 +17,7 @@ from apps.inventory.models import StockMovement
 
 from ..access import dashboard_view
 from ..forms import StyledMixin
+from ..scoping import scope_stock_movements, scope_variants
 
 Reason = StockMovement.Reason
 
@@ -25,7 +26,10 @@ Reason = StockMovement.Reason
 @require_GET
 def stock(request):
     base = (
-        ProductVariant.objects.exclude(product__status=Product.Status.ARCHIVED)
+        scope_variants(
+            ProductVariant.objects.exclude(product__status=Product.Status.ARCHIVED),
+            request.user,
+        )
         .select_related("product")
         .annotate(avail=F("qty_on_hand") - F("qty_reserved"))
     )
@@ -68,9 +72,7 @@ def stock(request):
 class AdjustmentForm(StyledMixin, forms.Form):
     variant = forms.ModelChoiceField(
         label=_l("Variante"),
-        queryset=ProductVariant.objects.select_related("product").order_by(
-            "product__name", "position"
-        ),
+        queryset=ProductVariant.objects.none(),
     )
     reason = forms.ChoiceField(
         label=_l("Type de mouvement"),
@@ -92,14 +94,23 @@ class AdjustmentForm(StyledMixin, forms.Form):
         help_text=_l("Obligatoire. Ex. « Facture F-123 »."),
     )
 
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        qs = ProductVariant.objects.select_related("product").order_by("product__name", "position")
+        if user is not None:
+            qs = scope_variants(qs, user)
+        self.fields["variant"].queryset = qs
+
 
 @dashboard_view("inventory.add_stockmovement")
 @require_http_methods(["GET", "POST"])
 def stock_adjust(request):
     initial = {}
     if request.GET.get("variante", "").isdigit():
-        initial["variant"] = int(request.GET["variante"])
-    form = AdjustmentForm(request.POST or None, initial=initial)
+        vid = int(request.GET["variante"])
+        if scope_variants(ProductVariant.objects.all(), request.user).filter(pk=vid).exists():
+            initial["variant"] = vid
+    form = AdjustmentForm(request.POST or None, initial=initial, user=request.user)
     if request.method == "POST" and form.is_valid():
         data = form.cleaned_data
         try:
@@ -136,7 +147,10 @@ def stock_adjust(request):
 @dashboard_view("inventory.view_stockmovement")
 @require_GET
 def stock_movements(request):
-    qs = StockMovement.objects.select_related("variant__product", "order", "created_by")
+    qs = scope_stock_movements(
+        StockMovement.objects.select_related("variant__product", "order", "created_by"),
+        request.user,
+    )
     reason = request.GET.get("motif", "")
     if reason in Reason.values:
         qs = qs.filter(reason=reason)

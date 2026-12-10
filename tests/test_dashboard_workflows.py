@@ -81,7 +81,7 @@ def test_stale_action_is_refused_politely(client, owner, order):
 
 
 def test_order_agent_can_process_orders(client, order):
-    login_verified(client, make_manager("agent", ORDER_AGENT))
+    login_verified(client, make_manager("agent", ORDER_AGENT, parent_owner=order.owner))
     act(client, order, "confirm")
     order.refresh_from_db()
     assert order.status == "confirmed"
@@ -264,7 +264,7 @@ def fee_post(changes):
     return data
 
 
-def test_delivery_fees(client, owner):
+def test_delivery_fees(client, superadmin):
     response = client.post("/gestion/livraison/", fee_post({31: {"is_deliverable": "on"}}))
     assert response.status_code == 200  # deliverable without any fee is refused
     client.post("/gestion/livraison/", fee_post({31: {"is_deliverable": "on", "home_fee": "700"}}))
@@ -273,14 +273,14 @@ def test_delivery_fees(client, owner):
     assert AuditLog.objects.filter(action="tarifs de livraison modifiés").exists()
 
 
-def test_delivery_fees_page_has_the_bulk_tools(client, owner):
+def test_delivery_fees_page_has_the_bulk_tools(client, superadmin):
     html = client.get("/gestion/livraison/").content.decode()
     assert 'x-data="wilayaBulk"' in html and 'x-ref="all"' in html
     assert html.count('data-bulk="check"') == Wilaya.objects.count() == 58
     assert html.count('data-bulk="home"') == 58
 
 
-def test_all_wilayas_can_be_enabled_in_one_save(client, owner):
+def test_all_wilayas_can_be_enabled_in_one_save(client, superadmin):
     every = {w.code: {"is_deliverable": "on", "home_fee": "600"} for w in Wilaya.objects.all()}
     client.post("/gestion/livraison/", fee_post(every))
     assert Wilaya.objects.filter(is_deliverable=True, home_fee=600).count() == 58
@@ -303,6 +303,7 @@ def test_owner_manages_team(client, owner):
     client.post("/gestion/equipe/nouveau/", {**base, "password1": strong, "password2": strong})
     agent = get_user_model().objects.get(username="agent1")
     assert agent.role == ORDER_AGENT and agent.check_password(strong)
+    assert agent.parent_owner == owner
 
     TOTPDevice.objects.create(user=agent, name="x", confirmed=True)
     client.post(f"/gestion/equipe/{agent.pk}/reinitialiser-2fa/")

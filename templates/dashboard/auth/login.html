@@ -19,4 +19,8 @@
   <button type="submit" class="btn-primary">{% translate "Continuer" %}</button>
 </form>
 <p class="mt-5 text-xs leading-relaxed text-muted">{% translate "Après le mot de passe, un code de votre application d'authentification vous sera demandé. Après 5 essais incorrects, l'accès est bloqué pendant une heure." %}</p>
+<p class="mt-4 border-t border-line pt-4 text-center text-sm text-muted">
+  {% translate "Nouveau vendeur ?" %}
+  <a href="{% url 'dashboard:signup' %}" class="font-semibold text-brand">{% translate "Créer un compte vendeur" %}</a>
+</p>
 {% endblock %}

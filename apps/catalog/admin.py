@@ -96,13 +96,16 @@ class ImageInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ["name", "category", "brand", "status", "is_featured", "price", "stock"]
+    list_display = ["name", "owner", "category", "brand", "status", "is_featured", "price", "stock"]
     list_filter = ["status", "is_featured", "category", "brand"]
-    search_fields = ["name", "variants__sku"]
+    search_fields = ["name", "variants__sku", "owner__seller_code"]
     prepopulated_fields = {"slug": ["name"]}
     readonly_fields = ["published_at", "created_at", "updated_at"]
     fieldsets = [
-        (None, {"fields": ["name", "slug", "category", "brand", "status", "is_featured"]}),
+        (
+            None,
+            {"fields": ["owner", "name", "slug", "category", "brand", "status", "is_featured"]},
+        ),
         ("Textes", {"fields": ["short_description", "description"]}),
         (
             "Dates",
@@ -111,7 +114,7 @@ class ProductAdmin(admin.ModelAdmin):
     ]
     inlines = [VariantInline, ImageInline, SpecificationInline]
     actions = ["publish", "archive", "unpublish"]
-    list_select_related = ["category", "brand"]
+    list_select_related = ["owner", "category", "brand"]
 
     def get_queryset(self, request):
         return super().get_queryset(request).annotate_listing()

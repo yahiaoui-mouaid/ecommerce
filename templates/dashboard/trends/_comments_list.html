@@ -1,0 +1,152 @@
+{% load i18n dashboard %}
+
+<div class="mb-5 grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3">
+  <div class="card flex flex-col gap-0.5 p-4 tabular-nums">
+    <span class="text-xs font-semibold text-muted">{% translate "Commentaires nettoyés" %}</span>
+    <span class="text-2xl font-extrabold text-ink">{{ breakdown.total_cleaned|spaced_int }}</span>
+  </div>
+  <div class="card flex flex-col gap-0.5 border-brand/30 p-4 tabular-nums">
+    <span class="text-xs font-semibold text-muted">{% translate "Intentions d'achat" %}</span>
+    <div class="flex items-baseline gap-2">
+      <span class="text-2xl font-extrabold text-brand">{{ breakdown.buying_count|spaced_int }}</span>
+      <span class="badge bg-brand-soft text-brand" dir="ltr">{{ breakdown.buying_pct|floatformat:1 }} %</span>
+    </div>
+  </div>
+  <div class="card flex flex-col gap-0.5 p-4 tabular-nums">
+    <span class="text-xs font-semibold text-muted">{% translate "Questions" %}</span>
+    <span class="text-2xl font-extrabold text-info">{{ breakdown.question_count|spaced_int }}</span>
+  </div>
+  <div class="card flex flex-col gap-0.5 p-4 tabular-nums">
+    <span class="text-xs font-semibold text-muted">{% translate "Avis positifs" %}</span>
+    <span class="text-2xl font-extrabold text-brand">{{ breakdown.praise_count|spaced_int }}</span>
+  </div>
+  <div class="card flex flex-col gap-0.5 p-4 tabular-nums">
+    <span class="text-xs font-semibold text-muted">{% translate "Objections" %}</span>
+    <span class="text-2xl font-extrabold text-warn">{{ breakdown.objection_count|spaced_int }}</span>
+  </div>
+</div>
+
+<section class="card mb-5 p-4">
+  <div class="flex flex-col gap-3.5">
+    <div class="flex flex-wrap items-center gap-1.5">
+      <span class="me-1 text-xs font-bold tracking-wide text-muted uppercase">{% translate "Intention" %}</span>
+      {% for item in intent_filters %}
+        <a href="{{ base_url }}?periode={{ period }}{% if platform %}&plateforme={{ platform }}{% endif %}{% if item.code %}&intention={{ item.code }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}&tri={{ sort }}"
+           hx-get="{{ base_url }}?periode={{ period }}{% if platform %}&plateforme={{ platform }}{% endif %}{% if item.code %}&intention={{ item.code }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}&tri={{ sort }}"
+           hx-target="#comments-list"
+           hx-swap="innerHTML"
+           hx-push-url="true"
+           class="inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-bold no-underline transition-colors {% if intent == item.code %}border-ink bg-ink text-white{% else %}border-line bg-white text-ink hover:border-brand hover:text-brand{% endif %}">
+          <span>{{ item.label }}</span>
+          <span class="rounded-full px-1.5 py-px text-[11px] tabular-nums {% if intent == item.code %}bg-white/20 text-white{% else %}bg-panel text-muted{% endif %}">{{ item.count|spaced_int }}</span>
+        </a>
+      {% endfor %}
+    </div>
+
+    <form method="get"
+          action="{{ base_url }}"
+          hx-get="{{ base_url }}"
+          hx-target="#comments-list"
+          hx-swap="innerHTML"
+          hx-push-url="true"
+          class="flex flex-wrap items-center gap-2.5 border-t border-placeholder pt-3.5">
+      <input type="hidden" name="periode" value="{{ period }}">
+      {% if platform %}<input type="hidden" name="plateforme" value="{{ platform }}">{% endif %}
+      {% if intent %}<input type="hidden" name="intention" value="{{ intent }}">{% endif %}
+
+      <div class="min-w-[220px] flex-1">
+        <label for="comment-search" class="sr-only">{% translate "Rechercher dans les commentaires" %}</label>
+        <input id="comment-search"
+               type="search"
+               name="q"
+               value="{{ query }}"
+               maxlength="100"
+               placeholder="{% translate 'Rechercher un mot-clé (prix, livraison, توصيل…)' %}"
+               class="field h-10 text-sm">
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="comment-sort" class="text-xs font-bold text-muted">{% translate "Trier par" %}</label>
+        <select id="comment-sort"
+                name="tri"
+                hx-get="{{ base_url }}"
+                hx-target="#comments-list"
+                hx-swap="innerHTML"
+                hx-push-url="true"
+                hx-include="closest form"
+                class="field h-10 w-auto text-sm">
+          {% for code, label in sort_choices %}
+            <option value="{{ code }}" {% if sort == code %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button type="submit" class="btn-dark min-h-10 px-4 text-sm">{% translate "Filtrer" %}</button>
+      {% if query or intent %}
+        <a href="{{ base_url }}?periode={{ period }}{% if platform %}&plateforme={{ platform }}{% endif %}"
+           hx-get="{{ base_url }}?periode={{ period }}{% if platform %}&plateforme={{ platform }}{% endif %}"
+           hx-target="#comments-list"
+           hx-swap="innerHTML"
+           hx-push-url="true"
+           class="text-xs font-semibold text-muted hover:text-ink">
+          {% translate "Réinitialiser" %}
+        </a>
+      {% endif %}
+    </form>
+  </div>
+</section>
+
+<section class="card p-5">
+  <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-placeholder pb-3">
+    <h2 class="text-base font-bold">{% translate "Fil des commentaires nettoyés" %}</h2>
+    <span class="text-xs font-semibold text-muted tabular-nums">
+      {% blocktranslate count n=filtered_count %}{{ n }} commentaire affiché{% plural %}{{ n }} commentaires affichés{% endblocktranslate %}
+    </span>
+  </div>
+
+  {% if entries %}
+    <ul class="flex flex-col gap-3">
+      {% for entry in entries %}
+        {% with c=entry.comment %}
+        <li data-comment-item="{{ c.pk }}" class="rounded-xl border border-line bg-canvas/40 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span dir="ltr" class="font-mono text-sm font-bold text-ink">{{ c.author_handle }}</span>
+              <span class="badge {{ entry.intent_meta.badge_class }}">{{ entry.intent_meta.label }}</span>
+              {% if scope == "product" %}
+                <span class="badge {{ entry.platform_meta.badge_class }}">
+                  {{ entry.platform_meta.label }} · {{ c.post.page_name }}
+                </span>
+              {% endif %}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs text-muted">
+              <span>{{ c.posted_at|date:"j M Y, H:i" }}</span>
+              <span>· {% blocktranslate with age=c.posted_at|timesince %}Il y a {{ age }}{% endblocktranslate %}</span>
+            </div>
+          </div>
+
+          <p dir="auto" class="mt-2.5 text-sm leading-relaxed text-ink">{{ c.body }}</p>
+
+          <div class="mt-2.5 flex items-center justify-between gap-2 text-xs text-muted tabular-nums">
+            <span class="inline-flex items-center gap-1 font-semibold">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+              {% blocktranslate count n=c.likes_count %}{{ n }} j'aime{% plural %}{{ n }} j'aime{% endblocktranslate %}
+            </span>
+            {% if scope == "product" %}
+              <a href="{% url 'dashboard:trend_post_comments' product.slug c.post_id %}?periode={{ period }}{% if platform %}&plateforme={{ platform }}{% endif %}" class="font-semibold text-brand no-underline hover:underline">
+                {% translate "Voir cette publication" %}
+              </a>
+            {% endif %}
+          </div>
+        </li>
+        {% endwith %}
+      {% endfor %}
+    </ul>
+
+    {% include "dashboard/_pagination.html" %}
+  {% else %}
+    <p class="py-8 text-center text-sm text-muted">
+      {% translate "Aucun commentaire nettoyé ne correspond à votre recherche." %}
+    </p>
+  {% endif %}
+</section>

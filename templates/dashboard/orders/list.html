@@ -40,7 +40,7 @@
     <thead><tr><th class="cell-head">{% translate "Réf." %}</th><th class="cell-head">{% translate "Reçue" %}</th><th class="cell-head">{% translate "Client" %}</th><th class="cell-head">{% translate "Téléphone" %}</th><th class="cell-head">{% translate "Wilaya" %}</th><th class="cell-head text-end">{% translate "Total" %}</th><th class="cell-head">{% translate "Statut" %}</th><th class="cell-head">{% translate "Appels" %}</th></tr></thead>
     <tbody>
       {% for o in page_obj.object_list %}
-        <tr class="hover:bg-[#f1f6f3]">
+        <tr class="row-hover">
           <td class="cell font-bold"><a href="{% url 'dashboard:order_detail' o.public_ref %}" dir="ltr">{{ o.public_ref }}</a>{% if o.is_flagged %} <span class="badge bg-warn-soft text-warn" title="{{ o.flag_reason|role_label }}">{% translate "à vérifier" %}</span>{% endif %}</td>
           <td class="cell text-muted">{{ o.created_at|date:"d/m H:i" }}</td>
           <td class="cell">{{ o.customer_name|role_label }}</td>

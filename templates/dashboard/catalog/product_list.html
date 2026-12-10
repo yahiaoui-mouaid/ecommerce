@@ -24,7 +24,7 @@
     <thead><tr><th class="cell-head"><span class="sr-only">{% translate "Photo" %}</span></th><th class="cell-head">{% translate "Produit" %}</th><th class="cell-head">{% translate "Catégorie" %}</th><th class="cell-head">{% translate "Statut" %}</th><th class="cell-head text-end">{% translate "Prix" %}</th><th class="cell-head text-end">{% translate "Disponible" %}</th><th class="cell-head">{% translate "Modifié" %}</th></tr></thead>
     <tbody>
       {% for p in page_obj.object_list %}
-        <tr class="hover:bg-[#f1f6f3]">
+        <tr class="row-hover">
           <td class="cell w-14">{% with img=p.main_image %}{% if img %}<img src="{{ img.url }}" alt="" width="40" height="40" class="size-10 rounded object-contain">{% else %}<span class="block size-10 rounded bg-placeholder"></span>{% endif %}{% endwith %}</td>
           <td class="cell font-semibold"><a href="{{ p.get_dashboard_url }}">{{ p.name }}</a>{% if p.is_featured %} <span class="badge bg-info-soft text-info">{% translate "À la une" %}</span>{% endif %}{% if p.brand %}<span class="block text-xs font-normal text-muted">{{ p.brand }}</span>{% endif %}</td>
           <td class="cell">{{ p.category }}</td>

@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% load i18n money %}
+
+{% block title %}{% translate "Évaluer le vendeur" %} — {{ shop.name }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<div class="container-page flex max-w-[640px] flex-col gap-5 pt-8 pb-12">
+  <section class="rounded-[2px] border border-line bg-white p-6 sm:p-7">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+      <div>
+        <span class="text-xs font-semibold tracking-wide text-muted uppercase">{% translate "Commande" %}</span>
+        <p class="text-lg font-extrabold tracking-wider" dir="ltr">{{ order_ref }}</p>
+      </div>
+      <div class="flex flex-col items-end gap-0.5 rounded-xl bg-panel px-3.5 py-2">
+        <span class="text-[11px] font-semibold tracking-wide text-muted uppercase">{% translate "Vendeur" %}</span>
+        <span class="font-mono text-base font-extrabold tracking-wider text-brand" dir="ltr">ID: {{ seller.code }}</span>
+      </div>
+    </div>
+
+    {% if rating_state == "rated" %}
+      <div class="flex flex-col items-center gap-3 py-4 text-center">
+        <div aria-hidden="true" class="flex size-14 items-center justify-center rounded-[2px] bg-brand-soft text-brand">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        {% if just_rated %}
+          <h1 class="text-2xl font-extrabold">{% translate "Merci pour votre évaluation !" %}</h1>
+          <p class="text-sm text-muted">{% translate "Votre avis aide les autres acheteurs à choisir les meilleurs vendeurs." %}</p>
+        {% else %}
+          <h1 class="text-2xl font-extrabold">{% translate "Évaluation déjà enregistrée" %}</h1>
+          <p class="text-sm text-muted">{% translate "Vous avez déjà évalué cette commande." %}</p>
+        {% endif %}
+        <div class="mt-2 flex items-center gap-1 text-2xl text-warn" aria-label="{% blocktranslate with score=existing_rating.score %}Note : {{ score }} sur 5{% endblocktranslate %}">
+          {% for n in stars %}
+            <span aria-hidden="true">{% if n <= existing_rating.score %}★{% else %}☆{% endif %}</span>
+          {% endfor %}
+          <span class="ms-2 text-base font-extrabold text-ink" dir="ltr">{{ existing_rating.score }}/5</span>
+        </div>
+        {% if existing_rating.comment %}
+          <blockquote class="mt-2 w-full rounded-xl bg-panel p-4 text-start text-sm text-ink-soft">{{ existing_rating.comment }}</blockquote>
+        {% endif %}
+        <div class="mt-4 flex flex-wrap justify-center gap-3">
+          <a href="{% url 'ratings:leaderboard' %}" class="btn-primary">{% translate "Voir le classement des vendeurs" %}</a>
+          <a href="{% url 'catalog:list' %}?vendeur={{ seller.code }}" class="btn-outline">{% translate "Produits de ce vendeur" %}</a>
+        </div>
+      </div>
+    {% elif rating_state == "awaiting_buyer_confirm" %}
+      <div class="py-2">
+        <h1 class="text-2xl font-extrabold">{% translate "Confirmez d'abord votre réception" %}</h1>
+        <p class="mt-1 text-sm text-muted">
+          {% blocktranslate with code=seller.code %}Votre paiement est protégé en séquestre. Confirmez que l'opération est terminée pour libérer le paiement au vendeur ID: {{ code }} et débloquer l'évaluation.{% endblocktranslate %}
+        </p>
+        {% include "escrow/_buyer_confirm_card.html" %}
+      </div>
+    {% elif rating_state == "disputed" %}
+      <div class="flex flex-col items-center gap-3 py-4 text-center">
+        <h1 class="text-2xl font-extrabold">{% translate "Litige en cours" %}</h1>
+        <p class="max-w-md text-sm leading-relaxed text-muted">
+          {% translate "Vos fonds sont gelés en séquestre pendant la vérification. L'évaluation reste suspendue tant que le litige est ouvert." %}
+        </p>
+        <a href="{{ confirmation_url }}" class="btn-outline mt-2">{% translate "Suivre ma commande" %}</a>
+      </div>
+    {% elif rating_state == "pending_delivery" %}
+      <div class="flex flex-col items-center gap-3 py-4 text-center">
+        <div aria-hidden="true" class="flex size-14 items-center justify-center rounded-full bg-info-soft text-info">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h1 class="text-2xl font-extrabold">{% translate "Évaluation bientôt disponible" %}</h1>
+        <p class="text-sm text-muted">
+          {% translate "Statut actuel" %} : <strong class="text-ink">{{ order_status_display }}</strong>
+        </p>
+        <p class="max-w-md text-sm leading-relaxed text-ink-soft">
+          {% blocktranslate with code=seller.code %}Vous pourrez évaluer le vendeur ID: {{ code }} dès que votre commande sera livrée.{% endblocktranslate %}
+        </p>
+        <div class="mt-3 flex flex-wrap justify-center gap-3">
+          <a href="{{ confirmation_url }}" class="btn-primary">{% translate "Suivre ma commande" %}</a>
+          <a href="{% url 'catalog:list' %}" class="btn-outline">{% translate "Continuer mes achats" %}</a>
+        </div>
+      </div>
+    {% elif rating_state == "closed" %}
+      <div class="flex flex-col items-center gap-3 py-4 text-center">
+        <h1 class="text-2xl font-extrabold">{% translate "Évaluation impossible" %}</h1>
+        <p class="text-sm text-muted">
+          {% translate "Statut" %} : <strong class="text-ink">{{ order_status_display }}</strong>
+        </p>
+        <p class="text-sm text-muted">{% translate "Une commande annulée ou retournée ne peut pas être évaluée." %}</p>
+        <a href="{% url 'catalog:list' %}" class="btn-dark mt-2">{% translate "Continuer mes achats" %}</a>
+      </div>
+    {% else %}
+      {% if escrow and escrow.buyer_confirmed_at %}
+        <div class="mb-4 rounded-xl bg-brand-soft/60 px-4 py-3 text-xs font-semibold text-brand">
+          {% blocktranslate with dt=escrow.buyer_confirmed_at|date:"d/m/Y H:i" code=seller.code %}Opération confirmée le {{ dt }} — Paiement libéré au vendeur ID: {{ code }}{% endblocktranslate %}
+        </div>
+      {% endif %}
+      <h1 class="text-2xl font-extrabold tracking-tight">{% translate "Évaluer votre vendeur" %}</h1>
+      <p class="mt-1 text-sm text-muted">
+        {% blocktranslate with code=seller.code %}Partagez votre expérience avec le vendeur ID: {{ code }}. Aucune donnée personnelle n'est publiée.{% endblocktranslate %}
+      </p>
+
+      <form method="post" class="mt-5 flex flex-col gap-5" novalidate>
+        {% csrf_token %}
+        {% if commande_ref %}<input type="hidden" name="commande" value="{{ commande_ref }}">{% endif %}
+        {% if form.non_field_errors %}
+          <div role="alert" class="rounded-lg bg-sale-soft p-3 text-sm font-semibold text-sale">
+            {% for err in form.non_field_errors %}<p>{{ err }}</p>{% endfor %}
+          </div>
+        {% endif %}
+
+        <fieldset x-data="starPicker" class="flex flex-col gap-2">
+          <legend class="text-sm font-bold">{{ form.score.label }}</legend>
+          <div class="flex items-center gap-2" dir="ltr">
+            {% for n in stars %}
+              <label data-star="{{ n }}" x-on:mouseenter="enter" x-on:mouseleave="leave"
+                     class="flex size-12 cursor-pointer items-center justify-center rounded-xl border border-line bg-panel text-2xl text-line-strong transition-colors hover:border-warn data-[filled]:border-warn data-[filled]:bg-warn-soft data-[filled]:text-warn has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">
+                <input type="radio" name="score" value="{{ n }}" x-on:change="choose" class="sr-only"
+                       aria-label="{% blocktranslate count count=n %}{{ count }} étoile{% plural %}{{ count }} étoiles{% endblocktranslate %}"
+                       {% if form.score.value|stringformat:"s" == n|stringformat:"s" %}checked{% endif %}>
+                <span aria-hidden="true">★</span>
+              </label>
+            {% endfor %}
+          </div>
+          {% if form.score.errors %}
+            <p class="text-sm font-semibold text-sale">{{ form.score.errors.0 }}</p>
+          {% endif %}
+        </fieldset>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="id_comment" class="text-sm font-bold">{{ form.comment.label }} <span class="font-normal text-muted">({% translate "facultatif" %})</span></label>
+          <textarea id="id_comment" name="comment" rows="3" maxlength="400" placeholder="{% translate 'Qualité du produit, rapidité d’expédition, emballage…' %}" class="field h-auto py-3">{{ form.comment.value|default:'' }}</textarea>
+          {% if form.comment.errors %}
+            <p class="text-sm font-semibold text-sale">{{ form.comment.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div x-data="ratingPhoto"
+             data-err-type="{% translate 'Format non pris en charge. Choisissez une image JPEG, PNG ou WebP.' %}"
+             data-err-size="{% translate 'Fichier trop volumineux. La taille maximale est de 8 Mo.' %}"
+             data-unit-kb="{% translate 'Ko' %}"
+             data-unit-mb="{% translate 'Mo' %}"
+             class="flex flex-col gap-2">
+          <span class="text-sm font-bold">
+            {% translate "Photo du produit reçu" %}
+            <span class="font-normal text-muted">({% translate "optionnel" %})</span>
+          </span>
+
+          <label for="id_photo_preview"
+                 x-on:dragenter.prevent="dragEnter"
+                 x-on:dragover.prevent="dragOver"
+                 x-on:dragleave="dragLeave"
+                 x-on:drop.prevent="drop"
+                 :class="dropzoneClass"
+                 class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-6 text-center transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand">
+            <input id="id_photo_preview"
+                   x-ref="input"
+                   type="file"
+                   name="photo_preview"
+                   accept="image/jpeg,image/png,image/webp"
+                   x-on:change="pick"
+                   class="sr-only">
+            <span aria-hidden="true" class="flex size-11 items-center justify-center rounded-full bg-white text-brand shadow-xs">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+            </span>
+            <span class="text-sm font-bold text-ink">{% translate "Cliquez pour choisir une photo" %}</span>
+            <span class="text-xs text-muted">{% translate "JPEG, PNG ou WebP · 8 Mo max · Optionnel" %}</span>
+          </label>
+
+          <div x-show="hasFile" x-cloak class="flex items-center justify-between gap-3 rounded-xl border border-brand/30 bg-brand-soft/40 px-3.5 py-2.5 text-sm">
+            <div class="flex min-w-0 items-center gap-2.5">
+              <svg aria-hidden="true" class="shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              <div class="min-w-0">
+                <p class="truncate font-semibold text-ink" x-text="fileName"></p>
+                <p class="text-xs text-muted tabular-nums" dir="ltr" x-text="fileSize"></p>
+              </div>
+            </div>
+            <button type="button" x-on:click="clear" class="shrink-0 cursor-pointer rounded-lg border border-line-strong bg-white px-3 py-1.5 text-xs font-bold text-ink hover:border-sale hover:text-sale">
+              {% translate "Retirer" %}
+            </button>
+          </div>
+
+          <p x-show="hasError" x-cloak role="alert" x-text="errorMessage" class="rounded-lg bg-sale-soft px-3 py-2 text-xs font-semibold text-sale"></p>
+        </div>
+
+        <button type="submit" class="btn-buy w-full">{% translate "Envoyer mon évaluation" %}</button>
+      </form>
+    {% endif %}
+  </section>
+
+  <section class="rounded-xl border border-line bg-white p-5">
+    <h2 class="mb-3 text-base font-bold">{% translate "Articles de la commande" %}</h2>
+    <ul class="flex flex-col gap-2 text-sm">
+      {% for item in order_items %}
+        <li class="flex justify-between gap-3">
+          <span>{{ item.quantity }} × {{ item.product_name }}{% if item.variant_label %} · {{ item.variant_label }}{% endif %}</span>
+          <span class="font-semibold tabular-nums">{{ item.line_total|dzd }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

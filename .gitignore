@@ -16,3 +16,4 @@ static/dist/
 static/vendor/
 locale/**/*.mo
 media/
+demo_photos/

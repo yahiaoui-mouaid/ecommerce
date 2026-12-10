@@ -5,7 +5,20 @@ from apps.core.request_info import client_ip
 from .models import AuditLog
 
 # Never written to the audit log, whatever the caller passes.
-SECRET_FIELDS = {"password", "password1", "password2", "token", "otp_token", "secret", "key"}
+SECRET_FIELDS = {
+    "password",
+    "password1",
+    "password2",
+    "token",
+    "otp",
+    "otp_code",
+    "otp_token",
+    "code",
+    "code_hash",
+    "whatsapp_token",
+    "secret",
+    "key",
+}
 
 
 def _clean(value):

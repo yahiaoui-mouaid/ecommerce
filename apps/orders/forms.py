@@ -5,6 +5,7 @@ from django import forms
 from django.conf import settings
 from django.core import signing
 from django.db.models import Q
+from django.utils import timezone
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 
@@ -43,13 +44,19 @@ class CheckoutForm(forms.Form):
     delivery_type = forms.ChoiceField(
         label=_("Mode de livraison"), choices=Order.DeliveryType.choices
     )
+    payment_method = forms.ChoiceField(
+        label=_("Mode de paiement"),
+        choices=Order.PaymentMethod.choices,
+        required=False,
+    )
     address = forms.CharField(label=_("Adresse de livraison"), min_length=5, max_length=300)
     customer_note = forms.CharField(label=_("Remarque"), max_length=300, required=False)
     # Anti-spam: a field humans never see, and the signed time the form was displayed.
     website = forms.CharField(required=False)
     started = forms.CharField()
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, verified_phone: str | None = None, **kwargs):
+        self.verified_phone = verified_phone
         super().__init__(*args, **kwargs)
         self.selected_wilaya = None
         try:
@@ -117,4 +124,21 @@ class CheckoutForm(forms.Form):
             self.add_error(
                 "delivery_type", _("Ce mode de livraison n'est pas disponible pour votre wilaya.")
             )
+
+        payment_method = cleaned.get("payment_method") or Order.PaymentMethod.ESCROW
+        cleaned["payment_method"] = payment_method
+        phone = cleaned.get("phone")
+        if payment_method == Order.PaymentMethod.ESCROW and phone:
+            if self.verified_phone != phone:
+                self.add_error(
+                    "phone",
+                    _(
+                        "Veuillez vérifier votre numéro sur WhatsApp avec le code à 6 chiffres "
+                        "avant de confirmer la commande."
+                    ),
+                )
+            else:
+                cleaned["phone_verified_at"] = timezone.now()
+        else:
+            cleaned["phone_verified_at"] = None
         return cleaned

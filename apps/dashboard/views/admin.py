@@ -15,13 +15,14 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from django_otp.plugins.otp_static.models import StaticDevice
 from django_otp.plugins.otp_totp.models import TOTPDevice
 
-from apps.accounts.roles import ROLE_DESCRIPTIONS, ROLES
+from apps.accounts.roles import MANAGER, ORDER_AGENT, ROLE_DESCRIPTIONS, ROLES
 from apps.audit.models import AuditLog
 from apps.audit.services import record
 from apps.locations.models import Wilaya
 
 from ..access import dashboard_view
 from ..forms import StyledMixin
+from ..scoping import scope_audit, scope_team
 from .auth import BACKUP_CODES_SESSION, new_backup_codes
 
 User = get_user_model()
@@ -98,6 +99,8 @@ class ManagerForm(StyledMixin, forms.ModelForm):
     def __init__(self, *args, acting_user, **kwargs):
         super().__init__(*args, **kwargs)
         self.acting_user = acting_user
+        if not acting_user.is_superuser and self.instance.pk != acting_user.pk:
+            self.fields["role"].choices = [(r, _l(r)) for r in (MANAGER, ORDER_AGENT)]
         if self.instance.pk:
             self.initial["role"] = self.instance.role
             self.fields["password1"].help_text = _("Laisser vide pour ne pas changer.")
@@ -125,6 +128,8 @@ class ManagerForm(StyledMixin, forms.ModelForm):
 
     def save(self, commit=True):
         user = super().save(commit=False)
+        if not self.acting_user.is_superuser and not user.pk:
+            user.parent_owner = self.acting_user.tenant_owner
         if self.cleaned_data.get("password1"):
             user.set_password(self.cleaned_data["password1"])
         user.save()
@@ -141,8 +146,12 @@ def has_2fa(user):
 @dashboard_view("accounts.manage_team")
 @require_GET
 def team(request):
-    users = User.objects.prefetch_related("groups").order_by("-is_active", "username")
-    with_2fa = set(TOTPDevice.objects.filter(confirmed=True).values_list("user_id", flat=True))
+    users = scope_team(User.objects.prefetch_related("groups"), request.user).order_by(
+        "-is_active", "username"
+    )
+    with_2fa = set(
+        TOTPDevice.objects.filter(confirmed=True, user__in=users).values_list("user_id", flat=True)
+    )
     return render(
         request,
         "dashboard/settings/team.html",
@@ -153,7 +162,10 @@ def team(request):
 @dashboard_view("accounts.manage_team")
 @require_http_methods(["GET", "POST"])
 def team_edit(request, pk=None):
-    member = get_object_or_404(User, pk=pk) if pk else User()
+    if pk:
+        member = get_object_or_404(scope_team(User.objects.all(), request.user), pk=pk)
+    else:
+        member = User(parent_owner=None if request.user.is_superuser else request.user.tenant_owner)
     if member.is_superuser and not request.user.is_superuser:
         messages.error(
             request, _("Ce compte ne peut être modifié que par un super-administrateur.")
@@ -187,7 +199,7 @@ def team_edit(request, pk=None):
 @dashboard_view("accounts.manage_team")
 @require_POST
 def team_reset_2fa(request, pk):
-    member = get_object_or_404(User, pk=pk)
+    member = get_object_or_404(scope_team(User.objects.all(), request.user), pk=pk)
     if member.is_superuser and not request.user.is_superuser:
         messages.error(request, _("Non autorisé."))
         return redirect("dashboard:team")
@@ -241,7 +253,7 @@ def account_backup_codes(request):
 @dashboard_view("audit.view_auditlog")
 @require_GET
 def audit_log(request):
-    qs = AuditLog.objects.all()
+    qs = scope_audit(AuditLog.objects.all(), request.user)
     q = request.GET.get("q", "").strip()[:100]
     if q:
         qs = qs.filter(

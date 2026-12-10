@@ -1,3 +1,5 @@
+import re
+
 from django import forms
 from django.contrib.postgres.search import TrigramWordSimilarity
 from django.db.models import Exists, OuterRef, Q
@@ -7,6 +9,7 @@ from .models import Brand, Category, ProductVariant
 
 MAX_QUERY_LENGTH = 100
 MAX_PRICE = 100_000_000
+SELLER_CODE_RE = re.compile(r"^[a-z0-9]{3,12}$")
 
 
 class ProductFilterForm(forms.Form):
@@ -37,7 +40,14 @@ class ProductFilterForm(forms.Form):
     prix_max = forms.IntegerField(label=_("Max"), min_value=0, max_value=MAX_PRICE, required=False)
     en_stock = forms.BooleanField(label=_("En stock uniquement"), required=False)
     promo = forms.BooleanField(label=_("En promotion"), required=False)
+    vendeur = forms.CharField(label=_("Vendeur"), max_length=12, required=False)
     tri = forms.ChoiceField(label=_("Trier par"), choices=SORT_CHOICES, required=False)
+
+    def clean_vendeur(self):
+        code = self.cleaned_data.get("vendeur", "").strip().lower()
+        if code and not SELLER_CODE_RE.match(code):
+            return ""
+        return code
 
     def values(self):
         """Cleaned values of the fields that validated; the others are dropped."""
@@ -77,6 +87,8 @@ def apply_filters(qs, values: dict):
         qs = qs.filter(max_available__gt=0)
     if values.get("promo"):
         qs = qs.filter(sale_count__gt=0)
+    if seller_code := values.get("vendeur"):
+        qs = qs.filter(owner__seller_code__iexact=seller_code)
 
     sort = values.get("tri", "")
     if sort == "prix_asc":

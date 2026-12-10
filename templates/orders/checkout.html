@@ -11,14 +11,26 @@
     <span aria-hidden="true">/</span>
     <span class="font-semibold text-ink" aria-current="step">{% translate "Livraison et confirmation" %}</span>
   </nav>
-  <h1 class="mb-6 text-2xl font-bold tracking-tight sm:text-[30px]">{% translate "Finaliser la commande" %}</h1>
+  <h1 class="mb-5 font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{% translate "Finaliser la commande" %}</h1>
 
-  <form method="post" action="{% url 'orders:checkout' %}" novalidate class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10">
+  <section class="mb-6 flex items-start gap-3 rounded-[2px] border border-brand/35 bg-brand-soft/60 p-4 sm:p-5">
+    <svg aria-hidden="true" class="mt-0.5 shrink-0 text-brand" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+    <div class="text-sm leading-relaxed">
+      <p class="font-extrabold text-ink">{% translate "Protection acheteur par séquestre (intermédiaire sécurisé)" %}</p>
+      <p class="mt-0.5 text-ink-soft">
+        {% translate "Votre paiement est sécurisé par la plateforme et n'est transféré au vendeur qu'après votre confirmation de réception et de satisfaction." %}
+      </p>
+    </div>
+  </section>
+
+  <form method="post" action="{% url 'orders:checkout' %}" novalidate
+        x-data="checkoutPayment" data-initial="{{ payment_method_chosen }}"
+        class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10">
     {% csrf_token %}
     <input type="hidden" name="started" value="{{ started }}">
 
     {# Order summary: first on phones, beside the form on large screens. #}
-    <aside class="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 lg:sticky lg:top-6 lg:order-last">
+    <aside class="flex flex-col gap-4 rounded-[2px] border border-line bg-white p-5 lg:sticky lg:top-6 lg:order-last">
       <div class="flex items-baseline justify-between gap-3">
         <h2 class="text-base font-bold">{% translate "Votre panier" %}</h2>
         <a href="{% url 'cart:detail' %}" class="text-sm font-semibold">{% translate "Modifier le panier" %}</a>
@@ -33,12 +45,22 @@
             <span class="min-w-0 flex-1">
               <span class="line-clamp-2 font-semibold">{{ line.product.name }}</span>
               <span class="block text-muted">{% if line.variant.label %}{{ line.variant.label }} · {% endif %}× {{ line.quantity }}</span>
+              <span class="block text-xs text-muted">{% translate "Vendeur" %} <span class="font-mono font-semibold text-ink" dir="ltr">ID: {{ line.product.owner.seller_code }}</span></span>
             </span>
             <span class="shrink-0 font-semibold tabular-nums">{{ line.line_total|dzd }}</span>
           </li>
         {% endfor %}
       </ul>
-      <p class="flex items-center gap-2 border-t border-line pt-4 text-sm text-muted">
+      {% if seller_count > 1 %}
+        <p class="rounded-lg bg-info-soft p-3 text-xs leading-relaxed font-medium text-info">
+          {% blocktranslate with n=seller_count %}Ce panier regroupe {{ n }} vendeurs distincts : vous recevrez {{ n }} colis séparés avec des frais de livraison par vendeur.{% endblocktranslate %}
+        </p>
+      {% endif %}
+      <p x-show="isEscrow" class="flex items-start gap-2 border-t border-line pt-4 text-sm text-muted">
+        <svg aria-hidden="true" class="mt-0.5 shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>{% translate "Paiement sécurisé (séquestre)" %} — {% translate "fonds bloqués jusqu'à votre confirmation." %}</span>
+      </p>
+      <p x-show="isCod" x-cloak class="flex items-center gap-2 border-t border-line pt-4 text-sm text-muted">
         <svg aria-hidden="true" class="shrink-0 text-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
         <span>{% translate "Paiement à la livraison" %} — {% translate "vous payez en espèces au livreur." %}</span>
       </p>
@@ -51,15 +73,43 @@
         </div>
       {% endif %}
 
-      <section class="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
-        <h2 class="flex items-center gap-3 text-base font-bold"><span class="flex size-7 items-center justify-center rounded-full bg-ink text-sm text-white" aria-hidden="true">1</span>{% translate "Vos coordonnées" %}</h2>
-        {% include "orders/_field.html" with field=form.customer_name type="text" autocomplete="name" placeholder=_("Ex. Amina Benali") %}
-        {% translate "Nous vous appelons sur ce numéro pour confirmer la commande." as phone_help %}
-        {% include "orders/_field.html" with field=form.phone type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" help=phone_help %}
+      <section class="flex flex-col gap-4 rounded-[2px] border border-line bg-white p-5 sm:p-6">
+        <h2 class="flex items-center gap-3 font-display text-xl font-bold"><span class="flex size-7 items-center justify-center rounded-[2px] bg-ink font-sans text-xs font-bold text-white" aria-hidden="true">1</span>{% translate "Mode de paiement" %}</h2>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label class="flex cursor-pointer items-start gap-3 rounded-[2px] border border-line p-3.5 transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand-soft/45">
+            <input type="radio" name="payment_method" value="escrow" x-model="method"
+                   {% if payment_method_chosen == "escrow" %}checked{% endif %}
+                   class="mt-1 accent-brand">
+            <span class="flex flex-col gap-0.5 text-sm">
+              <span class="font-extrabold text-ink">{% translate "Paiement sécurisé (séquestre)" %}</span>
+              <span class="text-xs text-muted">{% translate "Recommandé · Vérification WhatsApp + protection complète" %}</span>
+            </span>
+          </label>
+          <label class="flex cursor-pointer items-start gap-3 rounded-[2px] border border-line p-3.5 transition-colors has-[:checked]:border-ink has-[:checked]:bg-panel">
+            <input type="radio" name="payment_method" value="cod" x-model="method"
+                   {% if payment_method_chosen == "cod" %}checked{% endif %}
+                   class="mt-1 accent-ink">
+            <span class="flex flex-col gap-0.5 text-sm">
+              <span class="font-extrabold text-ink">{% translate "Paiement à la livraison" %}</span>
+              <span class="text-xs text-muted">{% translate "Espèces au livreur à la réception" %}</span>
+            </span>
+          </label>
+        </div>
       </section>
 
-      <section class="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
-        <h2 class="flex items-center gap-3 text-base font-bold"><span class="flex size-7 items-center justify-center rounded-full bg-ink text-sm text-white" aria-hidden="true">2</span>{% translate "Livraison" %}</h2>
+      <section class="flex flex-col gap-4 rounded-[2px] border border-line bg-white p-5 sm:p-6">
+        <h2 class="flex items-center gap-3 font-display text-xl font-bold"><span class="flex size-7 items-center justify-center rounded-[2px] bg-ink font-sans text-xs font-bold text-white" aria-hidden="true">2</span>{% translate "Vos coordonnées" %}</h2>
+        {% include "orders/_field.html" with field=form.customer_name type="text" autocomplete="name" placeholder=_("Ex. Amina Benali") %}
+        {% translate "Ce numéro reçoit le code de vérification WhatsApp et les confirmations de paiement." as phone_help %}
+        {% include "orders/_field.html" with field=form.phone type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" help=phone_help %}
+
+        <div id="otp-box" x-show="isEscrow" aria-live="polite">
+          {% include "escrow/_otp_box.html" %}
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-4 rounded-[2px] border border-line bg-white p-5 sm:p-6">
+        <h2 class="flex items-center gap-3 font-display text-xl font-bold"><span class="flex size-7 items-center justify-center rounded-[2px] bg-ink font-sans text-xs font-bold text-white" aria-hidden="true">3</span>{% translate "Livraison" %}</h2>
         <div class="flex flex-col gap-1.5">
           <label for="id_wilaya" class="text-sm font-semibold">{{ form.wilaya.label }}</label>
           <select id="id_wilaya" name="wilaya" required class="field h-12"
@@ -80,8 +130,8 @@
         </div>
       </section>
 
-      <section class="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
-        <h2 class="flex items-center gap-3 text-base font-bold"><span class="flex size-7 items-center justify-center rounded-full bg-ink text-sm text-white" aria-hidden="true">3</span>{% translate "Adresse" %}</h2>
+      <section class="flex flex-col gap-4 rounded-[2px] border border-line bg-white p-5 sm:p-6">
+        <h2 class="flex items-center gap-3 font-display text-xl font-bold"><span class="flex size-7 items-center justify-center rounded-[2px] bg-ink font-sans text-xs font-bold text-white" aria-hidden="true">4</span>{% translate "Adresse" %}</h2>
         <div class="flex flex-col gap-1.5">
           <label for="id_address" class="text-sm font-semibold">{{ form.address.label }}</label>
           <textarea id="id_address" name="address" rows="3" maxlength="300" required autocomplete="street-address" placeholder="{% translate 'Rue, cité, bâtiment, repère…' %}" class="field h-auto py-3" {% if form.address.errors %}aria-invalid="true" aria-describedby="err-address"{% endif %}>{{ form.data.address|default:'' }}</textarea>
@@ -97,7 +147,7 @@
         </div>
       </section>
 
-      <button type="submit" class="btn-buy min-h-14 w-full text-[17px]">{% translate "Confirmer la commande" %}</button>
+      <button type="submit" class="btn-buy min-h-14 w-full bg-brand text-base hover:bg-brand-dark">{% translate "Confirmer la commande" %}</button>
       <p class="text-center text-xs leading-relaxed text-muted">{% translate "Vos coordonnées servent uniquement à traiter et livrer votre commande." %} <a href="{% url 'page' 'confidentialite' %}">{% translate "Politique de confidentialité" %}</a> · <a href="{% url 'page' 'conditions-de-vente' %}">{% translate "Conditions de vente" %}</a></p>
     </div>
   </form>

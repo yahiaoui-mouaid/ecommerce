@@ -1,9 +1,20 @@
 {% load i18n %}
-<div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
   <div>
-    <h1 class="text-[28px] font-extrabold tracking-tight">
-      {% if category %}{{ category.name }}{% elif brand %}{{ brand.name }}{% elif query %}{% blocktranslate %}Résultats pour « {{ query }} »{% endblocktranslate %}{% else %}{% translate "Tous les produits" %}{% endif %}
+    <h1 class="font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
+      {% if category %}{{ category.name }}{% elif brand %}{{ brand.name }}{% elif seller_code %}{% blocktranslate with code=seller_code %}Vendeur ID: {{ code }}{% endblocktranslate %}{% elif query %}{% blocktranslate %}Résultats pour « {{ query }} »{% endblocktranslate %}{% else %}{% translate "Tous les produits" %}{% endif %}
     </h1>
+    {% if seller %}
+      <p class="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted">
+        {% if seller.rating_count %}
+          <span class="font-bold text-warn" dir="ltr">★ {{ seller.rating_avg|floatformat:1 }}/5</span>
+          <span>({% blocktranslate count n=seller.rating_count %}{{ n }} avis{% plural %}{{ n }} avis{% endblocktranslate %})</span>
+        {% else %}
+          <span>{% translate "Nouveau vendeur" %}</span>
+        {% endif %}
+        · <a href="{% url 'ratings:leaderboard' %}" class="font-semibold text-brand">{% translate "Top vendeurs" %}</a>
+      </p>
+    {% endif %}
     <p class="mt-1 text-sm text-muted">{% blocktranslate count counter=page_obj.paginator.count %}{{ counter }} produit{% plural %}{{ counter }} produits{% endblocktranslate %}</p>
   </div>
   <label class="flex items-center gap-2.5 text-sm text-muted">{{ form.tri.label }}
@@ -32,7 +43,7 @@
   </nav>
   {% endif %}
 {% else %}
-  <div class="rounded-xl border border-line bg-white p-8 text-center">
+  <div class="card p-8 text-center">
     <p class="font-semibold">{% translate "Aucun produit ne correspond à votre recherche." %}</p>
     <p class="mt-1 text-sm text-muted">{% translate "Essayez un autre mot ou retirez des filtres." %}</p>
   </div>

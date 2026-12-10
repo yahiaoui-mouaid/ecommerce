@@ -1,0 +1,49 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Comparateur de prix de gros" %}{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+  <div class="max-w-3xl">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <h1 class="text-[28px] font-extrabold tracking-tight">{% translate "Comparateur de prix de gros" %}</h1>
+      <span class="badge bg-info-soft text-info">{% translate "Données de démonstration · Algérie & Chine" %}</span>
+    </div>
+    <p class="mt-1.5 text-sm leading-relaxed text-muted">
+      {% translate "Sélectionnez un produit gagnant pour comparer les meilleurs tarifs de gros locaux en Algérie (Telegram et Instagram) face aux plateformes chinoises célèbres (1688, Alibaba, DHgate, Made-in-China, Yiwugo)." %}
+    </p>
+  </div>
+</div>
+
+{% if products %}
+<section class="card mb-6 p-4 sm:p-5">
+  <form method="get" action="{% url 'dashboard:wholesale_prices' %}" class="flex flex-wrap items-end gap-3">
+    <div class="min-w-[260px] flex-1">
+      <label for="wholesale-product" class="mb-1.5 block text-xs font-bold tracking-wide text-muted uppercase">
+        {% translate "Produit gagnant à sourcer" %}
+      </label>
+      <select id="wholesale-product"
+              name="produit"
+              hx-get="{% url 'dashboard:wholesale_prices' %}"
+              hx-trigger="change"
+              hx-target="#wholesale-results"
+              hx-swap="innerHTML"
+              hx-push-url="true"
+              class="field font-semibold">
+        {% for p in products %}
+          <option value="{{ p.slug }}" {% if selected_product and selected_product.pk == p.pk %}selected{% endif %}>
+            {{ p.name }} — {{ p.category_name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn-dark min-h-11 px-5 text-sm">{% translate "Comparer" %}</button>
+  </form>
+</section>
+{% endif %}
+
+<div id="wholesale-results">
+  {% include "dashboard/trends/_wholesale_content.html" %}
+</div>
+{% endblock %}

@@ -1,38 +1,134 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n money static %}
 
 {% block content %}
-<section class="container-page mt-6">
-  <div class="flex flex-wrap overflow-hidden rounded-2xl bg-brand text-white">
-    <div class="flex flex-[1_1_420px] flex-col items-start gap-4 p-8 sm:p-11">
-      <h1 class="m-0 max-w-[520px] text-3xl leading-tight font-extrabold tracking-tight sm:text-[40px]">{% translate "Commandez en une minute. Payez à la réception." %}</h1>
-      <p class="m-0 max-w-[480px] text-base leading-relaxed text-[#dceae4]">{% translate "Choisissez vos produits, indiquez votre wilaya et votre adresse. Nous vous appelons pour confirmer, puis le livreur vous apporte la commande." %}</p>
-      <a href="{% url 'catalog:list' %}" class="btn bg-white text-ink hover:bg-[#f1f4f2]">{% translate "Voir les produits" %}</a>
+<section class="border-b border-line bg-canvas py-10 sm:py-14 lg:py-16">
+  <div class="container-page grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    {# Left editorial pitch column — ONESOUK architecture #}
+    <div class="lg:col-span-6">
+      <p class="eyebrow">ONESOUK · {% translate "Paiement sécurisé (séquestre)" %}</p>
+      <h1 class="mt-3 font-display text-4xl leading-[1.04] font-bold tracking-[-0.02em] text-ink sm:text-5xl lg:text-[56px]">
+        {% translate "Commandez en une minute. Payez à la réception." %}
+      </h1>
+      <p class="mt-5 max-w-[48ch] text-[15px] leading-relaxed text-muted sm:text-base">
+        {% translate "Choisissez vos produits, indiquez votre wilaya et votre adresse. Nous vous appelons pour confirmer, puis le livreur vous apporte la commande." %}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="{% url 'catalog:list' %}" class="btn-dark min-h-12 px-7 text-sm">
+          {% translate "Voir les produits" %}
+          <svg aria-hidden="true" class="rtl:-scale-x-100" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="{% url 'ratings:leaderboard' %}" class="btn-outline min-h-12 px-6 text-sm">
+          {% translate "Top vendeurs" %}
+        </a>
+      </div>
+
+      <div class="mt-9 grid grid-cols-3 divide-x divide-line border border-line bg-white rtl:divide-x-reverse">
+        <div class="p-3.5 sm:p-4">
+          <p class="font-display text-2xl font-bold text-brand tabular-nums sm:text-3xl" dir="ltr">58</p>
+          <p class="mt-0.5 text-[11px] font-semibold text-muted">{% translate "Wilayas" %}</p>
+        </div>
+        <div class="p-3.5 sm:p-4">
+          <p class="font-display text-2xl font-bold text-ink tabular-nums sm:text-3xl" dir="ltr">100%</p>
+          <p class="mt-0.5 text-[11px] font-semibold text-muted">{% translate "Séquestre" %}</p>
+        </div>
+        <div class="p-3.5 sm:p-4">
+          <p class="font-display text-2xl font-bold text-ink tabular-nums sm:text-3xl" dir="ltr">★ 5.0</p>
+          <p class="mt-0.5 text-[11px] font-semibold text-muted">{% translate "Top vendeurs" %}</p>
+        </div>
+      </div>
     </div>
-    <div class="flex min-h-[220px] flex-[1_1_360px] items-center justify-center bg-brand-dark text-sm text-[#a9c9bd]">[VISUEL DE LA BANNIÈRE]</div>
+
+    {# Right framed storefront preview stage — crisp white card on warm alabaster #}
+    <div class="lg:col-span-6">
+      <div class="overflow-hidden border border-line-strong bg-white">
+        <div class="flex items-center justify-between border-b border-line bg-panel/70 px-4 py-2.5">
+          <div class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="size-2 rounded-full bg-ink/25"></span>
+            <span class="size-2 rounded-full bg-ink/25"></span>
+            <span class="size-2 rounded-full bg-ink/25"></span>
+          </div>
+          <div class="flex items-center gap-1.5 border border-line bg-white px-3 py-1 text-[11px] font-semibold text-ink-soft">
+            <svg aria-hidden="true" class="text-brand" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span dir="ltr">ONESOUK</span>
+          </div>
+          <span class="text-[11px] font-semibold text-brand">{% translate "À la une" %}</span>
+        </div>
+
+        {% with showcase=featured|default:latest %}
+          {% if showcase %}
+            <div class="p-4 sm:p-5">
+              <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                {% for item in showcase|slice:":2" %}
+                  <a href="{{ item.get_absolute_url }}" class="group flex flex-col justify-between border border-line bg-white p-3.5 text-ink no-underline transition-colors hover:border-brand">
+                    <div class="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border border-line/70 bg-panel/45">
+                      {% with img=item.main_image %}
+                        {% if img %}
+                          <img src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="(min-width: 1024px) 260px, 50vw"
+                               width="{{ img.width }}" height="{{ img.height }}" alt="{{ img.alt_text|default:item.name }}"
+                               loading="eager" decoding="async" class="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]">
+                        {% else %}
+                          <svg aria-hidden="true" class="text-line-strong" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 8"/></svg>
+                        {% endif %}
+                      {% endwith %}
+                      {% if item.discount_percent %}
+                        <span dir="ltr" class="absolute start-2 top-2 bg-brand px-2 py-0.5 text-[11px] font-bold text-white">−{{ item.discount_percent }} %</span>
+                      {% endif %}
+                    </div>
+                    <div class="mt-3 flex flex-1 flex-col gap-1">
+                      {% if item.brand %}<span class="text-[10px] font-semibold tracking-[0.06em] text-muted uppercase">{{ item.brand.name }}</span>{% endif %}
+                      <span class="font-display text-lg leading-snug font-bold text-ink group-hover:text-brand">{{ item.name }}</span>
+                      <div class="mt-auto flex items-baseline justify-between gap-2 border-t border-line/70 pt-2.5">
+                        <span class="text-sm font-extrabold text-ink tabular-nums">{{ item.min_price|dzd }}</span>
+                        <span class="bg-panel px-1.5 py-0.5 font-mono text-[10px] font-bold text-ink" dir="ltr">ID: {{ item.owner.seller_code }}</span>
+                      </div>
+                    </div>
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          {% else %}
+            <div class="flex min-h-[260px] flex-col items-center justify-center gap-4 bg-panel/40 p-8 text-center">
+              <img src="{% static 'img/onesouk-logo-dark.webp' %}" alt="ONESOUK" width="180" height="31" class="h-8 w-auto">
+              <p class="max-w-xs text-sm text-muted">{% translate "Le catalogue arrive bientôt." %}</p>
+            </div>
+          {% endif %}
+        {% endwith %}
+      </div>
+    </div>
   </div>
 </section>
 
 {% if featured %}
-<section class="container-page mt-12" aria-labelledby="a-la-une">
-  <h2 id="a-la-une" class="mb-5 text-2xl font-extrabold tracking-tight">{% translate "À la une" %}</h2>
-  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+<section class="container-page mt-14" aria-labelledby="a-la-une">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
+    <div>
+      <p class="eyebrow">ONESOUK</p>
+      <h2 id="a-la-une" class="mt-1 font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl">{% translate "À la une" %}</h2>
+    </div>
+    <a href="{% url 'catalog:list' %}" class="text-xs font-semibold tracking-[0.04em] text-ink uppercase no-underline transition-colors hover:text-brand">{% translate "Tous les produits" %} →</a>
+  </div>
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
     {% for product in featured %}{% include "catalog/_product_card.html" %}{% endfor %}
   </div>
 </section>
 {% endif %}
 
-<section class="container-page mt-12" aria-labelledby="nouveautes">
-  <div class="mb-5 flex items-baseline justify-between gap-4">
-    <h2 id="nouveautes" class="text-2xl font-extrabold tracking-tight">{% translate "Nouveautés" %}</h2>
-    <a href="{% url 'catalog:list' %}" class="text-sm font-semibold">{% translate "Tous les produits" %}</a>
+<section class="container-page mt-14" aria-labelledby="nouveautes">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
+    <div>
+      <p class="eyebrow">{% translate "Catalogue" %}</p>
+      <h2 id="nouveautes" class="mt-1 font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl">{% translate "Nouveautés" %}</h2>
+    </div>
+    <a href="{% url 'catalog:list' %}" class="text-xs font-semibold tracking-[0.04em] text-ink uppercase no-underline transition-colors hover:text-brand">{% translate "Tous les produits" %} →</a>
   </div>
   {% if latest %}
-    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
       {% for product in latest %}{% include "catalog/_product_card.html" %}{% endfor %}
     </div>
   {% else %}
-    <p class="rounded-xl border border-line bg-white p-6 text-muted">{% translate "Le catalogue arrive bientôt." %}</p>
+    <p class="card p-8 text-center text-sm text-muted">{% translate "Le catalogue arrive bientôt." %}</p>
   {% endif %}
 </section>
 {% endblock %}

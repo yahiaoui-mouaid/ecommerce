@@ -1,5 +1,6 @@
 """Settings shared by every environment. Values that differ come from the environment."""
 
+from decimal import Decimal
 from pathlib import Path
 
 import environ
@@ -13,7 +14,7 @@ env = environ.Env()
 environ.Env.read_env(BASE_DIR / ".env")
 
 SECRET_KEY = env("DJANGO_SECRET_KEY")
-DEBUG = False
+DEBUG = True
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=[])
 CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])
 
@@ -39,6 +40,9 @@ INSTALLED_APPS = [
     "apps.inventory",
     "apps.cart",
     "apps.orders",
+    "apps.escrow",
+    "apps.ratings",
+    "apps.trends",
     "apps.dashboard",
     "apps.audit",
 ]
@@ -89,7 +93,7 @@ DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # --- Authentication --------------------------------------------------------
-# Only managers have accounts; there is no public sign-up anywhere.
+# Business owners and their team have accounts; customers order without an account.
 AUTH_USER_MODEL = "accounts.User"
 
 AUTHENTICATION_BACKENDS = [
@@ -199,10 +203,30 @@ CHECKOUT_MIN_SECONDS = 3
 CHECKOUT_MAX_AGE_SECONDS = 2 * 60 * 60
 # Unconfirmed orders are cancelled (and their stock released) after this delay.
 ORDER_UNCONFIRMED_EXPIRY_HOURS = env.int("ORDER_UNCONFIRMED_EXPIRY_HOURS", default=72)
-ORDER_CONFIRMATION_LINK_DAYS = 7
+ORDER_CONFIRMATION_LINK_DAYS = env.int("ORDER_CONFIRMATION_LINK_DAYS", default=45)
+ORDER_RATING_WINDOW_DAYS = env.int("ORDER_RATING_WINDOW_DAYS", default=30)
+RATING_PHONE_COOLDOWN_DAYS = env.int("RATING_PHONE_COOLDOWN_DAYS", default=14)
+SIGNUP_MAX_PER_IP_PER_HOUR = env.int("SIGNUP_MAX_PER_IP_PER_HOUR", default=5)
 ORDER_NOTIFICATION_EMAILS = env.list("ORDER_NOTIFICATION_EMAILS", default=[])
 # Reverse proxies in front of Django whose X-Forwarded-For entries are trusted (Caddy = 1).
 TRUSTED_PROXY_COUNT = env.int("TRUSTED_PROXY_COUNT", default=0)
+
+# --- Escrow intermediary & WhatsApp OTP ------------------------------------
+ESCROW_COMMISSION_RATE = Decimal(env("ESCROW_COMMISSION_RATE", default="0.05"))
+ESCROW_PAYMENT_INSTRUCTIONS = {
+    "ccp_account": env("ESCROW_CCP_ACCOUNT", default="00799999 0041234567 89"),
+    "baridimob_rip": env("ESCROW_BARIDIMOB_RIP", default="00799999004123456789"),
+    "account_holder": env("ESCROW_ACCOUNT_HOLDER", default="Plateforme Séquestre DZ (Démo)"),
+    "bank_name": env("ESCROW_BANK_NAME", default="Algérie Poste / BaridiMob"),
+}
+OTP_EXPIRY_SECONDS = env.int("OTP_EXPIRY_SECONDS", default=300)
+OTP_MAX_ATTEMPTS = env.int("OTP_MAX_ATTEMPTS", default=5)
+OTP_RESEND_COOLDOWN_SECONDS = env.int("OTP_RESEND_COOLDOWN_SECONDS", default=60)
+OTP_MAX_PER_HOUR = env.int("OTP_MAX_PER_HOUR", default=10)
+OTP_SESSION_VALIDITY_SECONDS = env.int("OTP_SESSION_VALIDITY_SECONDS", default=1800)
+WHATSAPP_PROVIDER = env("WHATSAPP_PROVIDER", default="console")
+WHATSAPP_API_TOKEN = env("WHATSAPP_API_TOKEN", default="")
+WHATSAPP_PHONE_NUMBER_ID = env("WHATSAPP_PHONE_NUMBER_ID", default="")
 
 # --- Manager dashboard -----------------------------------------------------
 SHOP_NAME = env("SHOP_NAME", default="Boutique")

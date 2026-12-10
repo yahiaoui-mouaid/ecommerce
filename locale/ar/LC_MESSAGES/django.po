@@ -2473,3 +2473,2615 @@ msgstr "تدفع لعامل التوصيل نقدًا."
 #: templates/orders/confirmation.html:47
 msgid "Cette page reste accessible pendant 7 jours via son lien."
 msgstr "تبقى هذه الصفحة متاحة لمدة 7 أيام عبر رابطها."
+
+#: apps/accounts/models.py
+msgid "identifiant vendeur"
+msgstr "معرّف البائع"
+
+#: apps/accounts/models.py
+msgid "propriétaire principal"
+msgstr "المالك الرئيسي"
+
+#: apps/accounts/models.py
+msgid "note moyenne"
+msgstr "التقييم المتوسط"
+
+#: apps/accounts/models.py
+msgid "nombre d'avis"
+msgstr "عدد التقييمات"
+
+#: apps/catalog/models.py
+msgid "vendeur"
+msgstr "البائع"
+
+#: apps/catalog/filters.py templates/catalog/product_detail.html
+msgid "Vendeur"
+msgstr "البائع"
+
+#: apps/dashboard/forms.py
+msgid "Cette référence (SKU) apparaît en double dans ce produit."
+msgstr "هذا الرمز المرجعي (SKU) مكرر داخل هذا المنتج."
+
+#: apps/dashboard/forms.py
+msgid "Cette référence (SKU) est déjà utilisée par un de vos produits."
+msgstr "هذا الرمز المرجعي (SKU) مستخدم بالفعل في أحد منتجاتك."
+
+#: apps/dashboard/templatetags/dashboard.py
+msgid "inscription propriétaire"
+msgstr "تسجيل بائع جديد"
+
+#: apps/dashboard/views/auth.py
+msgid "Au moins 12 caractères."
+msgstr "12 حرفًا على الأقل."
+
+#: apps/dashboard/views/auth.py
+msgid "Adresse e-mail"
+msgstr "البريد الإلكتروني"
+
+#: apps/dashboard/views/auth.py
+msgid "Prénom"
+msgstr "الاسم الأول"
+
+#: apps/dashboard/views/auth.py
+msgid "Cette adresse e-mail est déjà utilisée."
+msgstr "هذا البريد الإلكتروني مستخدم بالفعل."
+
+#: apps/dashboard/views/auth.py
+msgid "Inscription impossible. Veuillez réessayer."
+msgstr "تعذر إتمام التسجيل. يرجى المحاولة مرة أخرى."
+
+#: apps/dashboard/views/auth.py
+msgid "Trop d'inscriptions depuis cette connexion. Réessayez plus tard."
+msgstr "عدد كبير جدًا من التسجيلات من هذا الاتصال. يرجى المحاولة لاحقًا."
+
+#: apps/dashboard/views/auth.py
+#, python-format
+msgid ""
+"Compte vendeur créé. Votre identifiant public anonyme est %(code)s. Activez "
+"maintenant la double authentification."
+msgstr ""
+"تم إنشاء حساب البائع. معرّفك العام المجهول هو %(code)s. فعّل الآن المصادقة "
+"الثنائية."
+
+#: apps/ratings/models.py
+msgid "commentaire"
+msgstr "تعليق"
+
+#: apps/ratings/models.py
+msgid "évaluation vendeur"
+msgstr "تقييم البائع"
+
+#: apps/ratings/models.py
+msgid "évaluations vendeurs"
+msgstr "تقييمات البائعين"
+
+#: apps/ratings/forms.py
+msgid "1 étoile"
+msgstr "نجمة واحدة"
+
+#: apps/ratings/forms.py
+msgid "2 étoiles"
+msgstr "نجمتان"
+
+#: apps/ratings/forms.py
+msgid "3 étoiles"
+msgstr "3 نجوم"
+
+#: apps/ratings/forms.py
+msgid "4 étoiles"
+msgstr "4 نجوم"
+
+#: apps/ratings/forms.py
+msgid "5 étoiles"
+msgstr "5 نجوم"
+
+#: apps/ratings/forms.py
+msgid "Votre note"
+msgstr "تقييمك"
+
+#: apps/ratings/forms.py
+msgid "Choisissez une note entre 1 et 5 étoiles."
+msgstr "اختر تقييمًا بين 1 و5 نجوم."
+
+#: apps/ratings/forms.py
+msgid "Commentaire"
+msgstr "تعليق"
+
+#: apps/ratings/services.py
+msgid "La note doit être comprise entre 1 et 5."
+msgstr "يجب أن يكون التقييم بين 1 و5."
+
+#: apps/ratings/services.py templates/ratings/rate_order.html
+msgid "Une commande annulée ne peut pas être évaluée."
+msgstr "لا يمكن تقييم طلب ملغى."
+
+#: apps/ratings/services.py
+msgid "Cette commande a déjà été évaluée."
+msgstr "تم تقييم هذا الطلب بالفعل."
+
+#: templates/base.html templates/ratings/leaderboard.html
+msgid "Top vendeurs"
+msgstr "أفضل البائعين"
+
+#: templates/base.html
+msgid "Devenir vendeur"
+msgstr "كن بائعًا"
+
+#: templates/base.html templates/dashboard/auth/login.html
+#: templates/dashboard/auth/signup.html
+msgid "Créer un compte vendeur"
+msgstr "إنشاء حساب بائع"
+
+#: templates/base.html
+msgid "Espace vendeur"
+msgstr "مساحة البائع"
+
+#: templates/cart/cart.html
+#, python-format
+msgid ""
+"Votre panier contient des articles de %(n)s vendeurs distincts. Des commandes "
+"et frais de livraison séparés s'appliquent par vendeur."
+msgstr ""
+"تحتوي سلتك على منتجات من %(n)s بائعين مختلفين. تُطبّق طلبات ورسوم توصيل "
+"منفصلة لكل بائع."
+
+#: templates/orders/checkout.html
+#, python-format
+msgid ""
+"Ce panier regroupe %(n)s vendeurs distincts : vous recevrez %(n)s colis "
+"séparés avec des frais de livraison par vendeur."
+msgstr ""
+"تضم هذه السلة %(n)s بائعين مختلفين: ستستلم %(n)s طرود منفصلة مع رسوم توصيل "
+"لكل بائع."
+
+#: templates/orders/_delivery.html
+#, python-format
+msgid "Livraison (%(n)s vendeurs)"
+msgstr "التوصيل (%(n)s بائعين)"
+
+#: templates/orders/confirmation.html
+#, python-format
+msgid "%(n)s commandes créées (une par vendeur). Total combiné :"
+msgstr "تم إنشاء %(n)s طلبات (طلب واحد لكل بائع). المجموع الإجمالي:"
+
+#: templates/orders/confirmation.html
+#, python-format
+msgid "Vous avez évalué ce vendeur : %(score)s/5"
+msgstr "لقد قيّمت هذا البائع: %(score)s/5"
+
+#: templates/orders/confirmation.html
+msgid "Satisfait de ce vendeur ?"
+msgstr "هل أنت راضٍ عن هذا البائع؟"
+
+#: templates/orders/confirmation.html
+msgid "Partagez votre note de façon anonyme."
+msgstr "شارك تقييمك بشكل مجهول."
+
+#: templates/orders/confirmation.html
+#, python-format
+msgid "Évaluer le vendeur ID: %(code)s"
+msgstr "قيّم البائع ID: %(code)s"
+
+#: templates/catalog/_product_card.html
+msgid "Nouveau"
+msgstr "جديد"
+
+#: templates/catalog/product_detail.html templates/catalog/_results.html
+msgid "Nouveau vendeur"
+msgstr "بائع جديد"
+
+#: templates/catalog/product_detail.html
+msgid "Voir ses produits"
+msgstr "عرض منتجاته"
+
+#: templates/catalog/product_detail.html templates/ratings/leaderboard.html
+#, python-format
+msgid "%(n)s avis"
+msgid_plural "%(n)s avis"
+msgstr[0] "لا توجد تقييمات"
+msgstr[1] "تقييم واحد"
+msgstr[2] "تقييمان"
+msgstr[3] "%(n)s تقييمات"
+msgstr[4] "%(n)s تقييمًا"
+msgstr[5] "%(n)s تقييم"
+
+#: templates/catalog/product_list.html templates/catalog/_results.html
+#, python-format
+msgid "Vendeur ID: %(code)s"
+msgstr "البائع ID: %(code)s"
+
+#: templates/dashboard/auth/login.html
+msgid "Nouveau vendeur ?"
+msgstr "بائع جديد؟"
+
+#: templates/dashboard/auth/signup.html
+msgid ""
+"Vendez vos produits en toute confidentialité : un identifiant vendeur "
+"anonyme vous est attribué automatiquement."
+msgstr ""
+"بع منتجاتك بكل سرية: يُمنح لك تلقائيًا معرّف بائع مجهول."
+
+#: templates/dashboard/auth/signup.html
+msgid "Créer mon compte"
+msgstr "إنشاء حسابي"
+
+#: templates/dashboard/auth/signup.html
+msgid ""
+"Vos nom, prénom et e-mail ne sont jamais affichés aux clients : seul votre "
+"identifiant vendeur unique apparaît sur la boutique et le classement."
+msgstr ""
+"لا يظهر اسمك أو بريدك الإلكتروني للزبائن أبدًا: يظهر فقط معرّف البائع الفريد "
+"الخاص بك في المتجر وفي الترتيب."
+
+#: templates/dashboard/auth/signup.html
+msgid "Déjà un compte vendeur ?"
+msgstr "لديك حساب بائع بالفعل؟"
+
+#: templates/dashboard/auth/signup.html
+msgid "Se connecter"
+msgstr "تسجيل الدخول"
+
+#: templates/dashboard/base.html templates/dashboard/home.html
+#: templates/dashboard/settings/account.html
+msgid "Votre ID vendeur"
+msgstr "معرّف البائع الخاص بك"
+
+#: templates/dashboard/base.html
+msgid "Les clients ne voient que cet ID."
+msgstr "يرى الزبائن هذا المعرّف فقط."
+
+#: templates/dashboard/settings/account.html
+msgid ""
+"Identifiant public immuable. Les clients voient uniquement cet ID sur vos "
+"fiches produits, la page d'évaluation et le classement — jamais votre nom ni "
+"votre e-mail."
+msgstr ""
+"معرّف عام ثابت. يرى الزبائن هذا المعرّف فقط في صفحات منتجاتك وصفحة التقييم "
+"والترتيب — ولا يرون اسمك أو بريدك الإلكتروني أبدًا."
+
+#: templates/dashboard/home.html
+msgid "Seul cet ID anonyme est visible par les clients."
+msgstr "هذا المعرّف المجهول فقط هو المرئي للزبائن."
+
+#: templates/dashboard/home.html
+msgid "Aucune évaluation pour le moment"
+msgstr "لا توجد تقييمات بعد"
+
+#: templates/dashboard/home.html
+msgid "Classement public"
+msgstr "الترتيب العام"
+
+#: templates/dashboard/home.html
+msgid "Voir le classement"
+msgstr "عرض الترتيب"
+
+#: templates/dashboard/home.html
+#, python-format
+msgid "%(n)s avis reçu"
+msgid_plural "%(n)s avis reçus"
+msgstr[0] "0 تقييم"
+msgstr[1] "تقييم واحد"
+msgstr[2] "تقييمان"
+msgstr[3] "%(n)s تقييمات"
+msgstr[4] "%(n)s تقييمًا"
+msgstr[5] "%(n)s تقييم"
+
+#: templates/dashboard/catalog/category_list.html
+msgid ""
+"Les catégories et marques sont partagées sur toute la marketplace. Vous "
+"pouvez en ajouter de nouvelles sans modifier celles existantes."
+msgstr ""
+"الفئات والعلامات التجارية مشتركة على مستوى المنصة بالكامل. يمكنك إضافة فئات "
+"أو علامات جديدة دون تعديل الموجودة."
+
+#: templates/ratings/rate_order.html
+msgid "Évaluer le vendeur"
+msgstr "تقييم البائع"
+
+#: templates/ratings/rate_order.html
+msgid "Merci pour votre évaluation !"
+msgstr "شكرًا لتقييمك!"
+
+#: templates/ratings/rate_order.html
+msgid "Votre avis aide les autres acheteurs à choisir les meilleurs vendeurs."
+msgstr "يساعد تقييمك المشترين الآخرين في اختيار أفضل البائعين."
+
+#: templates/ratings/rate_order.html
+msgid "Évaluation déjà enregistrée"
+msgstr "تم تسجيل التقييم مسبقًا"
+
+#: templates/ratings/rate_order.html
+msgid "Vous avez déjà évalué cette commande."
+msgstr "لقد قيّمت هذا الطلب مسبقًا."
+
+#: templates/ratings/rate_order.html
+#, python-format
+msgid "Note : %(score)s sur 5"
+msgstr "التقييم: %(score)s من 5"
+
+#: templates/ratings/rate_order.html
+msgid "Voir le classement des vendeurs"
+msgstr "عرض ترتيب البائعين"
+
+#: templates/ratings/rate_order.html
+msgid "Produits de ce vendeur"
+msgstr "منتجات هذا البائع"
+
+#: templates/ratings/rate_order.html
+msgid "Évaluation impossible"
+msgstr "التقييم غير متاح"
+
+#: templates/ratings/rate_order.html
+msgid "Évaluer votre vendeur"
+msgstr "قيّم البائع"
+
+#: templates/ratings/rate_order.html
+#, python-format
+msgid ""
+"Partagez votre expérience avec le vendeur ID: %(code)s. Aucune donnée "
+"personnelle n'est publiée."
+msgstr ""
+"شارك تجربتك مع البائع ID: %(code)s. لا تُنشر أي بيانات شخصية."
+
+#: templates/ratings/rate_order.html
+#, python-format
+msgid "%(count)s étoile"
+msgid_plural "%(count)s étoiles"
+msgstr[0] "0 نجوم"
+msgstr[1] "نجمة واحدة"
+msgstr[2] "نجمتان"
+msgstr[3] "%(count)s نجوم"
+msgstr[4] "%(count)s نجمة"
+msgstr[5] "%(count)s نجمة"
+
+#: templates/ratings/rate_order.html
+msgid "Qualité du produit, rapidité d’expédition, emballage…"
+msgstr "جودة المنتج، سرعة الإرسال، التغليف…"
+
+#: templates/ratings/rate_order.html
+msgid "Envoyer mon évaluation"
+msgstr "إرسال تقييمي"
+
+#: templates/ratings/rate_order.html
+msgid "Articles de la commande"
+msgstr "منتجات الطلب"
+
+#: templates/ratings/leaderboard.html
+msgid "Classement public des vendeurs les mieux notés par leur identifiant anonyme."
+msgstr "الترتيب العام لأفضل البائعين تقييمًا عبر معرّفهم المجهول."
+
+#: templates/ratings/leaderboard.html
+msgid ""
+"Classement pondéré selon les avis vérifiés après commande. Pour préserver la "
+"confidentialité, chaque vendeur est affiché uniquement par son identifiant "
+"anonyme."
+msgstr ""
+"ترتيب مرجّح يعتمد على التقييمات الموثقة بعد الطلب. حفاظًا على الخصوصية، يُعرض "
+"كل بائع بمعرّفه المجهول فقط."
+
+#: templates/ratings/leaderboard.html
+msgid "Podium des meilleurs vendeurs"
+msgstr "منصة أفضل البائعين"
+
+#: templates/ratings/leaderboard.html
+#, python-format
+msgid "%(n)s produit actif"
+msgid_plural "%(n)s produits actifs"
+msgstr[0] "لا توجد منتجات نشطة"
+msgstr[1] "منتج نشط واحد"
+msgstr[2] "منتجان نشطان"
+msgstr[3] "%(n)s منتجات نشطة"
+msgstr[4] "%(n)s منتجًا نشطًا"
+msgstr[5] "%(n)s منتج نشط"
+
+#: templates/ratings/leaderboard.html
+msgid "Rang"
+msgstr "الرتبة"
+
+#: templates/ratings/leaderboard.html
+msgid "Identifiant vendeur"
+msgstr "معرّف البائع"
+
+#: templates/ratings/leaderboard.html
+msgid "Note moyenne"
+msgstr "التقييم المتوسط"
+
+#: templates/ratings/leaderboard.html
+msgid "Avis"
+msgstr "التقييمات"
+
+#: templates/ratings/leaderboard.html
+msgid "Produits actifs"
+msgstr "المنتجات النشطة"
+
+#: templates/ratings/leaderboard.html
+msgid "Catalogue"
+msgstr "الكتالوج"
+
+#: templates/ratings/leaderboard.html
+msgid "Aucune évaluation vendeur pour le moment."
+msgstr "لا توجد تقييمات للبائعين بعد."
+
+#: templates/ratings/leaderboard.html
+msgid "Le classement apparaîtra dès les premières évaluations clients."
+msgstr "سيظهر الترتيب فور وصول أولى تقييمات الزبائن."
+
+#: templates/ratings/leaderboard.html
+msgid "Découvrir les produits"
+msgstr "اكتشف المنتجات"
+
+#: apps/orders/views.py
+#, python-format
+msgid "Suivi de ma commande %(ref)s sur %(shop)s : %(url)s"
+msgstr "متابعة طلبي %(ref)s على %(shop)s: %(url)s"
+
+#: apps/ratings/services.py templates/ratings/rate_order.html
+msgid "Une commande annulée ou retournée ne peut pas être évaluée."
+msgstr "لا يمكن تقييم طلب ملغى أو مرتجع."
+
+#: apps/ratings/services.py
+msgid "Vous pourrez évaluer ce vendeur dès que votre commande sera livrée."
+msgstr "ستتمكن من تقييم هذا البائع فور تسليم طلبك."
+
+#: apps/ratings/services.py
+msgid "Le délai d'évaluation pour cette commande est expiré."
+msgstr "انتهت مهلة التقييم لهذا الطلب."
+
+#: apps/ratings/services.py
+msgid "Un vendeur ou son équipe ne peut pas évaluer ses propres commandes."
+msgstr "لا يمكن للبائع أو فريقه تقييم طلباته الخاصة."
+
+#: apps/ratings/services.py
+msgid ""
+"Vous avez déjà évalué ce vendeur récemment. Réessayez lors d'une prochaine "
+"commande."
+msgstr "لقد قمت بتقييم هذا البائع مؤخرًا. حاول مجددًا في طلب قادم."
+
+#: templates/base.html
+msgid "Mes commandes"
+msgstr "طلباتي"
+
+#: templates/orders/confirmation.html
+msgid "Commande livrée !"
+msgstr "تم تسليم الطلب!"
+
+#: templates/orders/confirmation.html
+msgid "Merci pour votre confiance. Vous pouvez maintenant évaluer votre vendeur."
+msgstr "شكرًا على ثقتك. يمكنك الآن تقييم البائع."
+
+#: templates/orders/confirmation.html
+msgid "Progression de la commande"
+msgstr "تقدّم الطلب"
+
+#: templates/orders/confirmation.html
+msgid "Colis reçu ? Évaluez votre vendeur"
+msgstr "هل استلمت طردك؟ قيّم البائع"
+
+#: templates/orders/confirmation.html
+#, python-format
+msgid ""
+"L'évaluation du vendeur ID: %(code)s sera disponible dès réception de votre "
+"colis. Conservez ce lien pour suivre votre commande et évaluer le vendeur."
+msgstr ""
+"سيتاح تقييم البائع ID: %(code)s فور استلام طردك. احتفظ بهذا الرابط لمتابعة "
+"طلبك وتقييم البائع."
+
+#: templates/orders/confirmation.html
+msgid "Conserver ce lien"
+msgstr "الاحتفاظ بهذا الرابط"
+
+#: templates/orders/confirmation.html
+msgid ""
+"Gardez cette page à portée pour suivre l'avancement de votre livraison et "
+"évaluer le vendeur dès réception."
+msgstr "احتفظ بهذه الصفحة لمتابعة تقدّم توصيل طلبك وتقييم البائع فور الاستلام."
+
+#: templates/orders/confirmation.html
+msgid "Copier le lien"
+msgstr "نسخ الرابط"
+
+#: templates/orders/confirmation.html
+msgid "Lien copié"
+msgstr "تم نسخ الرابط"
+
+#: templates/orders/confirmation.html
+msgid "M'envoyer sur WhatsApp"
+msgstr "إرساله لنفسي عبر واتساب"
+
+#: templates/orders/confirmation.html
+#, python-format
+msgid ""
+"Ce lien reste accessible pendant %(confirm_days)s jours avant livraison, "
+"puis %(rating_days)s jours après réception."
+msgstr ""
+"يبقى هذا الرابط متاحًا لمدة %(confirm_days)s يومًا قبل التسليم، ثم "
+"%(rating_days)s يومًا بعد الاستلام."
+
+#: templates/ratings/rate_order.html
+msgid "Évaluation bientôt disponible"
+msgstr "التقييم سيتاح قريبًا"
+
+#: templates/ratings/rate_order.html
+msgid "Statut actuel"
+msgstr "الحالة الحالية"
+
+#: templates/ratings/rate_order.html
+#, python-format
+msgid ""
+"Vous pourrez évaluer le vendeur ID: %(code)s dès que votre commande sera "
+"livrée."
+msgstr "ستتمكن من تقييم البائع ID: %(code)s فور تسليم طلبك."
+
+#: templates/ratings/rate_order.html
+msgid "Suivre ma commande"
+msgstr "متابعة طلبي"
+
+#: apps/trends/models.py
+msgid "résumé tendance"
+msgstr "ملخص التوجه"
+
+#: apps/trends/models.py
+msgid "prix minimum estimé (DA)"
+msgstr "السعر الأدنى التقديري (د.ج)"
+
+#: apps/trends/models.py
+msgid "prix maximum estimé (DA)"
+msgstr "السعر الأقصى التقديري (د.ج)"
+
+#: apps/trends/models.py
+msgid "image"
+msgstr "صورة"
+
+#: apps/trends/models.py
+msgid "publications brutes analysées"
+msgstr "المنشورات الأولية المحلَّلة"
+
+#: apps/trends/models.py
+msgid "bruit et doublons supprimés"
+msgstr "الضجيج والتكرارات المحذوفة"
+
+#: apps/trends/models.py
+msgid "dernière analyse"
+msgstr "آخر تحليل"
+
+#: apps/trends/models.py
+msgid "produit gagnant"
+msgstr "منتج رابح"
+
+#: apps/trends/models.py
+msgid "produits gagnants"
+msgstr "المنتجات الرابحة"
+
+#: apps/trends/models.py
+msgid "plateforme"
+msgstr "المنصة"
+
+#: apps/trends/models.py
+msgid "nom de la page"
+msgstr "اسم الصفحة"
+
+#: apps/trends/models.py
+msgid "identifiant de la page"
+msgstr "معرّف الصفحة"
+
+#: apps/trends/models.py
+msgid "abonnés de la page"
+msgstr "متابعو الصفحة"
+
+#: apps/trends/models.py
+msgid "extrait de la publication"
+msgstr "مقتطف المنشور"
+
+#: apps/trends/models.py
+msgid "j'aime"
+msgstr "إعجابات"
+
+#: apps/trends/models.py
+msgid "commentaires"
+msgstr "تعليقات"
+
+#: apps/trends/models.py
+msgid "commentaires d'intention d'achat"
+msgstr "تعليقات بنية الشراء"
+
+#: apps/trends/models.py
+msgid "publication nettoyée"
+msgstr "منشور منقّح"
+
+#: apps/trends/models.py
+msgid "publiée le"
+msgstr "نُشر في"
+
+#: apps/trends/models.py
+msgid "lien de la publication"
+msgstr "رابط المنشور"
+
+#: apps/trends/models.py
+msgid "publication sociale"
+msgstr "منشور اجتماعي"
+
+#: apps/trends/models.py
+msgid "publications sociales"
+msgstr "منشورات اجتماعية"
+
+#: apps/trends/services.py
+msgid "7 jours"
+msgstr "7 أيام"
+
+#: apps/trends/services.py
+msgid "30 jours"
+msgstr "30 يومًا"
+
+#: apps/trends/services.py
+msgid "90 jours"
+msgstr "90 يومًا"
+
+#: apps/trends/services.py
+msgid "Meilleur ratio / abonnés"
+msgstr "أفضل نسبة تفاعل / المتابعين"
+
+#: apps/trends/services.py
+msgid "Plus de j'aime"
+msgstr "الأكثر إعجابًا"
+
+#: apps/trends/services.py
+msgid "Plus de commentaires"
+msgstr "الأكثر تعليقًا"
+
+#: apps/trends/services.py
+msgid "Plus récents"
+msgstr "الأحدث"
+
+#: templates/dashboard/base.html templates/dashboard/trends/list.html
+msgid "Produits gagnants"
+msgstr "المنتجات الرابحة"
+
+#: templates/dashboard/trends/list.html templates/dashboard/trends/detail.html
+msgid "Données de démonstration · Algérie"
+msgstr "بيانات تجريبية · الجزائر"
+
+#: templates/dashboard/trends/list.html
+msgid ""
+"Classement basé sur les publications nettoyées des réseaux sociaux "
+"algériens : les j'aime et commentaires (×3) sont comparés au nombre "
+"d'abonnés de chaque page."
+msgstr ""
+"ترتيب يعتمد على المنشورات المنقّحة من الشبكات الاجتماعية الجزائرية: تُقارَن "
+"الإعجابات والتعليقات (×3) بعدد متابعي كل صفحة."
+
+#: templates/dashboard/trends/_content.html
+msgid "Période"
+msgstr "الفترة"
+
+#: templates/dashboard/trends/_content.html
+msgid "Plateforme"
+msgstr "المنصة"
+
+#: templates/dashboard/trends/_content.html
+msgid "Toutes les catégories"
+msgstr "كل التصنيفات"
+
+#: templates/dashboard/trends/_content.html
+msgid "Publications analysées (brutes)"
+msgstr "المنشورات المحلَّلة (الأولية)"
+
+#: templates/dashboard/trends/_content.html
+msgid "Collecte multi-réseaux avant tri"
+msgstr "جمع من عدة منصات قبل الفرز"
+
+#: templates/dashboard/trends/_content.html
+msgid "Bruit / doublons filtrés"
+msgstr "الضجيج والتكرارات المُستبعدة"
+
+#: templates/dashboard/trends/_content.html
+msgid "Concours, bots et copies écartés"
+msgstr "استبعاد المسابقات والحسابات الآلية والنسخ المكررة"
+
+#: templates/dashboard/trends/_content.html
+msgid "Publications nettoyées retenues"
+msgstr "المنشورات المنقّحة المعتمدة"
+
+#: templates/dashboard/trends/_content.html
+#, python-format
+msgid "Fenêtre active : %(d)s jours"
+msgstr "الفترة النشطة: %(d)s يومًا"
+
+#: templates/dashboard/trends/_content.html
+msgid "Ratio moyen engagement / abonnés"
+msgstr "متوسط نسبة التفاعل / المتابعين"
+
+#: templates/dashboard/trends/_content.html
+msgid "Commentaires pondérés ×3"
+msgstr "التعليقات بوزن ×3"
+
+#: templates/dashboard/trends/_content.html
+msgid "Aucune donnée de tendance pour le moment"
+msgstr "لا توجد بيانات توجهات حاليًا"
+
+#: templates/dashboard/trends/_content.html
+msgid ""
+"Les produits gagnants apparaîtront ici dès que des publications sociales "
+"nettoyées seront disponibles."
+msgstr "ستظهر المنتجات الرابحة هنا فور توفر منشورات اجتماعية منقّحة."
+
+#: templates/dashboard/trends/_content.html
+msgid "En développement local, lancez :"
+msgstr "في التطوير المحلي، نفّذ:"
+
+#: templates/dashboard/trends/_content.html
+msgid "Aucune publication nettoyée pour ces filtres"
+msgstr "لا توجد منشورات منقّحة مطابقة لهذه المرشحات"
+
+#: templates/dashboard/trends/_content.html
+msgid ""
+"Essayez d'élargir la période ou de réinitialiser le filtre plateforme/"
+"catégorie."
+msgstr "جرّب توسيع الفترة أو إعادة ضبط مرشح المنصة أو التصنيف."
+
+#: templates/dashboard/trends/_content.html
+msgid "Réinitialiser les filtres"
+msgstr "إعادة ضبط المرشحات"
+
+#: templates/dashboard/trends/_content.html
+msgid "Top 3 des produits gagnants"
+msgstr "أفضل 3 منتجات رابحة"
+
+#: templates/dashboard/trends/_content.html
+#, python-format
+msgid "Classés par engagement relatif aux abonnés sur %(d)s jours"
+msgstr "مرتّبة حسب التفاعل نسبةً إلى المتابعين خلال %(d)s يومًا"
+
+#: templates/dashboard/trends/_content.html
+msgid "Score"
+msgstr "النتيجة"
+
+#: templates/dashboard/trends/_content.html
+msgid "Prix marché estimé :"
+msgstr "سعر السوق التقديري:"
+
+#: templates/dashboard/trends/_content.html
+msgid "J'aime"
+msgstr "الإعجابات"
+
+#: templates/dashboard/trends/_content.html
+msgid "Commentaires"
+msgstr "التعليقات"
+
+#: templates/dashboard/trends/_content.html
+msgid "Moy. abonnés"
+msgstr "متوسط المتابعين"
+
+#: templates/dashboard/trends/_content.html
+msgid "par page"
+msgstr "لكل صفحة"
+
+#: templates/dashboard/trends/_content.html
+msgid "Engagement / abonnés"
+msgstr "التفاعل / المتابعين"
+
+#: templates/dashboard/trends/_content.html
+#, python-format
+msgid "%(n)s publication nettoyée"
+msgid_plural "%(n)s publications nettoyées"
+msgstr[0] "لا توجد منشورات منقّحة"
+msgstr[1] "منشور منقّح واحد"
+msgstr[2] "منشوران منقّحان"
+msgstr[3] "%(n)s منشورات منقّحة"
+msgstr[4] "%(n)s منشورًا منقّحًا"
+msgstr[5] "%(n)s منشور منقّح"
+
+#: templates/dashboard/trends/_content.html
+msgid "intentions d'achat"
+msgstr "نية شراء"
+
+#: templates/dashboard/trends/_content.html
+msgid "Voir les publications analysées"
+msgstr "عرض المنشورات المحلَّلة"
+
+#: templates/dashboard/trends/_content.html
+msgid "Autres produits en tendance"
+msgstr "منتجات رائجة أخرى"
+
+#: templates/dashboard/trends/_content.html
+#, python-format
+msgid "%(n)s autre produit suivi"
+msgid_plural "%(n)s autres produits suivis"
+msgstr[0] "لا توجد منتجات أخرى متابَعة"
+msgstr[1] "منتج آخر واحد متابَع"
+msgstr[2] "منتجان آخران متابَعان"
+msgstr[3] "%(n)s منتجات أخرى متابَعة"
+msgstr[4] "%(n)s منتجًا آخر متابَعًا"
+msgstr[5] "%(n)s منتج آخر متابَع"
+
+#: templates/dashboard/trends/_content.html
+msgid "Publications"
+msgstr "المنشورات"
+
+#: templates/dashboard/trends/_content.html
+msgid "Analyse"
+msgstr "التحليل"
+
+#: templates/dashboard/trends/detail.html
+msgid "Retour aux produits gagnants"
+msgstr "العودة إلى المنتجات الرابحة"
+
+#: templates/dashboard/trends/detail.html
+msgid "Ajouter à mon catalogue"
+msgstr "إضافة إلى كتالوجي"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Total j'aime"
+msgstr "إجمالي الإعجابات"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "Moy. %(pct)s %% des abonnés"
+msgstr "بمتوسط %(pct)s %% من المتابعين"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Total commentaires"
+msgstr "إجمالي التعليقات"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "Dont %(n)s intentions d'achat"
+msgstr "منها %(n)s بنية الشراء"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Moy. abonnés des pages"
+msgstr "متوسط متابعي الصفحات"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "Sur %(n)s publication nettoyée"
+msgid_plural "Sur %(n)s publications nettoyées"
+msgstr[0] "على 0 منشور منقّح"
+msgstr[1] "على منشور منقّح واحد"
+msgstr[2] "على منشورين منقّحين"
+msgstr[3] "على %(n)s منشورات منقّحة"
+msgstr[4] "على %(n)s منشورًا منقّحًا"
+msgstr[5] "على %(n)s منشور منقّح"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Ratio engagement / abonnés"
+msgstr "نسبة التفاعل / المتابعين"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Meilleur canal :"
+msgstr "أفضل منصة:"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Entonnoir de nettoyage des données"
+msgstr "قمع تنقية البيانات"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "conservées"
+msgstr "محتفَظ بها"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid ""
+"%(kept)s %% publications nettoyées conservées, %(removed)s %% bruit filtré"
+msgstr "الاحتفاظ بـ %(kept)s %% منشورات منقّحة واستبعاد %(removed)s %% ضجيج"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Brutes collectées"
+msgstr "الأولية المجمّعة"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Spam / doublons"
+msgstr "سبام / تكرارات"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Nettoyées retenues"
+msgstr "المنقّحة المعتمدة"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Répartition par plateforme"
+msgstr "التوزيع حسب المنصة"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "%(d)s derniers jours"
+msgstr "آخر %(d)s يومًا"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "%(n)s publication"
+msgid_plural "%(n)s publications"
+msgstr[0] "لا توجد منشورات"
+msgstr[1] "منشور واحد"
+msgstr[2] "منشوران"
+msgstr[3] "%(n)s منشورات"
+msgstr[4] "%(n)s منشورًا"
+msgstr[5] "%(n)s منشور"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Ratio moy."
+msgstr "متوسط النسبة"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Publications analysées"
+msgstr "المنشورات المحلَّلة"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid ""
+"Chaque publication nettoyée montre ses j'aime et commentaires rapportés à la "
+"taille réelle de la page."
+msgstr "يعرض كل منشور منقّح إعجاباته وتعليقاته مقارنةً بالحجم الحقيقي للصفحة."
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "%(n)s abonnés"
+msgstr "%(n)s متابع"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "vs abonnés"
+msgstr "مقابل المتابعين"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Signal d'achat"
+msgstr "إشارة الشراء"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "%(n)s intentions d'achat"
+msgstr "%(n)s نية شراء"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Ratio / abonnés"
+msgstr "النسبة / المتابعين"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid ""
+"Aucune publication nettoyée trouvée pour cette période et cette plateforme."
+msgstr "لم يُعثر على منشورات منقّحة لهذه الفترة وهذه المنصة."
+
+#: apps/trends/services.py
+msgid "Meilleur % (Likes + Comm.) / Abonnés"
+msgstr "أفضل نسبة (إعجابات + تعليقات) / المتابعين"
+
+#: templates/dashboard/trends/list.html
+msgid ""
+"Classement transparent basé sur les publications nettoyées des réseaux "
+"sociaux algériens : (J'aime + Commentaires) ÷ Total abonnés × 100. Cliquez "
+"sur n'importe quel produit pour consulter les preuves détaillées."
+msgstr ""
+"ترتيب شفاف يعتمد على المنشورات المنقّحة من الشبكات الاجتماعية الجزائرية: "
+"(الإعجابات + التعليقات) ÷ إجمالي المتابعين × 100. اضغط على أي منتج لعرض "
+"الأدلة التفصيلية."
+
+#: templates/dashboard/trends/_content.html
+msgid "Taux d'engagement global"
+msgstr "معدل التفاعل الإجمالي"
+
+#: templates/dashboard/trends/_content.html
+msgid "(J'aime + Commentaires) ÷ Total abonnés"
+msgstr "(الإعجابات + التعليقات) ÷ إجمالي المتابعين"
+
+#: templates/dashboard/trends/_content.html
+msgid "Classement des produits gagnants"
+msgstr "ترتيب المنتجات الرابحة"
+
+#: templates/dashboard/trends/_content.html
+#, python-format
+msgid "%(n)s produit classé"
+msgid_plural "%(n)s produits classés"
+msgstr[0] "لا توجد منتجات مصنّفة"
+msgstr[1] "منتج واحد مصنّف"
+msgstr[2] "منتجان مصنّفان"
+msgstr[3] "%(n)s منتجات مصنّفة"
+msgstr[4] "%(n)s منتجًا مصنّفًا"
+msgstr[5] "%(n)s منتج مصنّف"
+
+#: templates/dashboard/trends/_content.html
+#, python-format
+msgid "Triés par (J'aime + Commentaires) ÷ Total abonnés sur %(d)s jours"
+msgstr "مرتّبة حسب (الإعجابات + التعليقات) ÷ إجمالي المتابعين خلال %(d)s يومًا"
+
+#: templates/dashboard/trends/_content.html
+msgid "Total abonnés"
+msgstr "إجمالي المتابعين"
+
+#: templates/dashboard/trends/_content.html
+msgid "(J'aime + Comm.) / Abonnés"
+msgstr "(إعجابات + تعليقات) / المتابعين"
+
+#: templates/dashboard/trends/_content.html
+msgid "Voir les détails"
+msgstr "عرض التفاصيل"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "%(pct)s %% du total abonnés"
+msgstr "%(pct)s %% من إجمالي المتابعين"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "%(p)s page"
+msgid_plural "%(p)s pages"
+msgstr[0] "0 صفحة"
+msgstr[1] "صفحة واحدة"
+msgstr[2] "صفحتان"
+msgstr[3] "%(p)s صفحات"
+msgstr[4] "%(p)s صفحة"
+msgstr[5] "%(p)s صفحة"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Ratio (J'aime + Comm.) / Total abonnés"
+msgstr "نسبة (إعجابات + تعليقات) / إجمالي المتابعين"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Comment ce score est calculé"
+msgstr "كيف تُحسب هذه النتيجة"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "Période analysée : %(d)s derniers jours"
+msgstr "الفترة المحلَّلة: آخر %(d)s يومًا"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid ""
+"(%(likes)s j'aime + %(comments)s commentaires) ÷ %(subs)s abonnés × 100 = "
+"<strong class=\"text-brand\">%(pct)s %%</strong>"
+msgstr ""
+"(%(likes)s إعجاب + %(comments)s تعليق) ÷ %(subs)s متابع × 100 = <strong "
+"class=\"text-brand\">%(pct)s %%</strong>"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid ""
+"%(total)s interactions nettoyées cumulées face à %(subs)s abonnés au total "
+"sur les pages analysées."
+msgstr ""
+"%(total)s تفاعلًا منقّحًا مقابل %(subs)s متابع إجمالًا عبر الصفحات المحلَّلة."
+
+#: templates/dashboard/trends/_detail_content.html
+msgid ""
+"Aucune publication nettoyée dans cette sélection pour calculer le ratio."
+msgstr "لا توجد منشورات منقّحة في هذا الاختيار لحساب النسبة."
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Nettoyage des données :"
+msgstr "تنقية البيانات:"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "%(raw)s brutes collectées"
+msgstr "%(raw)s أولية مجمّعة"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "%(removed)s spam / doublons retirés"
+msgstr "%(removed)s سبام / تكرارات مستبعدة"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "%(kept)s publications nettoyées retenues"
+msgstr "%(kept)s منشورات منقّحة معتمدة"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid ""
+"Chaque publication nettoyée affiche sa date, ses j'aime, ses commentaires, "
+"ses abonnés et son taux exact d'engagement."
+msgstr ""
+"يعرض كل منشور منقّح تاريخه وإعجاباته وتعليقاته ومتابعيه ونسبة تفاعله الدقيقة."
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "Il y a %(age)s"
+msgstr "منذ %(age)s"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Abonnés de la page"
+msgstr "متابعو الصفحة"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "au moment de l'analyse"
+msgstr "عند وقت التحليل"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Engagement %"
+msgstr "التفاعل %"
+
+#: templates/dashboard/trends/_detail_content.html
+#, python-format
+msgid "%(n)s commentaires d'intention d'achat (prix / livraison)"
+msgstr "%(n)s تعليق بنية الشراء (السعر / التوصيل)"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Publication nettoyée"
+msgstr "منشور منقّح"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Lien de référence (démo)"
+msgstr "رابط مرجعي (تجريبي)"
+
+#: apps/trends/models.py
+msgid "auteur"
+msgstr "صاحب التعليق"
+
+#: apps/trends/models.py
+msgid "intention"
+msgstr "النية"
+
+#: apps/trends/models.py
+msgid "commentaire nettoyé"
+msgstr "تعليق منقّح"
+
+#: apps/trends/models.py
+msgid "commentaire social"
+msgstr "تعليق اجتماعي"
+
+#: apps/trends/models.py
+msgid "commentaires sociaux"
+msgstr "تعليقات اجتماعية"
+
+#: apps/trends/models.py apps/trends/services.py
+msgid "Intention d'achat"
+msgstr "نية شراء"
+
+#: apps/trends/models.py apps/trends/services.py
+msgid "Question"
+msgstr "سؤال"
+
+#: apps/trends/models.py apps/trends/services.py
+msgid "Avis positif"
+msgstr "رأي إيجابي"
+
+#: apps/trends/models.py apps/trends/services.py
+msgid "Objection / doute"
+msgstr "اعتراض / تردد"
+
+#: apps/trends/models.py apps/trends/services.py
+msgid "Autre"
+msgstr "أخرى"
+
+#: apps/trends/services.py
+msgid "Plus aimés"
+msgstr "الأكثر إعجابًا"
+
+#: apps/trends/services.py templates/dashboard/trends/_comments_list.html
+msgid "Questions"
+msgstr "الأسئلة"
+
+#: apps/trends/services.py templates/dashboard/trends/_comments_list.html
+msgid "Avis positifs"
+msgstr "آراء إيجابية"
+
+#: apps/trends/services.py templates/dashboard/trends/_comments_list.html
+msgid "Objections"
+msgstr "الاعتراضات"
+
+#: apps/trends/services.py
+msgid "Autres"
+msgstr "أخرى"
+
+#: templates/dashboard/trends/_detail_content.html
+msgid "Voir les commentaires"
+msgstr "عرض التعليقات"
+
+#: templates/dashboard/trends/comments.html
+msgid "Données de démonstration"
+msgstr "بيانات تجريبية"
+
+#: templates/dashboard/trends/comments.html
+#, python-format
+msgid "Période : %(d)s derniers jours"
+msgstr "الفترة: آخر %(d)s يومًا"
+
+#: templates/dashboard/trends/comments.html
+msgid "Commentaires de la publication"
+msgstr "تعليقات المنشور"
+
+#: templates/dashboard/trends/comments.html
+#, python-format
+msgid "Commentaires — %(name)s"
+msgstr "التعليقات — %(name)s"
+
+#: templates/dashboard/trends/comments.html
+#, python-format
+msgid "Commentaires nettoyés issus de %(n)s publication analysée."
+msgid_plural "Commentaires nettoyés issus de %(n)s publications analysées."
+msgstr[0] "تعليقات منقّحة من 0 منشور محلَّل."
+msgstr[1] "تعليقات منقّحة من منشور محلَّل واحد."
+msgstr[2] "تعليقات منقّحة من منشورين محلَّلين."
+msgstr[3] "تعليقات منقّحة من %(n)s منشورات محلَّلة."
+msgstr[4] "تعليقات منقّحة من %(n)s منشورًا محلَّلًا."
+msgstr[5] "تعليقات منقّحة من %(n)s منشور محلَّل."
+
+#: templates/dashboard/trends/comments.html
+msgid "Commentaires recensés"
+msgstr "التعليقات المرصودة"
+
+#: templates/dashboard/trends/comments.html
+msgid "Voir tous les commentaires du produit"
+msgstr "عرض كل تعليقات المنتج"
+
+#: templates/dashboard/trends/comments.html
+msgid "Retour à l'analyse"
+msgstr "العودة إلى التحليل"
+
+#: templates/dashboard/trends/comments.html
+#, python-format
+msgid ""
+"Affichage d'un échantillon représentatif de %(sample)s commentaires nettoyés "
+"sur %(total)s commentaires recensés au total."
+msgstr ""
+"عرض عيّنة تمثيلية من %(sample)s تعليقًا منقّحًا من أصل %(total)s تعليق مرصود "
+"إجمالًا."
+
+#: templates/dashboard/trends/_comments_list.html
+msgid "Commentaires nettoyés"
+msgstr "التعليقات المنقّحة"
+
+#: templates/dashboard/trends/_comments_list.html
+msgid "Intentions d'achat"
+msgstr "نوايا الشراء"
+
+#: templates/dashboard/trends/_comments_list.html
+msgid "Intention"
+msgstr "النية"
+
+#: templates/dashboard/trends/_comments_list.html
+msgid "Rechercher dans les commentaires"
+msgstr "البحث في التعليقات"
+
+#: templates/dashboard/trends/_comments_list.html
+msgid "Rechercher un mot-clé (prix, livraison, توصيل…)"
+msgstr "ابحث بكلمة مفتاحية (السعر، توصيل، prix…)"
+
+#: templates/dashboard/trends/_comments_list.html
+msgid "Fil des commentaires nettoyés"
+msgstr "قائمة التعليقات المنقّحة"
+
+#: templates/dashboard/trends/_comments_list.html
+#, python-format
+msgid "%(n)s commentaire affiché"
+msgid_plural "%(n)s commentaires affichés"
+msgstr[0] "لا توجد تعليقات معروضة"
+msgstr[1] "تعليق واحد معروض"
+msgstr[2] "تعليقان معروضان"
+msgstr[3] "%(n)s تعليقات معروضة"
+msgstr[4] "%(n)s تعليقًا معروضًا"
+msgstr[5] "%(n)s تعليق معروض"
+
+#: templates/dashboard/trends/_comments_list.html
+#, python-format
+msgid "%(n)s j'aime"
+msgid_plural "%(n)s j'aime"
+msgstr[0] "0 إعجاب"
+msgstr[1] "إعجاب واحد"
+msgstr[2] "إعجابان"
+msgstr[3] "%(n)s إعجابات"
+msgstr[4] "%(n)s إعجابًا"
+msgstr[5] "%(n)s إعجاب"
+
+#: templates/dashboard/trends/_comments_list.html
+msgid "Voir cette publication"
+msgstr "عرض هذا المنشور"
+
+#: templates/dashboard/trends/_comments_list.html
+msgid "Aucun commentaire nettoyé ne correspond à votre recherche."
+msgstr "لا توجد تعليقات منقّحة مطابقة لبحثك."
+
+#: templates/ratings/rate_order.html
+msgid "Format non pris en charge. Choisissez une image JPEG, PNG ou WebP."
+msgstr "صيغة غير مدعومة. اختر صورة بصيغة JPEG أو PNG أو WebP."
+
+#: templates/ratings/rate_order.html
+msgid "Fichier trop volumineux. La taille maximale est de 8 Mo."
+msgstr "الملف كبير جدًا. الحد الأقصى للحجم هو 8 ميغابايت."
+
+#: templates/ratings/rate_order.html
+msgid "Ko"
+msgstr "ك.ب"
+
+#: templates/ratings/rate_order.html
+msgid "Mo"
+msgstr "م.ب"
+
+#: templates/ratings/rate_order.html
+msgid "Photo du produit reçu"
+msgstr "صورة المنتج المستلَم"
+
+#: templates/ratings/rate_order.html
+msgid "optionnel"
+msgstr "اختياري"
+
+#: templates/ratings/rate_order.html
+msgid "Cliquez pour choisir une photo"
+msgstr "اضغط لاختيار صورة"
+
+#: templates/ratings/rate_order.html
+msgid "JPEG, PNG ou WebP · 8 Mo max · Optionnel"
+msgstr "JPEG أو PNG أو WebP · 8 م.ب كحد أقصى · اختياري"
+
+#: apps/trends/models.py
+msgid "Algérie"
+msgstr "الجزائر"
+
+#: apps/trends/models.py
+msgid "Chine"
+msgstr "الصين"
+
+#: apps/trends/models.py
+msgid "origine"
+msgstr "المصدر"
+
+#: apps/trends/models.py
+msgid "fournisseur"
+msgstr "المورّد"
+
+#: apps/trends/models.py
+msgid "identifiant / contact"
+msgstr "المعرّف / وسيلة التواصل"
+
+#: apps/trends/models.py
+msgid "ville / zone"
+msgstr "المدينة / المنطقة"
+
+#: apps/trends/models.py
+msgid "prix unitaire (DA)"
+msgstr "سعر الوحدة (د.ج)"
+
+#: apps/trends/models.py
+msgid "livraison estimée / unité (DA)"
+msgstr "تكلفة الشحن التقديرية / وحدة (د.ج)"
+
+#: apps/trends/models.py
+msgid "prix d'origine"
+msgstr "السعر الأصلي"
+
+#: apps/trends/models.py
+msgid "devise d'origine"
+msgstr "العملة الأصلية"
+
+#: apps/trends/models.py
+msgid "quantité minimale (MOQ)"
+msgstr "الحد الأدنى للطلب (MOQ)"
+
+#: apps/trends/models.py
+msgid "délai estimé"
+msgstr "المدة التقديرية"
+
+#: apps/trends/models.py
+msgid "fournisseur vérifié"
+msgstr "مورّد موثّق"
+
+#: apps/trends/models.py
+msgid "extrait de l'offre"
+msgstr "ملخص العرض"
+
+#: apps/trends/models.py
+msgid "lien source"
+msgstr "رابط المصدر"
+
+#: apps/trends/models.py
+msgid "observée le"
+msgstr "رُصد في"
+
+#: apps/trends/models.py
+msgid "offre de gros"
+msgstr "عرض جملة"
+
+#: apps/trends/models.py
+msgid "offres de gros"
+msgstr "عروض الجملة"
+
+#: apps/trends/services.py
+msgid "Meilleur prix"
+msgstr "أفضل سعر"
+
+#: apps/trends/services.py
+msgid "MOQ min"
+msgstr "أقل كمية (MOQ)"
+
+#: apps/trends/services.py
+msgid "Récents"
+msgstr "الأحدث"
+
+#: templates/dashboard/base.html
+msgid "Prix de gros"
+msgstr "أسعار الجملة"
+
+#: templates/dashboard/trends/detail.html
+msgid "Comparer les prix de gros"
+msgstr "مقارنة أسعار الجملة"
+
+#: templates/dashboard/trends/wholesale.html
+msgid "Comparateur de prix de gros"
+msgstr "مقارنة أسعار الجملة"
+
+#: templates/dashboard/trends/wholesale.html
+msgid "Données de démonstration · Algérie & Chine"
+msgstr "بيانات تجريبية · الجزائر والصين"
+
+#: templates/dashboard/trends/wholesale.html
+msgid ""
+"Sélectionnez un produit gagnant pour comparer les meilleurs tarifs de gros "
+"locaux en Algérie (Telegram et Instagram) face aux plateformes chinoises "
+"célèbres (1688, Alibaba, DHgate, Made-in-China, Yiwugo)."
+msgstr ""
+"اختر منتجًا رابحًا لمقارنة أفضل أسعار الجملة المحلية في الجزائر (تيليغرام "
+"وإنستغرام) مع أشهر منصات الجملة الصينية (1688 وAlibaba وDHgate وMade-in-China "
+"وYiwugo)."
+
+#: templates/dashboard/trends/wholesale.html
+msgid "Produit gagnant à sourcer"
+msgstr "المنتج الرابح للبحث عن مورد"
+
+#: templates/dashboard/trends/wholesale.html
+msgid "Comparer"
+msgstr "مقارنة"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Aucun produit gagnant disponible"
+msgstr "لا يوجد أي منتج رابح متاح"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid ""
+"Les comparatifs fournisseurs apparaîtront dès qu'au moins un produit gagnant "
+"et ses offres de gros seront enregistrés."
+msgstr ""
+"ستظهر مقارنات الموردين فور تسجيل منتج رابح واحد على الأقل وعروض الجملة الخاصة به."
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Voir l'analyse sociale"
+msgstr "عرض التحليل الاجتماعي"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Meilleur prix Algérie (Top DZ)"
+msgstr "أفضل سعر في الجزائر (Top DZ)"
+
+#: templates/dashboard/trends/_wholesale_content.html
+#, python-format
+msgid "Min. %(moq)s pcs · %(lead)s"
+msgstr "الحد الأدنى %(moq)s قطعة · %(lead)s"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Aucune offre locale"
+msgstr "لا توجد عروض محلية"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Meilleur prix Chine (Top Chine)"
+msgstr "أفضل سعر في الصين (Top Chine)"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "port"
+msgstr "شحن"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Aucune offre Chine"
+msgstr "لا توجد عروض من الصين"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Prix de vente marché estimé"
+msgstr "سعر البيع التقديري في السوق"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Fourchette constatée sur les pages COD algériennes"
+msgstr "النطاق المرصود على صفحات البيع عند الاستلام في الجزائر"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Marge brute estimée / unité"
+msgstr "الهامش الإجمالي التقديري / وحدة"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Source Algérie"
+msgstr "مصدر الجزائر"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Import Chine"
+msgstr "استيراد الصين"
+
+#: templates/dashboard/trends/_wholesale_content.html
+#, python-format
+msgid "Écart import : -%(diff)s / unité vs gros DZ"
+msgstr "فرق الاستيراد: -%(diff)s / وحدة مقارنة بالجملة المحلية"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Grossistes en Algérie"
+msgstr "تجار الجملة في الجزائر"
+
+#: templates/dashboard/trends/_wholesale_content.html
+#, python-format
+msgid "%(n)s offre locale"
+msgid_plural "%(n)s offres locales"
+msgstr[0] "لا توجد عروض محلية"
+msgstr[1] "عرض محلي واحد"
+msgstr[2] "عرضان محليان"
+msgstr[3] "%(n)s عروض محلية"
+msgstr[4] "%(n)s عرضًا محليًا"
+msgstr[5] "%(n)s عرض محلي"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid ""
+"Canaux Telegram et pages Instagram de gros (El Eulma, El Hamiz, Belfort, "
+"Oran, Constantine) : livraison rapide et petits lots."
+msgstr ""
+"قنوات تيليغرام وصفحات إنستغرام للجملة (العلمة، الحميز، بلفور، وهران، قسنطينة): "
+"توصيل سريع وكميات صغيرة."
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Top prix Algérie"
+msgstr "أفضل سعر بالجزائر"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Vérifié"
+msgstr "موثّق"
+
+#: templates/dashboard/trends/_wholesale_content.html
+#, python-format
+msgid "%(unit)s + %(ship)s port"
+msgstr "%(unit)s + %(ship)s شحن"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "prix unitaire gros"
+msgstr "سعر الوحدة بالجملة"
+
+#: templates/dashboard/trends/_wholesale_content.html
+#, python-format
+msgid "Min. %(moq)s pcs"
+msgstr "الحد الأدنى %(moq)s قطعة"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Source (démo)"
+msgstr "المصدر (تجريبي)"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Aucune offre algérienne pour cette plateforme."
+msgstr "لا توجد عروض جزائرية لهذه المنصة."
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Grossistes en Chine"
+msgstr "تجار الجملة في الصين"
+
+#: templates/dashboard/trends/_wholesale_content.html
+#, python-format
+msgid "%(n)s offre Chine"
+msgid_plural "%(n)s offres Chine"
+msgstr[0] "لا توجد عروض صينية"
+msgstr[1] "عرض صيني واحد"
+msgstr[2] "عرضان صينيان"
+msgstr[3] "%(n)s عروض صينية"
+msgstr[4] "%(n)s عرضًا صينيًا"
+msgstr[5] "%(n)s عرض صيني"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid ""
+"Plateformes d'usine et grossistes chinois (1688, Alibaba, DHgate, Made-in-"
+"China, Yiwugo) avec estimation du coût rendu en DA."
+msgstr ""
+"منصات المصانع وتجار الجملة الصينيين (1688، Alibaba، DHgate، Made-in-China، "
+"Yiwugo) مع تقدير التكلفة الإجمالية بالدينار الجزائري."
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Top prix Chine"
+msgstr "أفضل سعر بالصين"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Coût rendu estimé"
+msgstr "التكلفة الإجمالية التقديرية"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Prix usine"
+msgstr "سعر المصنع"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Équiv. DA"
+msgstr "المعادل د.ج"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Transport / u."
+msgstr "الشحن / وحدة"
+
+#: templates/dashboard/trends/_wholesale_content.html
+msgid "Aucune offre chinoise pour cette plateforme."
+msgstr "لا توجد عروض صينية لهذه المنصة."
+
+#: apps/orders/models.py apps/escrow/models.py
+msgid "mode de paiement"
+msgstr "طريقة الدفع"
+
+#: apps/orders/models.py templates/orders/checkout.html
+msgid "Paiement sécurisé (séquestre)"
+msgstr "دفع آمن (ضمان المنصة)"
+
+#: apps/orders/forms.py templates/orders/checkout.html
+msgid "Mode de paiement"
+msgstr "طريقة الدفع"
+
+#: apps/orders/forms.py
+msgid ""
+"Veuillez vérifier votre numéro sur WhatsApp avec le code à 6 chiffres avant "
+"de confirmer la commande."
+msgstr "يرجى التحقق من رقمك عبر واتساب برمز مكون من 6 أرقام قبل تأكيد الطلب."
+
+#: apps/escrow/models.py
+msgid "téléphone"
+msgstr "الهاتف"
+
+#: apps/escrow/models.py
+msgid "vérification OTP WhatsApp"
+msgstr "تحقق OTP عبر واتساب"
+
+#: apps/escrow/models.py
+msgid "vérifications OTP WhatsApp"
+msgstr "تحققات OTP عبر واتساب"
+
+#: apps/escrow/models.py
+msgid "En attente de paiement"
+msgstr "في انتظار الدفع"
+
+#: apps/escrow/models.py
+msgid "Fonds sécurisés"
+msgstr "الأموال محمية في الضمان"
+
+#: apps/escrow/models.py
+msgid "Libéré au vendeur"
+msgstr "محرَّر للبائع"
+
+#: apps/escrow/models.py
+msgid "Versé au vendeur"
+msgstr "مدفوع للبائع"
+
+#: apps/escrow/models.py templates/ratings/rate_order.html
+msgid "Litige en cours"
+msgstr "نزاع قيد المراجعة"
+
+#: apps/escrow/models.py
+msgid "Remboursé au client"
+msgstr "مُسترد للزبون"
+
+#: apps/escrow/models.py
+msgid "Annulé"
+msgstr "ملغى"
+
+#: apps/escrow/models.py
+msgid "statut séquestre"
+msgstr "حالة الضمان"
+
+#: apps/escrow/models.py
+msgid "montant total"
+msgstr "المبلغ الإجمالي"
+
+#: apps/escrow/models.py
+msgid "taux de commission"
+msgstr "نسبة العمولة"
+
+#: apps/escrow/models.py
+msgid "commission plateforme"
+msgstr "عمولة المنصة"
+
+#: apps/escrow/models.py
+msgid "net vendeur"
+msgstr "صافي البائع"
+
+#: apps/escrow/models.py
+msgid "référence de paiement"
+msgstr "مرجع الدفع"
+
+#: apps/escrow/models.py
+msgid "référence de versement"
+msgstr "مرجع التحويل"
+
+#: apps/escrow/models.py
+msgid "motif du litige"
+msgstr "سبب النزاع"
+
+#: apps/escrow/models.py
+msgid "créé le"
+msgstr "تاريخ الإنشاء"
+
+#: apps/escrow/models.py
+msgid "transaction séquestre"
+msgstr "معاملة ضمان"
+
+#: apps/escrow/models.py
+msgid "transactions séquestre"
+msgstr "معاملات الضمان"
+
+#: apps/escrow/models.py
+msgid "Dépôt reçu en séquestre"
+msgstr "استلام الإيداع في الضمان"
+
+#: apps/escrow/models.py
+msgid "Libération confirmée par l'acheteur"
+msgstr "تحرير مؤكد من المشتري"
+
+#: apps/escrow/models.py
+msgid "Commission plateforme prélevée"
+msgstr "اقتطاع عمولة المنصة"
+
+#: apps/escrow/models.py
+msgid "Versement envoyé au vendeur"
+msgstr "إرسال التحويل للبائع"
+
+#: apps/escrow/models.py
+msgid "Litige ouvert"
+msgstr "فتح نزاع"
+
+#: apps/escrow/models.py
+msgid "Remboursement effectué"
+msgstr "تم استرداد المبلغ"
+
+#: apps/escrow/models.py templates/dashboard/orders/detail.html
+msgid "Séquestre annulé"
+msgstr "ضمان ملغى"
+
+#: apps/escrow/models.py
+msgid "Administrateur plateforme"
+msgstr "مدير المنصة"
+
+#: apps/escrow/models.py
+msgid "Système"
+msgstr "النظام"
+
+#: apps/escrow/models.py
+msgid "séquestre"
+msgstr "الضمان"
+
+#: apps/escrow/models.py
+msgid "événement"
+msgstr "الحدث"
+
+#: apps/escrow/models.py
+msgid "montant"
+msgstr "المبلغ"
+
+#: apps/escrow/models.py
+msgid "acteur"
+msgstr "الفاعل"
+
+#: apps/escrow/models.py
+msgid "écriture séquestre"
+msgstr "قيد ضمان"
+
+#: apps/escrow/models.py
+msgid "écritures séquestre"
+msgstr "قيود الضمان"
+
+#: apps/escrow/models.py
+msgid "Code OTP"
+msgstr "رمز التحقق OTP"
+
+#: apps/escrow/models.py
+msgid "Paiement reçu"
+msgstr "تم استلام الدفع"
+
+#: apps/escrow/models.py
+msgid "Paiement libéré"
+msgstr "تم تحرير الدفع"
+
+#: apps/escrow/models.py
+msgid "Envoyé"
+msgstr "تم الإرسال"
+
+#: apps/escrow/models.py
+msgid "Journalisé (console)"
+msgstr "مسجّل (تجريبي)"
+
+#: apps/escrow/models.py
+msgid "Échec"
+msgstr "فشل"
+
+#: apps/escrow/models.py
+msgid "téléphone masqué"
+msgstr "هاتف مخفي"
+
+#: apps/escrow/models.py
+msgid "type"
+msgstr "النوع"
+
+#: apps/escrow/models.py
+msgid "aperçu"
+msgstr "معاينة"
+
+#: apps/escrow/models.py
+msgid "notification WhatsApp"
+msgstr "إشعار واتساب"
+
+#: apps/escrow/models.py
+msgid "notifications WhatsApp"
+msgstr "إشعارات واتساب"
+
+#: apps/escrow/otp.py
+#, python-format
+msgid "Veuillez patienter %(sec)s secondes avant de demander un nouveau code."
+msgstr "يرجى الانتظار %(sec)s ثانية قبل طلب رمز جديد."
+
+#: apps/escrow/otp.py
+msgid "Trop de codes envoyés à ce numéro. Réessayez dans quelques minutes."
+msgstr "تم إرسال عدد كبير من الرموز لهذا الرقم. حاول مجددًا بعد بضع دقائق."
+
+#: apps/escrow/otp.py
+msgid "Trop de demandes depuis cette connexion. Réessayez dans quelques minutes."
+msgstr "عدد كبير جدًا من الطلبات من هذا الاتصال. حاول مجددًا بعد بضع دقائق."
+
+#: apps/escrow/otp.py
+msgid "Entrez le code à 6 chiffres reçu sur WhatsApp."
+msgstr "أدخل الرمز المكون من 6 أرقام الذي وصلك عبر واتساب."
+
+#: apps/escrow/otp.py
+msgid "Ce code a expiré. Demandez un nouveau code sur WhatsApp."
+msgstr "انتهت صلاحية هذا الرمز. اطلب رمزًا جديدًا عبر واتساب."
+
+#: apps/escrow/otp.py
+msgid "Trop de tentatives incorrectes. Demandez un nouveau code."
+msgstr "عدد كبير جدًا من المحاولات الخاطئة. اطلب رمزًا جديدًا."
+
+#: apps/escrow/otp.py
+msgid "Code incorrect. Vérifiez votre message WhatsApp et réessayez."
+msgstr "الرمز غير صحيح. تحقق من رسالة واتساب وحاول مجددًا."
+
+#: apps/escrow/services.py
+msgid "Taux de commission invalide."
+msgstr "نسبة العمولة غير صالحة."
+
+#: apps/escrow/services.py
+msgid "Indiquez la référence de votre virement ou reçu BaridiMob/CCP."
+msgstr "أدخل مرجع التحويل أو وصل بريدي موب / الحساب البريدي."
+
+#: apps/escrow/services.py
+msgid "Le paiement de cette commande a déjà été enregistré."
+msgstr "تم تسجيل دفع هذا الطلب مسبقًا."
+
+#: apps/escrow/services.py
+msgid ""
+"Seul l'administrateur de la plateforme peut confirmer la réception d'un dépôt."
+msgstr "يحق لمدير المنصة فقط تأكيد استلام الإيداع."
+
+#: apps/escrow/services.py
+msgid "Ce séquestre n'est plus en attente de dépôt."
+msgstr "هذه المعاملة لم تعد في انتظار الإيداع."
+
+#: apps/escrow/services.py
+msgid "Impossible de confirmer un dépôt sur une commande annulée."
+msgstr "لا يمكن تأكيد الإيداع لطلب ملغى."
+
+#: apps/escrow/services.py
+msgid ""
+"Les fonds de cette commande ne peuvent pas être libérés dans l'état actuel."
+msgstr "لا يمكن تحرير أموال هذا الطلب في حالته الحالية."
+
+#: apps/escrow/services.py
+msgid "Une commande annulée ou retournée ne peut pas être libérée."
+msgstr "لا يمكن تحرير أموال طلب ملغى أو مرتجع."
+
+#: apps/escrow/services.py
+msgid "La confirmation n'est possible qu'après l'expédition de votre commande."
+msgstr "التأكيد متاح فقط بعد شحن طلبك."
+
+#: apps/escrow/services.py
+msgid "Décrivez brièvement le problème rencontré (au moins 5 caractères)."
+msgstr "اشرح المشكلة بإيجاز (5 أحرف على الأقل)."
+
+#: apps/escrow/services.py
+msgid ""
+"Un litige ne peut être ouvert que lorsque les fonds sont sécurisés en "
+"séquestre."
+msgstr "لا يمكن فتح نزاع إلا عندما تكون الأموال محمية في الضمان."
+
+#: apps/escrow/services.py
+msgid "Seul l'administrateur de la plateforme peut résoudre un litige."
+msgstr "يحق لمدير المنصة فقط الفصل في النزاع."
+
+#: apps/escrow/services.py
+msgid "Indiquez une note de décision pour résoudre le litige."
+msgstr "أدخل ملاحظة القرار للفصل في النزاع."
+
+#: apps/escrow/services.py
+msgid "Décision invalide."
+msgstr "قرار غير صالح."
+
+#: apps/escrow/services.py
+msgid "Ce séquestre n'est pas en litige."
+msgstr "هذه المعاملة ليست في حالة نزاع."
+
+#: apps/escrow/services.py
+msgid ""
+"Seul l'administrateur de la plateforme peut enregistrer un versement vendeur."
+msgstr "يحق لمدير المنصة فقط تسجيل تحويل للبائع."
+
+#: apps/escrow/services.py
+msgid ""
+"Seuls les fonds déjà libérés par l'acheteur peuvent être marqués comme versés."
+msgstr "يمكن فقط تعليم الأموال المحرَّرة من المشتري كمدفوعة."
+
+#: apps/escrow/views.py
+msgid ""
+"Référence enregistrée. Dès validation par la plateforme, vous recevrez une "
+"confirmation sur WhatsApp."
+msgstr "تم حفظ المرجع. فور التحقق من المنصة سيصلك تأكيد عبر واتساب."
+
+#: apps/escrow/views.py
+msgid ""
+"Dépôt confirmé (simulation locale) : les fonds sont sécurisés et le message "
+"« Paiement reçu » a été envoyé sur WhatsApp."
+msgstr ""
+"تم تأكيد الإيداع (محاكاة محلية): الأموال محمية وتم إرسال رسالة «تم استلام "
+"الدفع» عبر واتساب."
+
+#: apps/escrow/views.py
+#, python-format
+msgid ""
+"Opération confirmée ! Le paiement a été libéré au vendeur ID: %(code)s. Vous "
+"pouvez maintenant évaluer ce vendeur."
+msgstr ""
+"تم تأكيد العملية! حُرِّر الدفع للبائع ID: %(code)s. يمكنك الآن تقييم هذا البائع."
+
+#: apps/escrow/views.py
+msgid ""
+"Litige enregistré. Vos fonds restent bloqués en séquestre pendant la "
+"vérification par notre équipe."
+msgstr "تم تسجيل النزاع. تبقى أموالك مجمدة في الضمان أثناء مراجعة فريقنا."
+
+#: apps/ratings/services.py
+msgid ""
+"Confirmez d'abord la réception et votre satisfaction pour libérer le "
+"paiement et évaluer ce vendeur."
+msgstr "أكّد استلامك ورضاك أولًا لتحرير الدفع وتقييم هذا البائع."
+
+#: apps/dashboard/views/escrow.py
+#, python-format
+msgid ""
+"Dépôt confirmé pour %(ref)s. Les fonds sont sécurisés et le client a reçu la "
+"confirmation sur WhatsApp."
+msgstr ""
+"تم تأكيد الإيداع للطلب %(ref)s. الأموال محمية وتلقّى الزبون التأكيد عبر واتساب."
+
+#: apps/dashboard/views/escrow.py
+#, python-format
+msgid "Litige résolu : remboursement enregistré pour %(ref)s."
+msgstr "تم حل النزاع: سُجّل الاسترداد للطلب %(ref)s."
+
+#: apps/dashboard/views/escrow.py
+#, python-format
+msgid "Litige résolu : fonds libérés au vendeur pour %(ref)s."
+msgstr "تم حل النزاع: تم تحرير الأموال للبائع للطلب %(ref)s."
+
+#: apps/dashboard/views/escrow.py
+#, python-format
+msgid "Versement vendeur enregistré pour %(ref)s."
+msgstr "تم تسجيل التحويل للبائع للطلب %(ref)s."
+
+#: apps/dashboard/templatetags/dashboard.py
+msgid "Réception confirmée par le client"
+msgstr "تأكيد الاستلام من الزبون"
+
+#: apps/dashboard/templatetags/dashboard.py
+msgid "séquestre : dépôt confirmé"
+msgstr "ضمان: تأكيد الإيداع"
+
+#: apps/dashboard/templatetags/dashboard.py
+msgid "séquestre : litige résolu"
+msgstr "ضمان: حل النزاع"
+
+#: apps/dashboard/templatetags/dashboard.py
+msgid "séquestre : versement vendeur"
+msgstr "ضمان: تحويل للبائع"
+
+#: templates/escrow/_otp_box.html
+msgid "Numéro WhatsApp vérifié"
+msgstr "تم التحقق من رقم واتساب"
+
+#: templates/escrow/_otp_box.html
+msgid "Vérifier un autre numéro"
+msgstr "التحقق من رقم آخر"
+
+#: templates/escrow/_otp_box.html
+msgid "Vérification WhatsApp requise"
+msgstr "مطلوب التحقق عبر واتساب"
+
+#: templates/escrow/_otp_box.html
+msgid ""
+"Recevez un code à 6 chiffres sur WhatsApp pour activer la protection par "
+"séquestre."
+msgstr "استلم رمزًا من 6 أرقام عبر واتساب لتفعيل الحماية بضمان المنصة."
+
+#: templates/escrow/_otp_box.html
+msgid "Renvoyer le code"
+msgstr "إعادة إرسال الرمز"
+
+#: templates/escrow/_otp_box.html
+msgid "Envoyer le code WhatsApp"
+msgstr "إرسال رمز واتساب"
+
+#: templates/escrow/_otp_box.html
+#, python-format
+msgid ""
+"Mode développement : code WhatsApp = <strong dir=\"ltr\" class=\"font-mono "
+"text-sm\">%(code)s</strong>"
+msgstr ""
+"وضع التطوير: رمز واتساب = <strong dir=\"ltr\" class=\"font-mono text-sm\">"
+"%(code)s</strong>"
+
+#: templates/escrow/_otp_box.html
+msgid "Code à 6 chiffres reçu sur WhatsApp"
+msgstr "الرمز المكون من 6 أرقام عبر واتساب"
+
+#: templates/escrow/_otp_box.html
+msgid "Vérifier le code"
+msgstr "تأكيد الرمز"
+
+#: templates/escrow/_buyer_confirm_card.html
+msgid "Confirmez la réception pour libérer le paiement"
+msgstr "أكّد الاستلام لتحرير الدفع"
+
+#: templates/escrow/_buyer_confirm_card.html
+msgid ""
+"Ne cliquez que lorsque vous avez reçu et vérifié votre produit. Votre "
+"confirmation déclenche le versement au vendeur."
+msgstr ""
+"لا تضغط إلا بعد استلام منتجك وفحصه. تأكيدك يطلق تحويل المبلغ إلى البائع."
+
+#: templates/escrow/_buyer_confirm_card.html
+msgid "L'opération est terminée, je suis satisfait — Libérer le paiement"
+msgstr "العملية انتهت وأنا راضٍ — تحرير الدفع للبائع"
+
+#: templates/escrow/_buyer_confirm_card.html
+msgid "Signaler un problème (bloquer le paiement)"
+msgstr "الإبلاغ عن مشكلة (تجميد الدفع)"
+
+#: templates/escrow/_buyer_confirm_card.html
+msgid "Décrivez le problème rencontré"
+msgstr "صف المشكلة التي واجهتها"
+
+#: templates/escrow/_buyer_confirm_card.html
+msgid "Ex. colis non reçu, produit non conforme ou endommagé…"
+msgstr "مثال: لم أستلم الطرد، منتج غير مطابق أو تالف…"
+
+#: templates/escrow/_buyer_confirm_card.html
+msgid "Bloquer le paiement et ouvrir un litige"
+msgstr "تجميد الدفع وفتح نزاع"
+
+#: templates/orders/checkout.html
+msgid "Protection acheteur par séquestre (intermédiaire sécurisé)"
+msgstr "حماية المشتري عبر الضمان (وسيط آمن)"
+
+#: templates/orders/checkout.html
+msgid ""
+"Votre paiement est sécurisé par la plateforme et n'est transféré au vendeur "
+"qu'après votre confirmation de réception et de satisfaction."
+msgstr ""
+"مبلغك محمي لدى المنصة ولا يُحوَّل للبائع إلا بعد تأكيدك للاستلام والرضا."
+
+#: templates/orders/checkout.html
+msgid "fonds bloqués jusqu'à votre confirmation."
+msgstr "الأموال مجمدة حتى تأكيدك."
+
+#: templates/orders/checkout.html
+msgid "Recommandé · Vérification WhatsApp + protection complète"
+msgstr "موصى به · تحقق عبر واتساب + حماية كاملة"
+
+#: templates/orders/checkout.html
+msgid "Espèces au livreur à la réception"
+msgstr "نقدًا لعامل التوصيل عند الاستلام"
+
+#: templates/orders/checkout.html
+msgid ""
+"Ce numéro reçoit le code de vérification WhatsApp et les confirmations de "
+"paiement."
+msgstr "يستقبل هذا الرقم رمز التحقق وتأكيدات الدفع عبر واتساب."
+
+#: templates/orders/confirmation.html
+msgid "Montant total (séquestre)"
+msgstr "المبلغ الإجمالي (الضمان)"
+
+#: templates/orders/confirmation.html
+msgid "Étape de paiement sécurisé (séquestre)"
+msgstr "مرحلة الدفع الآمن (الضمان)"
+
+#: templates/orders/confirmation.html
+msgid ""
+"Envoyez le montant exact vers le compte séquestre de la plateforme. Le "
+"vendeur ne recevra rien tant que vous n'aurez pas confirmé la réception."
+msgstr ""
+"أرسل المبلغ الدقيق إلى حساب ضمان المنصة. لن يستلم البائع شيئًا حتى تؤكد "
+"الاستلام."
+
+#: templates/orders/confirmation.html
+msgid "Banque / Réseau"
+msgstr "البنك / الشبكة"
+
+#: templates/orders/confirmation.html
+msgid "Titulaire"
+msgstr "صاحب الحساب"
+
+#: templates/orders/confirmation.html
+msgid "Compte CCP"
+msgstr "الحساب البريدي CCP"
+
+#: templates/orders/confirmation.html
+msgid "RIP BaridiMob"
+msgstr "RIP بريدي موب"
+
+#: templates/orders/confirmation.html
+msgid "Montant exact"
+msgstr "المبلغ الدقيق"
+
+#: templates/orders/confirmation.html
+msgid "Motif / Réf."
+msgstr "المرجع / البيان"
+
+#: templates/orders/confirmation.html
+msgid "Référence de votre virement BaridiMob / CCP"
+msgstr "مرجع تحويل بريدي موب / CCP"
+
+#: templates/orders/confirmation.html
+msgid "Envoyer la référence"
+msgstr "إرسال المرجع"
+
+#: templates/orders/confirmation.html
+msgid "Simuler la réception du paiement (Dev uniquement)"
+msgstr "محاكاة استلام الدفع (للتطوير فقط)"
+
+#: templates/orders/confirmation.html
+msgid ""
+"Paiement reçu et sécurisé par la plateforme (confirmation envoyée sur "
+"WhatsApp)"
+msgstr "تم استلام الدفع وحمايته عبر المنصة (تم إرسال التأكيد عبر واتساب)"
+
+#: templates/orders/confirmation.html
+#, python-format
+msgid ""
+"Montant bloqué en séquestre : <strong>%(amount)s</strong>. Le vendeur peut "
+"expédier votre colis en toute confiance."
+msgstr ""
+"المبلغ المحجوز في الضمان: <strong>%(amount)s</strong>. يمكن للبائع شحن طردك "
+"بكل ثقة."
+
+#: templates/orders/confirmation.html templates/dashboard/orders/detail.html
+msgid "Litige en cours — fonds gelés en séquestre"
+msgstr "نزاع قيد المراجعة — الأموال مجمدة في الضمان"
+
+#: templates/orders/confirmation.html
+msgid ""
+"Notre équipe examine votre dossier. Aucun paiement ne sera libéré avant la "
+"décision."
+msgstr "فريقنا يراجع ملفك. لن يُحرَّر أي مبلغ قبل صدور القرار."
+
+#: templates/orders/confirmation.html templates/ratings/rate_order.html
+#, python-format
+msgid "Opération confirmée le %(dt)s — Paiement libéré au vendeur ID: %(code)s"
+msgstr "تم تأكيد العملية في %(dt)s — تم تحرير الدفع للبائع ID: %(code)s"
+
+#: templates/orders/confirmation.html
+#, python-format
+msgid "Paiement libéré au vendeur ID: %(code)s"
+msgstr "تم تحرير الدفع للبائع ID: %(code)s"
+
+#: templates/orders/confirmation.html
+msgid "Paiement remboursé au client par la plateforme."
+msgstr "تم استرداد المبلغ للزبون من طرف المنصة."
+
+#: templates/orders/confirmation.html
+msgid "vous confirmez votre satisfaction pour libérer le paiement au vendeur."
+msgstr "تؤكد رضاك لتحرير الدفع للبائع."
+
+#: templates/ratings/rate_order.html
+msgid "Confirmez d'abord votre réception"
+msgstr "أكّد استلامك أولًا"
+
+#: templates/ratings/rate_order.html
+#, python-format
+msgid ""
+"Votre paiement est protégé en séquestre. Confirmez que l'opération est "
+"terminée pour libérer le paiement au vendeur ID: %(code)s et débloquer "
+"l'évaluation."
+msgstr ""
+"دفعتك محمية بالضمان. أكّد انتهاء العملية لتحرير المبلغ للبائع ID: %(code)s "
+"وفتح التقييم."
+
+#: templates/ratings/rate_order.html
+msgid ""
+"Vos fonds sont gelés en séquestre pendant la vérification. L'évaluation "
+"reste suspendue tant que le litige est ouvert."
+msgstr "أموالك مجمدة في الضمان أثناء المراجعة. يبقى التقييم معلقًا حتى إغلاق النزاع."
+
+#: templates/dashboard/base.html
+msgid "Paiements"
+msgstr "المدفوعات"
+
+#: templates/dashboard/base.html
+msgid "Séquestre (Admin)"
+msgstr "الضمان (الإدارة)"
+
+#: templates/dashboard/orders/detail.html
+msgid "Séquestre"
+msgstr "الضمان"
+
+#: templates/dashboard/orders/detail.html
+msgid "En attente du paiement client — ne pas expédier"
+msgstr "في انتظار دفع الزبون — لا تشحن بعد"
+
+#: templates/dashboard/orders/detail.html
+msgid ""
+"Attendez la confirmation que les fonds sont sécurisés en séquestre avant de "
+"remettre le colis au livreur."
+msgstr "انتظر تأكيد حماية الأموال في الضمان قبل تسليم الطرد لعامل التوصيل."
+
+#: templates/dashboard/orders/detail.html
+msgid "Fonds sécurisés par la plateforme — vous pouvez expédier"
+msgstr "الأموال محمية لدى المنصة — يمكنك الشحن الآن"
+
+#: templates/dashboard/orders/detail.html
+#, python-format
+msgid ""
+"Net vendeur réservé : <strong>%(net)s</strong> (commission plateforme : "
+"%(fee)s). Le versement sera libéré dès que le client aura confirmé sa "
+"satisfaction."
+msgstr ""
+"صافي البائع المحجوز: <strong>%(net)s</strong> (عمولة المنصة: %(fee)s). "
+"يُحرَّر المبلغ فور تأكيد الزبون لرضاه."
+
+#: templates/dashboard/orders/detail.html
+#, python-format
+msgid "Confirmé par le client — %(net)s libérés (en attente de virement)"
+msgstr "أكّد الزبون الاستلام — تم تحرير %(net)s (في انتظار التحويل)"
+
+#: templates/dashboard/orders/detail.html
+#, python-format
+msgid "Versé au vendeur — %(net)s réglés"
+msgstr "تم التحويل للبائع — %(net)s مسوّاة"
+
+#: templates/dashboard/orders/detail.html
+msgid "Remboursé au client par la plateforme"
+msgstr "مُسترد للزبون من طرف المنصة"
+
+#: templates/dashboard/orders/detail.html
+msgid "Voir mes paiements"
+msgstr "عرض مدفوعاتي"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Paiements et séquestre"
+msgstr "المدفوعات والضمان"
+
+#: templates/dashboard/escrow/wallet.html
+msgid ""
+"Les fonds des acheteurs sont bloqués en séquestre puis libérés "
+"automatiquement dès que le client confirme sa satisfaction."
+msgstr ""
+"تُحجز أموال المشترين في الضمان ثم تُحرَّر تلقائيًا فور تأكيد الزبون لرضاه."
+
+#: templates/dashboard/escrow/wallet.html
+#, python-format
+msgid "Commission plateforme : %(pct)s %%"
+msgstr "عمولة المنصة: %(pct)s %%"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Fonds bloqués en séquestre"
+msgstr "أموال محجوزة في الضمان"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "En attente de confirmation client"
+msgstr "في انتظار تأكيد الزبون"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Solde libéré (à recevoir)"
+msgstr "رصيد محرَّر (للتحويل)"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Confirmé par les acheteurs"
+msgstr "مؤكد من المشترين"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Total déjà versé"
+msgstr "إجمالي المبالغ المحوّلة"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Virements effectués"
+msgstr "تحويلات مكتملة"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Commissions plateforme"
+msgstr "عمولات المنصة"
+
+#: templates/dashboard/escrow/wallet.html
+#, python-format
+msgid "Taux actuel : %(pct)s %%"
+msgstr "النسبة الحالية: %(pct)s %%"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Statut commande"
+msgstr "حالة الطلب"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Statut séquestre"
+msgstr "حالة الضمان"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Montant brut"
+msgstr "المبلغ الإجمالي"
+
+#: templates/dashboard/escrow/wallet.html templates/dashboard/escrow/admin_list.html
+msgid "Commission"
+msgstr "العمولة"
+
+#: templates/dashboard/escrow/wallet.html templates/dashboard/escrow/admin_list.html
+msgid "Net vendeur"
+msgstr "صافي البائع"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Confirmation client"
+msgstr "تأكيد الزبون"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Aucune transaction séquestre pour le moment."
+msgstr "لا توجد معاملات ضمان حتى الآن."
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Administration séquestre"
+msgstr "إدارة الضمان"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid ""
+"Confirmez les dépôts reçus (déclenche la notification WhatsApp), arbitrez "
+"les litiges et enregistrez les virements aux vendeurs."
+msgstr ""
+"أكّد الإيداعات المستلمة (يُرسل تأكيد واتساب)، افصل في النزاعات وسجّل التحويلات "
+"للبائعين."
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Dépôts en attente"
+msgstr "إيداعات قيد الانتظار"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Fonds détenus en séquestre"
+msgstr "أموال محتفظ بها في الضمان"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "À verser aux vendeurs"
+msgstr "مستحق للبائعين"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Commissions acquises"
+msgstr "العمولات المكتسبة"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Réf. commande, ID vendeur ou virement"
+msgstr "مرجع الطلب أو معرّف البائع أو التحويل"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Brut"
+msgstr "الإجمالي"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Réf. paiement client :"
+msgstr "مرجع دفع الزبون:"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Réf. versement vendeur :"
+msgstr "مرجع تحويل البائع:"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Motif du litige :"
+msgstr "سبب النزاع:"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Réf. dépôt (facultatif)"
+msgstr "مرجع الإيداع (اختياري)"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Confirmer paiement reçu"
+msgstr "تأكيد استلام الدفع"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Motif de la décision (obligatoire)"
+msgstr "سبب القرار (إلزامي)"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Rembourser le client"
+msgstr "استرداد للزبون"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Libérer au vendeur"
+msgstr "تحرير للبائع"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Réf. virement vendeur"
+msgstr "مرجع تحويل البائع"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Marquer comme versé au vendeur"
+msgstr "تعليم كمدفوع للبائع"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Aucune transaction séquestre."
+msgstr "لا توجد معاملات ضمان."
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Journal des notifications WhatsApp (20 dernières)"
+msgstr "سجل إشعارات واتساب (آخر 20)"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Type"
+msgstr "النوع"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Aperçu"
+msgstr "المعاينة"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Aucune notification WhatsApp envoyée."
+msgstr "لم يتم إرسال أي إشعار واتساب بعد."
+
+#: apps/escrow/models.py
+msgid "reçu de paiement (PDF)"
+msgstr "وصل الدفع (PDF)"
+
+#: apps/escrow/services.py
+msgid "Veuillez sélectionner votre reçu de paiement au format PDF."
+msgstr "يرجى اختيار وصل الدفع بصيغة PDF."
+
+#: apps/escrow/services.py
+msgid "Seuls les documents PDF (.pdf) sont acceptés pour le reçu."
+msgstr "تُقبل ملفات PDF فقط (.pdf) لوصل الدفع."
+
+#: apps/escrow/services.py
+msgid "Le fichier PDF envoyé est vide."
+msgstr "ملف PDF المرسَل فارغ."
+
+#: apps/escrow/services.py templates/orders/confirmation.html
+msgid "Le fichier PDF dépasse la limite autorisée de 5 Mo."
+msgstr "يتجاوز ملف PDF الحد المسموح به وهو 5 ميغابايت."
+
+#: apps/escrow/services.py
+msgid "Le fichier envoyé n'est pas un document PDF valide."
+msgstr "الملف المرسَل ليس مستند PDF صالحًا."
+
+#: apps/escrow/services.py
+msgid "Le paiement de cette commande a déjà été confirmé."
+msgstr "تم تأكيد دفع هذا الطلب مسبقًا."
+
+#: apps/escrow/views.py
+msgid ""
+"Reçu de paiement PDF envoyé. Dès validation par la plateforme, vous recevrez "
+"une confirmation sur WhatsApp."
+msgstr "تم إرسال وصل الدفع بصيغة PDF. فور التحقق منه سيصلك تأكيد عبر واتساب."
+
+#: templates/orders/confirmation.html
+#, python-format
+msgid ""
+"Reçu PDF envoyé le %(dt)s — en attente de validation par la plateforme."
+msgstr "تم إرسال وصل PDF في %(dt)s — في انتظار التحقق من المنصة."
+
+#: templates/orders/confirmation.html
+msgid "Reçu PDF envoyé — en attente de validation par la plateforme."
+msgstr "تم إرسال وصل PDF — في انتظار التحقق من المنصة."
+
+#: templates/orders/confirmation.html
+msgid "Voir le PDF envoyé"
+msgstr "عرض ملف PDF المرسَل"
+
+#: templates/orders/confirmation.html
+msgid "Seuls les documents PDF (.pdf) sont acceptés."
+msgstr "تُقبل مستندات PDF (.pdf) فقط."
+
+#: templates/orders/confirmation.html
+msgid "Remplacer le reçu de paiement (PDF)"
+msgstr "استبدال وصل الدفع (PDF)"
+
+#: templates/orders/confirmation.html
+msgid "Choisir le reçu de paiement (PDF)"
+msgstr "اختر وصل الدفع (PDF)"
+
+#: templates/orders/confirmation.html
+msgid "Document PDF uniquement · 5 Mo max"
+msgstr "مستند PDF فقط · 5 م.ب كحد أقصى"
+
+#: templates/orders/confirmation.html
+msgid "Envoyer le reçu de paiement (PDF)"
+msgstr "إرسال وصل الدفع (PDF)"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Reçu PDF envoyé"
+msgstr "تم إرسال وصل PDF"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "Voir le reçu PDF"
+msgstr "عرض وصل PDF"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid "En attente du reçu PDF du client"
+msgstr "في انتظار وصل PDF من الزبون"
+
+#: templates/dashboard/escrow/wallet.html
+msgid ""
+"Synthèse de vos montants par catégorie de statut. La confirmation des "
+"paiements clients et les virements sont gérés exclusivement par la plateforme."
+msgstr ""
+"ملخص مبالغك حسب فئة الحالة. تأكيد مدفوعات الزبائن وتحويل المستحقات تتم "
+"حصريًا من طرف المنصة."
+
+#: templates/dashboard/escrow/wallet.html
+#, python-format
+msgid "%(n)s commande · vérification plateforme"
+msgid_plural "%(n)s commandes · vérification plateforme"
+msgstr[0] "%(n)s طلب · تحقق المنصة"
+msgstr[1] "طلب واحد · تحقق المنصة"
+msgstr[2] "طلبان · تحقق المنصة"
+msgstr[3] "%(n)s طلبات · تحقق المنصة"
+msgstr[4] "%(n)s طلبًا · تحقق المنصة"
+msgstr[5] "%(n)s طلب · تحقق المنصة"
+
+#: templates/dashboard/escrow/wallet.html
+#, python-format
+msgid "%(n)s commande · en attente de confirmation client"
+msgid_plural "%(n)s commandes · en attente de confirmation client"
+msgstr[0] "%(n)s طلب · بانتظار تأكيد الزبون"
+msgstr[1] "طلب واحد · بانتظار تأكيد الزبون"
+msgstr[2] "طلبان · بانتظار تأكيد الزبون"
+msgstr[3] "%(n)s طلبات · بانتظار تأكيد الزبون"
+msgstr[4] "%(n)s طلبًا · بانتظار تأكيد الزبون"
+msgstr[5] "%(n)s طلب · بانتظار تأكيد الزبون"
+
+#: templates/dashboard/escrow/wallet.html
+#, python-format
+msgid "%(n)s commande · confirmée par l'acheteur"
+msgid_plural "%(n)s commandes · confirmées par les acheteurs"
+msgstr[0] "%(n)s طلب · مؤكد من المشتري"
+msgstr[1] "طلب واحد · مؤكد من المشتري"
+msgstr[2] "طلبان · مؤكدان من المشتري"
+msgstr[3] "%(n)s طلبات · مؤكدة من المشترين"
+msgstr[4] "%(n)s طلبًا · مؤكدًا من المشترين"
+msgstr[5] "%(n)s طلب · مؤكد من المشترين"
+
+#: templates/dashboard/escrow/wallet.html
+#, python-format
+msgid "%(n)s virement effectué"
+msgid_plural "%(n)s virements effectués"
+msgstr[0] "%(n)s تحويل مكتمل"
+msgstr[1] "تحويل واحد مكتمل"
+msgstr[2] "تحويلان مكتملان"
+msgstr[3] "%(n)s تحويلات مكتملة"
+msgstr[4] "%(n)s تحويلًا مكتملًا"
+msgstr[5] "%(n)s تحويل مكتمل"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Totaux par catégorie"
+msgstr "المجاميع حسب الفئة"
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Récapitulatif en lecture seule de vos fonds sous séquestre."
+msgstr "ملخص للعرض فقط لأموالك ضمن نظام الضمان."
+
+#: templates/dashboard/escrow/wallet.html
+msgid "Lecture seule"
+msgstr "للعرض فقط"
+
+#: templates/dashboard/orders/detail.html
+msgid "Gérer dans Séquestre (Admin)"
+msgstr "الإدارة في الضمان (الإدارة)"
+
+#: templates/dashboard/escrow/admin_list.html
+msgid ""
+"Confirmez les dépôts reçus (débloque l'expédition et envoie la confirmation "
+"WhatsApp), arbitrez les litiges et enregistrez les virements aux vendeurs."
+msgstr ""
+"أكّد الإيداعات المستلمة (يُتيح الشحن ويُرسل تأكيد واتساب)، افصل في النزاعات "
+"وسجّل التحويلات للبائعين."
+
+#: apps/dashboard/views/escrow.py
+#, python-format
+msgid ""
+"Dépôt confirmé pour %(ref)s. Les fonds sont sécurisés, la commande est prête "
+"à expédier et le client a reçu la confirmation sur WhatsApp."
+msgstr ""
+"تم تأكيد الإيداع للطلب %(ref)s. الأموال محمية، الطلب جاهز للشحن، وقد تلقى "
+"الزبون تأكيدًا عبر واتساب."
+
+#: templates/catalog/home.html
+msgid "Wilayas"
+msgstr "ولاية"
+
+
+
+
+
+
+
+
+
